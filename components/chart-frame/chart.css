@@ -1,0 +1,96 @@
+/* Kinetic chart surfaces, marks and dashboard composition. Load after tokens. */
+.kx-chart {
+  --chart-main: var(--kx-color-data-primary);
+  --chart-secondary: var(--kx-color-fg-subtle);
+  --chart-grid: var(--kx-color-border-default);
+  --chart-track: var(--kx-color-bg-muted);
+  --chart-channel-3: color-mix(in srgb, var(--kx-color-fg-default) 46%, var(--kx-color-bg-default));
+  --chart-channel-4: color-mix(in srgb, var(--kx-color-fg-default) 23%, var(--kx-color-bg-default));
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(16px, 2.2vw, 24px);
+  border: var(--kx-card-border-width, 1px) solid var(--kx-color-border-default);
+  border-radius: var(--kx-card-radius, var(--kx-radius-lg));
+  background: var(--kx-color-bg-elevated);
+  color: var(--kx-color-fg-default);
+}
+.kx-chart h3 { font-family: var(--kx-font-family-display); margin: 0 0 4px; font-size: var(--kx-font-size-heading-sm); line-height: 1.3; font-weight: var(--kx-font-weight-semibold); letter-spacing: var(--kx-font-tracking-tight); }
+.kx-chart p { margin: 0; }
+.kx-chart-note, .kx-chart-period { color: var(--kx-color-fg-muted); font-size: var(--kx-font-size-caption); line-height: 1.5; }
+.kx-chart-note { order: 2; padding-block: 10px 2px; }
+.kx-chart-period { order: 0; }
+.kx-chart [data-chart-plot] { order: 1; margin-block-start: 20px; min-inline-size: 0; }
+.kx-chart [data-chart-plot]:empty { display: none; }
+.kx-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kx-chart-plot-svg { max-inline-size: 760px; margin-inline: auto; }
+.kx-chart svg text { fill: var(--kx-color-fg-muted); font: var(--kx-font-size-caption) var(--kx-font-family-sans); font-variant-numeric: tabular-nums; }
+.kx-chart svg .kx-chart-value { fill: var(--kx-color-fg-default); font-weight: 600; }
+.kx-chart svg .kx-chart-row-label { font-size: 12px; }
+.kx-chart svg .kx-chart-grid { stroke: var(--chart-grid); stroke-width: 1; }
+.kx-chart svg .kx-chart-total { font-size: 26px; letter-spacing: -.045em; }
+.kx-chart svg .kx-chart-total-label { font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
+.kx-chart-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; margin: 0 0 14px; list-style: none; color: var(--kx-color-fg-muted); font-size: var(--kx-font-size-caption); }
+.kx-chart-legend li { display: inline-flex; gap: 7px; align-items: center; }
+.kx-chart-key { width: 15px; border-top: 2px solid var(--chart-main); }
+.kx-chart-key[data-key="comparison"] { border-color: var(--chart-secondary); border-top-style: dashed; }
+.kx-chart-key[data-key="target"] { width: 0; height: 10px; border: 0; border-inline-start: 2px solid var(--kx-color-fg-default); }
+.kx-chart > details { order: 3; margin-block-start: auto; }
+.kx-chart summary { width: fit-content; min-height: 44px; align-content: center; margin-top: 4px; cursor: pointer; color: var(--kx-color-fg-muted); font-size: var(--kx-font-size-caption); }
+.kx-chart summary:hover { color: var(--kx-color-link); }
+.kx-chart summary:focus-visible { outline: 2px solid var(--kx-color-border-focus); outline-offset: 3px; border-radius: var(--kx-radius-sm); }
+.kx-chart table { width: 100%; border-collapse: collapse; font-size: var(--kx-font-size-caption); font-variant-numeric: tabular-nums; }
+.kx-chart caption { text-align: start; padding-block: 4px; color: var(--kx-color-fg-muted); }
+.kx-chart th, .kx-chart td { border-top: 1px solid var(--kx-color-border-default); padding: 6px 4px; text-align: start; overflow-wrap: anywhere; }
+.kx-chart th:not(:first-child), .kx-chart td:not(:first-child) { text-align: end; }
+.kx-chart-breakdown { display: grid; grid-template-columns: 1fr; align-items: center; justify-items: center; gap: 12px 18px; }
+.kx-chart-breakdown[data-side] { grid-template-columns: minmax(148px, 190px) minmax(0, 1fr); }
+.kx-chart-ring { max-inline-size: 184px; }
+.kx-chart-sources { display: grid; width: 100%; margin: 0; min-inline-size: 0; }
+.kx-chart-sources > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding-block: 9px; border-bottom: 1px solid var(--kx-color-border-default); font-size: var(--kx-font-size-caption); }
+.kx-chart-sources > div:last-child { border-bottom: 0; }
+.kx-chart-sources dt { display: flex; gap: 9px; min-inline-size: 0; align-items: center; overflow-wrap: anywhere; }
+.kx-chart-sources dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kx-chart-source-mark { inline-size: 8px; block-size: 8px; border-radius: 2px; flex: 0 0 auto; background: var(--series-swatch); }
+.kx-chart-message { padding: 12px; background: var(--kx-color-bg-subtle); border-radius: var(--kx-radius-md); }
+.kx-chart-annotation { padding: 12px; text-align: center; color: var(--kx-color-link); border-bottom: 1px solid var(--chart-grid); }
+.kx-dashboard {
+  display: grid; box-sizing: border-box; width: 100%; max-width: 1240px; margin-inline: auto;
+  gap: clamp(12px, 1.7vw, 20px); padding: clamp(12px, 2vw, 28px);
+  background: var(--kx-color-bg-subtle); border: var(--kx-card-border-width, 1px) solid var(--kx-color-border-default); border-radius: var(--kx-card-radius, var(--kx-radius-lg));
+}
+.kx-dashboard > header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; column-gap: 24px; row-gap: 10px; padding-block: 4px 2px; }
+.kx-dashboard > header h2 { font-family: var(--kx-font-family-display); margin: 5px 0 0; color: var(--kx-color-fg-default); font-size: clamp(23px, 3vw, 34px); letter-spacing: -.045em; line-height: 1.08; }
+.kx-dashboard > header p { margin: 0; }
+.kx-dashboard-eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--kx-color-fg-muted); font-weight: 600; }
+.kx-dashboard-period { border: var(--kx-card-border-width, 1px) solid var(--kx-color-border-default); padding: 7px 10px; border-radius: var(--kx-radius-md); background: var(--kx-color-bg-default); color: var(--kx-color-fg-muted); font-size: var(--kx-font-size-caption); }
+.kx-dashboard-panels { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); gap: clamp(12px, 1.6vw, 18px); }
+.kx-dashboard-charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(12px, 1.6vw, 18px); }
+.kx-dashboard-kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: clamp(10px, 1.6vw, 18px); }
+.kx-dashboard-kpis > .kx-stat-card { min-width: 0; background: var(--kx-color-bg-default); box-shadow: none; padding: clamp(14px, 2vw, 22px); }
+.kx-dashboard-kpis .kx-stat-card-value { letter-spacing: -.05em; }
+.kx-dashboard-panels > .kx-card { min-inline-size: 0; box-shadow: none; }
+.kx-dashboard-panels > details summary { cursor: pointer; }
+@media (min-width: 850px) {
+  .kx-dashboard-charts { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .kx-dashboard-charts > [data-kind="bar"] .kx-chart-plot-svg { margin-inline: 0; }
+}
+
+.kx-dashboard-aside { display: grid; gap: 12px; align-content: start; min-inline-size: 0; }
+.kx-dashboard-aside > .kx-card { min-inline-size: 0; box-shadow: none; }
+
+/* Use one real Lucide chevron for native disclosure without changing summary semantics. */
+.kx-chart summary, .kx-dashboard-panels > details summary {
+  display: list-item; list-style: none;
+}
+.kx-chart summary::-webkit-details-marker, .kx-dashboard-panels > details summary::-webkit-details-marker { display: none; }
+.kx-chart summary::before, .kx-dashboard-panels > details summary::before {
+  content: ""; display: inline-block; width: 14px; height: 14px; background: currentColor; vertical-align: -.22em; margin-inline-end: var(--kx-space-2);
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m9 18 6-6-6-6'/></svg>") center / contain no-repeat;
+}
+.kx-chart details[open] > summary::before, .kx-dashboard-panels > details[open] > summary::before { transform: rotate(90deg); }
+@media (forced-colors: active) {
+  .kx-chart summary::before, .kx-dashboard-panels > details summary::before { forced-color-adjust: none; background: CanvasText; }
+}

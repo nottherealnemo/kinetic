@@ -1,0 +1,16 @@
+<button class="kx-btn" data-intent="danger" data-size="md" data-opens="#revoke-key-dialog">Revoke API key</button>
+
+<dialog id="revoke-key-dialog" class="kx-dialog kx-alert-dialog" data-tone="danger" role="alertdialog" aria-labelledby="revoke-key-title" aria-describedby="revoke-key-desc">
+  <form method="dialog" class="kx-dialog-panel">
+    <header class="kx-alert-dialog-header">
+      <div>
+        <h2 id="revoke-key-title" class="kx-dialog-title">Revoke production API key?</h2>
+        <p id="revoke-key-desc" class="kx-dialog-body">Any service authenticating with this key will fail immediately. You will need to issue a new key.</p>
+      </div>
+    </header>
+    <footer class="kx-dialog-footer kx-alert-dialog-footer">
+      <button class="kx-btn" data-intent="ghost" type="submit" value="cancel" autofocus>Cancel</button>
+      <button class="kx-btn" data-intent="danger" type="submit" value="confirm">Revoke key</button>
+    </footer>
+  </form>
+</dialog>

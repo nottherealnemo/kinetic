@@ -1,0 +1,25 @@
+<!-- Kinetic — Field. Load field.css and field.js; the control's own CSS (Input, Select, …) as well. -->
+<form class="kx-fieldset" novalidate>
+  <div class="kx-field" data-validate data-error-required="Enter your work email." data-error-type="Enter an email address like name@company.com.">
+    <label class="kx-field-label" for="f-email">Work email</label>
+    <input class="kx-input" id="f-email" type="email" required autocomplete="email" />
+    <span class="kx-field-hint">We only use it to sign you in.</span>
+    <span class="kx-field-error" hidden></span>
+  </div>
+
+  <div class="kx-field">
+    <label class="kx-field-label" for="f-team">Team <span class="kx-field-optional">(optional)</span></label>
+    <select class="kx-select" id="f-team">
+      <option>Design</option>
+      <option>Engineering</option>
+    </select>
+  </div>
+
+  <div class="kx-field" data-orientation="horizontal">
+    <label class="kx-field-label" for="f-bio">Bio</label>
+    <textarea class="kx-textarea" id="f-bio" rows="3"></textarea>
+    <span class="kx-field-hint">Shown on your profile.</span>
+  </div>
+
+  <button class="kx-btn" data-intent="primary" type="submit">Save</button>
+</form>

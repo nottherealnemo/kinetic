@@ -1,0 +1,26 @@
+<!-- Kinetic — Input Group. Load field, input, button and input-group CSS, plus field.js and input-group.js. -->
+<div class="kx-field">
+  <label class="kx-field-label" for="ig-site">Website</label>
+  <div class="kx-input-group" data-kx-input-group>
+    <span class="kx-input-group-addon">https://</span>
+    <input class="kx-input" id="ig-site" inputmode="url" autocomplete="url" />
+  </div>
+</div>
+
+<div class="kx-field">
+  <label class="kx-field-label" for="ig-pw">Password</label>
+  <div class="kx-input-group" data-kx-input-group>
+    <input class="kx-input" id="ig-pw" type="password" autocomplete="current-password" />
+    <button class="kx-btn kx-input-group-action" data-intent="ghost" data-size="sm" data-kx-action="reveal">Show</button>
+  </div>
+</div>
+
+<div class="kx-field">
+  <span class="kx-field-label">Price range</span>
+  <div class="kx-input-group" data-kx-input-group>
+    <span class="kx-input-group-addon" data-inline>$</span>
+    <input class="kx-input" id="ig-min" inputmode="numeric" aria-label="Minimum price" />
+    <span class="kx-input-group-separator" aria-hidden="true">to</span>
+    <input class="kx-input" id="ig-max" inputmode="numeric" aria-label="Maximum price" />
+  </div>
+</div>

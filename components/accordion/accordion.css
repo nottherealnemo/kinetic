@@ -1,0 +1,67 @@
+/* Kinetic — Accordion (stacked disclosure sections) */
+.kx-accordion {
+  display: flex;
+  flex-direction: column;
+  border: var(--kx-accordion-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-accordion-radius);
+  background: var(--kx-color-bg-default);
+  color: var(--kx-color-fg-default);
+  font-family: var(--kx-font-family-sans);
+  overflow: hidden;
+}
+.kx-accordion-item + .kx-accordion-item {
+  border-top: var(--kx-accordion-border-width) solid var(--kx-color-border-default);
+}
+.kx-accordion-heading { margin: 0; font: inherit; }
+
+.kx-accordion-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-3);
+  width: 100%;
+  min-height: var(--kx-accordion-trigger-minHeight);
+  padding: var(--kx-accordion-trigger-paddingY) var(--kx-accordion-trigger-paddingX);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--kx-accordion-trigger-font-size);
+  font-weight: var(--kx-accordion-trigger-font-weight);
+  text-align: left;
+  cursor: pointer;
+}
+.kx-accordion-trigger:hover { background: var(--kx-color-bg-subtle); }
+.kx-accordion-trigger:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--kx-color-border-focus);
+}
+.kx-accordion-label { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.kx-accordion-meta {
+  flex: none;
+  color: var(--kx-color-fg-muted);
+  font-size: var(--kx-font-size-body-sm);
+  font-weight: var(--kx-font-weight-regular);
+}
+.kx-accordion-trigger::after {
+  content: ""; flex: none; width: var(--kx-accordion-icon-size); height: var(--kx-accordion-icon-size);
+  background: currentColor; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m9 18 6-6-6-6'/></svg>") center / contain no-repeat;
+  transform: rotate(90deg); transition: transform var(--kx-duration-fast) var(--kx-easing-standard);
+}
+.kx-accordion-trigger[aria-expanded="true"]::after { transform: rotate(-90deg); }
+@media (forced-colors: active) { .kx-accordion-trigger::after { forced-color-adjust: none; background: CanvasText; } }
+.kx-accordion-trigger[aria-disabled="true"] { color: var(--kx-color-fg-disabled); cursor: not-allowed; }
+.kx-accordion-trigger[aria-disabled="true"]:hover { background: transparent; }
+
+.kx-accordion-panel {
+  padding: 0 var(--kx-accordion-panel-paddingX) var(--kx-accordion-panel-paddingBottom);
+  font-size: var(--kx-font-size-body-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.kx-accordion-panel[hidden] { display: none; }
+.kx-accordion-panel > :first-child { margin-top: 0; }
+.kx-accordion-panel > :last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kx-accordion-trigger::after { transition: none; }
+}

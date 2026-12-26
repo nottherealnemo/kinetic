@@ -1,0 +1,32 @@
+/* Kinetic — Error Summary. The box, icon and title come from Alert (data-tone="danger"). */
+.kx-error-summary { scroll-margin: var(--kx-space-6); }
+.kx-error-summary:focus { outline: none; }
+.kx-error-summary:focus-visible { box-shadow: var(--kx-shadow-focus); }
+.kx-error-summary:not([hidden]) { animation: kx-error-summary-in var(--kx-duration-base) var(--kx-easing-standard); }
+
+.kx-error-summary-list {
+  display: flex;
+  flex-direction: column;
+  margin: var(--kx-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--kx-error-summary-font-size);
+}
+.kx-error-summary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kx-error-summary-link-minHeight);
+  border-radius: var(--kx-error-summary-link-radius);
+  color: var(--kx-color-fg-default);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) { .kx-error-summary-link { min-height: var(--kx-error-summary-link-minHeight-touch); } }
+.kx-error-summary-link:hover { text-decoration-thickness: 2px; }
+.kx-error-summary-link:focus-visible { outline: none; box-shadow: var(--kx-shadow-focus); }
+/* A fixed problem stays in place, struck through, so the form below never jumps while someone types. */
+.kx-error-summary-item[data-fixed] .kx-error-summary-link { color: var(--kx-color-fg-muted); text-decoration-line: line-through; }
+.kx-error-summary-link { transition: color var(--kx-duration-base) var(--kx-easing-standard); }
+
+@keyframes kx-error-summary-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .kx-error-summary:not([hidden]) { animation: none; } }

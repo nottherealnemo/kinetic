@@ -1,0 +1,42 @@
+/* Kinetic — Tooltip
+   The wrapper owns hover, so the pointer can move from the trigger onto the
+   tooltip without it closing (WCAG 1.4.13). */
+.kx-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.kx-tooltip {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(100% + var(--kx-tooltip-offset));
+  width: max-content;
+  max-width: var(--kx-tooltip-maxWidth);
+  padding: var(--kx-tooltip-paddingY) var(--kx-tooltip-paddingX);
+  border-radius: var(--kx-tooltip-radius);
+  background: var(--kx-color-bg-inverse);
+  color: var(--kx-color-fg-inverse);
+  font-family: var(--kx-font-family-sans);
+  font-size: var(--kx-tooltip-font-size);
+  line-height: var(--kx-font-leading-snug);
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+.kx-tooltip-wrap[data-placement="bottom"] .kx-tooltip {
+  bottom: auto;
+  top: calc(100% + var(--kx-tooltip-offset));
+}
+/* Invisible bridge across the offset gap so hover isn't lost in transit. */
+.kx-tooltip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: var(--kx-tooltip-offset);
+}
+.kx-tooltip-wrap[data-placement="bottom"] .kx-tooltip::before { top: auto; bottom: 100%; }
+
+.kx-tooltip[hidden] { display: none; }

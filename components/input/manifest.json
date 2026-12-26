@@ -1,0 +1,188 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "input",
+  "name": "Input",
+  "version": "0.2.0",
+  "category": "forms",
+  "tags": [
+    "form",
+    "field",
+    "text",
+    "email",
+    "password",
+    "search"
+  ],
+  "summary": "Single-line text entry with a visible label and optional helper or error message.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "field"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.subtle",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.strong",
+      "color.border.focus",
+      "color.status.danger.bg",
+      "shadow.focus",
+      "input.radius",
+      "input.height.sm",
+      "input.height.md",
+      "input.height.lg",
+      "input.paddingX",
+      "input.font.size",
+      "input.border.width",
+      "input.placeholder.color",
+      "color.bg.elevated",
+      "color.border.control"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/input/input.css",
+      "type": "css"
+    },
+    {
+      "path": "components/input/input.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "state": {
+      "type": "enum",
+      "values": [
+        "default",
+        "error",
+        "success"
+      ],
+      "default": "default"
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "Always rendered; placeholder is never a substitute."
+    },
+    "hint": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string",
+      "notes": "Sets aria-invalid, linked via aria-describedby."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "type": {
+      "type": "enum",
+      "values": [
+        "text",
+        "email",
+        "password",
+        "search",
+        "tel",
+        "url",
+        "number"
+      ],
+      "default": "text"
+    }
+  },
+  "selectors": {
+    "root": ".kx-field",
+    "control": ".kx-input",
+    "label": ".kx-field-label",
+    "hint": ".kx-field-hint",
+    "error": ".kx-field-error"
+  },
+  "examples": [
+    {
+      "title": "Email with hint",
+      "snippet": "<label class=\"kx-field\">\n  <span class=\"kx-field-label\">Work email</span>\n  <input class=\"kx-input\" type=\"email\" name=\"email\" required />\n  <span class=\"kx-field-hint\">We’ll only use this to sign you in.</span>\n</label>"
+    },
+    {
+      "title": "Error state",
+      "snippet": "<label class=\"kx-field\" data-state=\"error\">\n  <span class=\"kx-field-label\">Password</span>\n  <input class=\"kx-input\" type=\"password\" aria-invalid=\"true\" aria-describedby=\"pw-err\" />\n  <span id=\"pw-err\" class=\"kx-field-error\">Must contain at least 10 characters.</span>\n</label>"
+    }
+  ],
+  "accessibility": {
+    "label": "Every input has a visible <label>. Placeholder text is never a substitute.",
+    "aria": [
+      "aria-invalid when in error",
+      "aria-describedby ties the error id",
+      "aria-required mirrors the required attr"
+    ],
+    "focus": "Focus ring uses shadow.focus; the border also switches to border.focus.",
+    "contrast": "Placeholder uses fg.subtle, which meets WCAG AA for non-text UI on both themes."
+  },
+  "do": [
+    "Keep labels above the field.",
+    "Explain requirements in the hint, not just in the error.",
+    "Reserve space for error text to avoid layout shift."
+  ],
+  "dont": [
+    "Don't rely on placeholder as a label.",
+    "Don't hide errors behind tooltips.",
+    "Don't disable fields without context."
+  ],
+  "recommendedWith": [
+    "button",
+    "card"
+  ],
+  "discovery": {
+    "aliases": [
+      "text field",
+      "text input",
+      "textbox",
+      "email field",
+      "number field"
+    ],
+    "tasks": [
+      "enter an email address",
+      "single line of text in a form",
+      "type an exact number",
+      "a plain one-line text box"
+    ],
+    "neighbors": [
+      {
+        "id": "field",
+        "choose": "Input is the text box itself; Field puts the label, help text and error message around it (or around any other control)."
+      },
+      {
+        "id": "input-group",
+        "choose": "Input Group joins the text box with fixed text or an inline button (https://, $, Copy, Show); a plain Input has neither."
+      },
+      {
+        "id": "textarea",
+        "choose": "Textarea for several lines of text; Input for one line."
+      },
+      {
+        "id": "combobox",
+        "choose": "Combobox suggests values from a list as you type; Input is free text."
+      },
+      {
+        "id": "tag-input",
+        "choose": "Tag Input turns several typed values into tags; Input holds one value."
+      }
+    ]
+  }
+}

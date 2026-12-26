@@ -1,0 +1,179 @@
+/* Kinetic — Stepper (progress through a multi-step task) */
+.kx-stepper {
+  container-type: inline-size;
+  display: flex;
+  gap: var(--kx-stepper-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: kx-step;
+  font-family: var(--kx-font-family-sans);
+  color: var(--kx-color-fg-default);
+}
+
+.kx-stepper-step {
+  counter-increment: kx-step;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kx-stepper-gap);
+}
+
+/* Connector line between steps (horizontal). */
+.kx-stepper-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--kx-stepper-marker-size) / 2 - var(--kx-stepper-connector-width) / 2);
+  left: calc(var(--kx-stepper-marker-size) + var(--kx-stepper-gap));
+  right: 0;
+  height: var(--kx-stepper-connector-width);
+  border-radius: 1px;
+  background: var(--kx-color-border-default);
+  z-index: 0;
+}
+.kx-stepper-step[data-status="complete"]:not(:last-child)::after { background: var(--kx-color-action-bg); }
+
+.kx-stepper-marker {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--kx-stepper-marker-size);
+  height: var(--kx-stepper-marker-size);
+  border: var(--kx-stepper-marker-border-width) solid var(--kx-color-border-strong);
+  border-radius: var(--kx-radius-pill);
+  background: var(--kx-color-bg-default);
+  color: var(--kx-color-fg-muted);
+  font-size: var(--kx-stepper-marker-font-size);
+  font-weight: var(--kx-stepper-marker-font-weight);
+  font-variant-numeric: tabular-nums;
+}
+.kx-stepper-marker::before { content: counter(kx-step); }
+
+/* Label sits on the surface, padded so the connector line stops before it. */
+.kx-stepper-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-right: var(--kx-stepper-gap);
+  background: var(--kx-color-bg-default);
+}
+.kx-stepper-label {
+  font-size: var(--kx-stepper-label-font-size);
+  font-weight: var(--kx-stepper-label-font-weight);
+  line-height: var(--kx-stepper-marker-size);
+  color: var(--kx-color-fg-muted);
+  overflow-wrap: anywhere;
+}
+.kx-stepper-description {
+  font-size: var(--kx-stepper-description-font-size);
+  color: var(--kx-color-fg-muted);
+}
+
+.kx-stepper-step[data-status="current"] .kx-stepper-marker {
+  border-color: var(--kx-color-action-bg);
+  color: var(--kx-color-fg-default);
+  box-shadow: 0 0 0 3px var(--kx-color-bg-muted);
+}
+.kx-stepper-step[data-status="current"] .kx-stepper-label,
+.kx-stepper-step[data-status="complete"] .kx-stepper-label,
+.kx-stepper-step[data-status="error"] .kx-stepper-label { color: var(--kx-color-fg-default); }
+
+.kx-stepper-step[data-status="complete"] .kx-stepper-marker {
+  border-color: var(--kx-color-action-bg);
+  background: var(--kx-color-action-bg);
+  color: var(--kx-color-action-fg);
+}
+/* Lucide "check" (icons/lucide, ISC/MIT, see LICENSE-lucide.txt), drawn in the marker's colour. */
+.kx-stepper-step[data-status="complete"] .kx-stepper-marker::before {
+  content: "";
+  width: 60%;
+  height: 60%;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>") center / contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>") center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .kx-stepper-step[data-status="complete"] .kx-stepper-marker::before { forced-color-adjust: none; background: CanvasText; }
+}
+
+.kx-stepper-step[data-status="error"] .kx-stepper-marker {
+  border-color: var(--kx-color-status-danger-bg);
+  background: var(--kx-color-status-danger-bg);
+  color: var(--kx-color-status-danger-fg);
+}
+.kx-stepper-step[data-status="error"] .kx-stepper-marker::before {
+  content: ""; width: 60%; height: 60%; background: currentColor;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg>") center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .kx-stepper-step[data-status="error"] .kx-stepper-marker::before { forced-color-adjust: none; background: CanvasText; }
+}
+.kx-stepper-step[data-status="error"] .kx-stepper-description {
+  color: color-mix(in srgb, var(--kx-color-status-danger-bg) 65%, var(--kx-color-fg-default));
+}
+
+/* Vertical orientation: steps stack, the connector runs down the markers. */
+.kx-stepper[data-orientation="vertical"] { flex-direction: column; gap: 0; }
+.kx-stepper[data-orientation="vertical"] .kx-stepper-step { padding-bottom: var(--kx-space-5); }
+.kx-stepper[data-orientation="vertical"] .kx-stepper-step:not(:last-child)::after {
+  top: var(--kx-stepper-marker-size);
+  bottom: 0;
+  left: calc(var(--kx-stepper-marker-size) / 2 - var(--kx-stepper-connector-width) / 2);
+  right: auto;
+  width: var(--kx-stepper-connector-width);
+  height: auto;
+}
+.kx-stepper[data-orientation="vertical"] .kx-stepper-step:last-child { padding-bottom: 0; }
+
+/* Narrow containers: horizontal steppers keep every marker and show only
+   the current step's label, so nothing wraps or clips at 320px. */
+@container (max-width: 520px) {
+  .kx-stepper:not([data-orientation="vertical"]) .kx-stepper-step { flex: 0 0 auto; }
+  .kx-stepper:not([data-orientation="vertical"]) .kx-stepper-step[aria-current="step"] { flex: 1 1 auto; }
+  .kx-stepper:not([data-orientation="vertical"]) .kx-stepper-step:not([aria-current="step"]) .kx-stepper-text,
+  .kx-stepper:not([data-orientation="vertical"]) .kx-stepper-description { display: none; }
+  .kx-stepper:not([data-orientation="vertical"]) .kx-stepper-step::after { display: none; }
+}
+
+.kx-stepper-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Multi-step form panels driven by stepper.js */
+.kx-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kx-stepper-panel-gap);
+  min-width: 0;
+}
+.kx-steps-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kx-stepper-panel-gap);
+  min-width: 0;
+}
+.kx-steps-panel[hidden],
+.kx-steps-done[hidden] { display: none; }
+.kx-steps-panel :is(h1, h2, h3):focus { outline: none; }
+.kx-steps-panel :is(h1, h2, h3):focus-visible { outline: none; box-shadow: var(--kx-shadow-focus); border-radius: var(--kx-radius-sm); }
+.kx-steps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--kx-space-2);
+}

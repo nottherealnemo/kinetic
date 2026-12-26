@@ -1,0 +1,80 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "switch",
+  "name": "Switch",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": ["form", "toggle", "boolean", "setting", "on", "off"],
+  "summary": "Immediate on/off control, like a physical toggle. Changes take effect without a submit.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default", "color.bg.muted", "color.fg.default", "color.fg.muted", "color.fg.disabled",
+      "color.border.default", "color.border.strong", "color.border.focus",
+      "color.action.bg", "color.action.fg", "shadow.focus",
+      "switch.track.width", "switch.track.height", "switch.thumb.size", "switch.radius", "switch.gap"
+    ]
+  },
+  "files": [
+    { "path": "components/switch/switch.css",  "type": "css" },
+    { "path": "components/switch/switch.html", "type": "example" }
+  ],
+  "variants": {},
+  "props": {
+    "label":    { "type": "string",  "required": true },
+    "hint":     { "type": "string",  "notes": "Explains what the switch does when on." },
+    "checked":  { "type": "boolean", "default": false },
+    "disabled": { "type": "boolean", "default": false },
+    "name":     { "type": "string" }
+  },
+  "selectors": {
+    "root":    ".kx-switch",
+    "control": ".kx-switch-input",
+    "track":   ".kx-switch-track",
+    "thumb":   ".kx-switch-thumb",
+    "label":   ".kx-switch-label"
+  },
+  "examples": [
+    {
+      "title":   "Notification setting",
+      "snippet": "<label class=\"kx-switch\">\n  <input type=\"checkbox\" role=\"switch\" class=\"kx-switch-input\" checked />\n  <span class=\"kx-switch-track\" aria-hidden=\"true\"><span class=\"kx-switch-thumb\"></span></span>\n  <span class=\"kx-switch-label\">Email notifications<span class=\"kx-field-hint\">We'll send a daily digest at 9am.</span></span>\n</label>"
+    }
+  ],
+  "accessibility": {
+    "role":     "role=\"switch\" on a native checkbox; the browser announces the state and the native form submits correctly.",
+    "keyboard": ["Space toggles", "Tab receives focus"],
+    "focus":    "Focus ring is on the hidden input; the track picks up a visible ring via CSS."
+  },
+  "do": [
+    "Use for settings that apply immediately.",
+    "Pair with a hint if the effect isn't obvious."
+  ],
+  "dont": [
+    "Don't use for choices that need Save to take effect — use Checkbox.",
+    "Don't label the on/off states inside the thumb; label the control."
+  ],
+  "recommendedWith": ["checkbox", "card"],
+  "discovery": {
+    "aliases": [
+      "toggle",
+      "toggle switch",
+      "on off switch",
+      "lightswitch"
+    ],
+    "tasks": [
+      "turn a setting on or off immediately",
+      "enable notifications toggle"
+    ],
+    "neighbors": [
+      {
+        "id": "checkbox",
+        "choose": "Checkbox is a form choice submitted later; Switch takes effect at once."
+      },
+      {
+        "id": "filter-chip",
+        "choose": "Filter Chip toggles a filter on a list; Switch toggles a setting."
+      }
+    ]
+  }
+}

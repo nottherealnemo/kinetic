@@ -1,0 +1,171 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "tree-view",
+  "name": "Tree View",
+  "version": "0.1.0",
+  "category": "navigation",
+  "tags": [
+    "tree",
+    "tree view",
+    "hierarchy",
+    "nested",
+    "folders",
+    "outline",
+    "file tree"
+  ],
+  "summary": "A nested, expandable list for browsing a hierarchy — folders, categories, an org chart — and selecting one item. Full keyboard support: arrows, open / close, type-ahead.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.disabled",
+      "color.border.focus",
+      "color.action.bg",
+      "tree-view.row.minHeight",
+      "tree-view.row.minHeight.touch",
+      "tree-view.row.paddingX",
+      "tree-view.row.radius",
+      "tree-view.indent",
+      "tree-view.font.size",
+      "tree-view.toggle.size",
+      "tree-view.count.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/tree-view/tree-view.css",
+      "type": "css"
+    },
+    {
+      "path": "components/tree-view/tree-view.js",
+      "type": "script"
+    },
+    {
+      "path": "components/tree-view/tree-view.html",
+      "type": "example"
+    },
+    {
+      "path": "components/tree-view/LICENSE-lucide.txt",
+      "type": "license"
+    }
+  ],
+  "variants": {
+    "selection": {
+      "type": "enum",
+      "values": [
+        "single"
+      ],
+      "default": "single",
+      "notes": "One selected item (aria-selected='true'). Multi-select is not supported."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "aria-label on the role='tree' list, e.g. 'Folders'."
+    },
+    "items": {
+      "type": "array",
+      "required": true,
+      "notes": "Nested items: label, value (data-value), optional count (.kx-tree-count), children (ul role='group') with aria-expanded on the parent, optional disabled (aria-disabled)."
+    },
+    "selected": {
+      "type": "string",
+      "notes": "The item with aria-selected='true'; it is the Tab stop."
+    },
+    "empty": {
+      "type": "string",
+      "notes": "When there are no items, render a .kx-tree-empty message instead of an empty tree."
+    }
+  },
+  "events": {
+    "kx-tree-select": "On the tree when an item is selected. detail { value, label, path }.",
+    "kx-tree-toggle": "On the tree when a parent opens or closes. detail { value, open }."
+  },
+  "api": {
+    "selectTreeItem(tree, value)": "Select by data-value from app code, opening its ancestors; focus does not move. Fires kx-tree-select."
+  },
+  "selectors": {
+    "root": ".kx-tree",
+    "item": "[role='treeitem']",
+    "row": ".kx-tree-row",
+    "toggle": ".kx-tree-toggle",
+    "label": ".kx-tree-label",
+    "count": ".kx-tree-count",
+    "empty": ".kx-tree-empty"
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "snippet": "<ul class=\"kx-tree\" role=\"tree\" aria-label=\"Folders\" data-kx-tree>\n  <li role=\"treeitem\" data-value=\"brand\" aria-expanded=\"true\" aria-selected=\"false\">\n    <span class=\"kx-tree-row\"><span class=\"kx-tree-toggle\" aria-hidden=\"true\"></span><span class=\"kx-tree-label\">Brand</span><span class=\"kx-tree-count\">9</span></span>\n    <ul role=\"group\">\n      <li role=\"treeitem\" data-value=\"logos\" aria-selected=\"true\"><span class=\"kx-tree-row\"><span class=\"kx-tree-toggle\" aria-hidden=\"true\"></span><span class=\"kx-tree-label\">Logos</span><span class=\"kx-tree-count\">5</span></span></li>\n      <li role=\"treeitem\" data-value=\"colors\" aria-selected=\"false\"><span class=\"kx-tree-row\"><span class=\"kx-tree-toggle\" aria-hidden=\"true\"></span><span class=\"kx-tree-label\">Colour swatches</span><span class=\"kx-tree-count\">4</span></span></li>\n    </ul>\n  </li>\n  <li role=\"treeitem\" data-value=\"product\" aria-expanded=\"false\" aria-selected=\"false\">\n    <span class=\"kx-tree-row\"><span class=\"kx-tree-toggle\" aria-hidden=\"true\"></span><span class=\"kx-tree-label\">Product</span><span class=\"kx-tree-count\">11</span></span>\n    <ul role=\"group\">\n      <li role=\"treeitem\" data-value=\"screens\" aria-selected=\"false\"><span class=\"kx-tree-row\"><span class=\"kx-tree-toggle\" aria-hidden=\"true\"></span><span class=\"kx-tree-label\">Screens</span><span class=\"kx-tree-count\">7</span></span></li>\n      <li role=\"treeitem\" data-value=\"illustrations\" aria-selected=\"false\"><span class=\"kx-tree-row\"><span class=\"kx-tree-toggle\" aria-hidden=\"true\"></span><span class=\"kx-tree-label\">Illustrations</span><span class=\"kx-tree-count\">4</span></span></li>\n    </ul>\n  </li>\n</ul>"
+    }
+  ],
+  "accessibility": {
+    "role": "WAI-ARIA tree: role='tree' with role='treeitem' items and role='group' children; parents carry aria-expanded; level comes from the nesting.",
+    "keyboard": [
+      "Up / Down Arrow move through visible items",
+      "Right Arrow opens a closed parent, or moves to its first child",
+      "Left Arrow closes an open parent, or moves to the parent",
+      "Home / End jump to the first / last visible item",
+      "Enter / Space select; typing a letter jumps to the next item starting with it"
+    ],
+    "focus": "One Tab stop (roving tabindex) on the selected item. Closing a parent that contains focus moves focus to the parent.",
+    "aria": [
+      "Selection is shown with a bar and bold text as well as a tint.",
+      "Long labels are cut with an ellipsis and keep the full text in a title; indentation is capped so deep levels fit at 320px."
+    ]
+  },
+  "do": [
+    "Use it for real hierarchies more than one level deep that people browse: folders, categories, locations.",
+    "Show counts when they help people pick a branch.",
+    "Open the branch that contains the selected item."
+  ],
+  "dont": [
+    "Don't use it for app navigation between pages — use Sidebar.",
+    "Don't use it for a flat list or one level of groups — use a list or Accordion.",
+    "Don't put buttons or links inside rows; keep one action per row (select)."
+  ],
+  "recommendedWith": [
+    "accordion",
+    "filter-chip",
+    "empty-state"
+  ],
+  "discovery": {
+    "aliases": [
+      "tree",
+      "treeview",
+      "folder tree",
+      "file tree",
+      "file browser",
+      "nested list",
+      "hierarchy browser",
+      "outline view",
+      "category tree"
+    ],
+    "tasks": [
+      "browse nested folders and pick one",
+      "show categories with subcategories that expand",
+      "navigate a hierarchy with the keyboard",
+      "pick a location from countries, regions and cities"
+    ],
+    "neighbors": [
+      {
+        "id": "sidebar",
+        "choose": "Sidebar is app navigation between pages with one level of groups; Tree View browses nested data and selects an item."
+      },
+      {
+        "id": "accordion",
+        "choose": "Accordion collapses content sections; Tree View navigates and selects within a hierarchy."
+      },
+      {
+        "id": "breadcrumb",
+        "choose": "Breadcrumb shows where you are in a hierarchy; Tree View lets you move through it."
+      }
+    ]
+  }
+}

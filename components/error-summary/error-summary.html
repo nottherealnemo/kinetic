@@ -1,0 +1,17 @@
+<!-- Kinetic — Error Summary. Load field, alert and error-summary CSS, plus field.js and error-summary.js. The script writes the title and list. -->
+<form class="kx-fieldset" novalidate>
+  <div class="kx-alert kx-error-summary" data-tone="danger" data-kx-error-summary hidden></div>
+
+  <div class="kx-field" data-validate data-error-required="Enter your full name.">
+    <label class="kx-field-label" for="es-name">Full name</label>
+    <input class="kx-input" id="es-name" required autocomplete="name" />
+    <span class="kx-field-error" hidden></span>
+  </div>
+  <div class="kx-field" data-validate data-error-required="Enter your work email." data-error-type="Enter an email address like name@company.com.">
+    <label class="kx-field-label" for="es-email">Work email</label>
+    <input class="kx-input" id="es-email" type="email" required autocomplete="email" />
+    <span class="kx-field-error" hidden></span>
+  </div>
+
+  <button class="kx-btn" data-intent="primary" type="submit">Send request</button>
+</form>

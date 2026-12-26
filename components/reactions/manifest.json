@@ -1,0 +1,125 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "reactions",
+  "name": "Reactions",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "reaction",
+    "emoji",
+    "like",
+    "vote"
+  ],
+  "summary": "Emoji people answered a message with, each a toggle button with its count. Yours are marked; pressing one adds or takes back your own.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.muted",
+      "color.fg.default",
+      "color.border.strong",
+      "color.border.focus",
+      "color.action.bg",
+      "color.accent.bg",
+      "color.bg.elevated",
+      "reactions.height",
+      "reactions.paddingX",
+      "reactions.gap",
+      "reactions.radius",
+      "reactions.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/reactions/reactions.css",
+      "type": "css"
+    },
+    {
+      "path": "components/reactions/reactions.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "emoji": {
+      "type": "string",
+      "required": true,
+      "notes": "In a span with aria-hidden='true'; the button's aria-label says it in words."
+    },
+    "count": {
+      "type": "number",
+      "required": true,
+      "notes": "How many people gave it."
+    },
+    "people": {
+      "type": "string",
+      "required": true,
+      "notes": "Who gave it, in aria-label and title."
+    },
+    "pressed": {
+      "type": "boolean",
+      "default": false,
+      "notes": "aria-pressed='true' when you are one of them."
+    }
+  },
+  "selectors": {
+    "root": ".kx-reactions",
+    "item": ".kx-reaction"
+  },
+  "examples": [
+    {
+      "title": "Two reactions",
+      "snippet": "<div class=\"kx-reactions\" role=\"group\" aria-label=\"Reactions\">\n  <button type=\"button\" class=\"kx-reaction\" aria-pressed=\"true\" aria-label=\"Party, 3: You, Linh Ha, Dao Vu\" title=\"You, Linh Ha, Dao Vu\"><span aria-hidden=\"true\">🎉</span><span>3</span></button>\n  <button type=\"button\" class=\"kx-reaction\" aria-pressed=\"false\" aria-label=\"Eyes, 1: Tuan Anh\" title=\"Tuan Anh\"><span aria-hidden=\"true\">👀</span><span>1</span></button>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "A labelled group of toggle buttons.",
+    "keyboard": [
+      "Tab moves between reactions",
+      "Enter or Space adds or takes back your own"
+    ],
+    "focus": "After taking back the last one, move the focus to the button that adds a reaction, as this one is gone.",
+    "aria": [
+      "aria-pressed says whether you gave it.",
+      "aria-label has the emoji's name, the count and who: “Party, 3: You, Linh Ha, Dao Vu”."
+    ]
+  },
+  "do": [
+    "Leave out an emoji once nobody gives it any more.",
+    "Put a button that opens the Emoji Picker after them.",
+    "Say who reacted, not only how many."
+  ],
+  "dont": [
+    "Don't use it to filter a list; that is Filter Chip.",
+    "Don't rely on the border alone: aria-pressed carries the state."
+  ],
+  "recommendedWith": [
+    "emoji-picker",
+    "avatar",
+    "popover"
+  ],
+  "discovery": {
+    "aliases": [
+      "emoji reactions",
+      "reaction bar",
+      "reaction chips",
+      "like button",
+      "emoji counts"
+    ],
+    "tasks": [
+      "react to a comment with an emoji",
+      "show how many people liked a message",
+      "see who reacted to a post"
+    ],
+    "neighbors": [
+      {
+        "id": "emoji-picker",
+        "choose": "Emoji Picker is where a new emoji is chosen; Reactions shows the ones already given."
+      },
+      {
+        "id": "filter-chip",
+        "choose": "Filter Chip narrows a list; Reactions records an answer to one message."
+      }
+    ]
+  }
+}

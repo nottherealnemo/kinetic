@@ -1,0 +1,80 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "badge",
+  "name": "Badge",
+  "version": "0.1.0",
+  "category": "status",
+  "tags": ["tag", "pill", "label", "status", "chip"],
+  "summary": "A small, high-density tag for status, metadata or counts.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.muted", "color.fg.muted", "color.fg.default",
+      "color.accent.bg", "color.accent.fg",
+      "color.status.success.bg", "color.status.warning.bg",
+      "color.status.danger.bg",  "color.status.info.bg",
+      "badge.radius", "badge.font.size", "badge.font.weight",
+      "badge.paddingX", "badge.paddingY", "badge.height"
+    ]
+  },
+  "files": [
+    { "path": "components/badge/badge.css",  "type": "css" },
+    { "path": "components/badge/badge.html", "type": "example" }
+  ],
+  "variants": {
+    "tone": {
+      "type": "enum",
+      "values": ["neutral", "accent", "success", "warning", "danger", "info"],
+      "default": "neutral"
+    }
+  },
+  "props": {
+    "count": { "type": "number", "notes": "When present, caps display at 99+." }
+  },
+  "selectors": { "root": ".kx-badge" },
+  "examples": [
+    {
+      "title":   "Status badges",
+      "snippet": "<span class=\"kx-badge\">draft</span>\n<span class=\"kx-badge\" data-tone=\"success\">live</span>\n<span class=\"kx-badge\" data-tone=\"warning\">at risk</span>\n<span class=\"kx-badge\" data-tone=\"danger\">blocked</span>"
+    }
+  ],
+  "accessibility": {
+    "role":  "Decorative by default. If it conveys status, wrap the label with a visually hidden prefix (e.g., 'Status: ').",
+    "aria":  ["Prefer visible text over color alone — tone is not sufficient for color-blind users."]
+  },
+  "do": [
+    "Use tone consistently: success = shipped, warning = needs attention, danger = failed.",
+    "Keep text to one short word or a tiny number."
+  ],
+  "dont": [
+    "Don't use badges as buttons.",
+    "Don't rely on color alone; add a word."
+  ],
+  "recommendedWith": ["card", "button"],
+  "discovery": {
+    "aliases": [
+      "status label",
+      "pill",
+      "tag label",
+      "status chip",
+      "lozenge",
+      "count bubble"
+    ],
+    "tasks": [
+      "small coloured label with a status like new or beta",
+      "show a count next to a heading",
+      "mark a row as draft or live"
+    ],
+    "neighbors": [
+      {
+        "id": "filter-chip",
+        "choose": "Filter Chip is a button people press to filter; Badge is a static label."
+      },
+      {
+        "id": "tag-input",
+        "choose": "Tag Input tags are values people type and remove; Badge is read-only."
+      }
+    ]
+  }
+}

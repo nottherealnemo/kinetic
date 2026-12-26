@@ -1,0 +1,169 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "chat-message",
+  "name": "Chat Message",
+  "version": "0.1.0",
+  "category": "chat",
+  "tags": [
+    "chat",
+    "ai",
+    "assistant",
+    "message",
+    "streaming",
+    "markdown"
+  ],
+  "summary": "One turn in a chat with an assistant: the person's words, or a reply that thinks, is written piece by piece and ends with copy, feedback and write again. Formatted text is drawn safely from plain text.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button"
+    ],
+    "tokens": [
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.subtle",
+      "color.border.strong",
+      "color.border.focus",
+      "color.accent.bg.pressed",
+      "color.accent.fg",
+      "color.link",
+      "color.link.hover",
+      "color.status.danger.bg",
+      "chat-message.gap",
+      "chat-message.paddingX",
+      "chat-message.paddingY",
+      "chat-message.radius",
+      "chat-message.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/chat-message/chat-message.css",
+      "type": "css"
+    },
+    {
+      "path": "components/chat-message/chat-message.js",
+      "type": "script"
+    },
+    {
+      "path": "components/chat-message/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/chat-message/chat-message.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "from": {
+      "type": "enum",
+      "values": [
+        "assistant",
+        "user"
+      ],
+      "default": "assistant",
+      "notes": "data-from. A reply is plain text on the surface; what a person wrote is a bubble."
+    },
+    "state": {
+      "type": "enum",
+      "values": [
+        "thinking",
+        "writing",
+        "done",
+        "stopped",
+        "failed"
+      ],
+      "default": "thinking",
+      "notes": "data-state, set by the methods of the message."
+    }
+  },
+  "props": {
+    "text": {
+      "type": "string",
+      "notes": "Untrusted. A reply is read as simple Markdown: paragraphs, headings, lists, quotes, code, bold, italic, links. Tables and pictures are not drawn."
+    },
+    "name": {
+      "type": "string",
+      "default": "Assistant",
+      "notes": "Who speaks, for screen readers."
+    }
+  },
+  "events": {
+    "kx-chat-message-state": "The reply changed state. detail { state, message }.",
+    "kx-chat-message-action": "copy, regenerate or feedback was pressed. detail { action, value, message }; feedback value is up, down or null."
+  },
+  "api": {
+    "createChatMessage({ from, text, name })": "A message: { el, text, state, signal, thinking(label), append(text), attach(node), finish(), stop(), fail(reason), restart() }.",
+    "writeFormatted(el, text)": "Draw simple Markdown into an element as nodes, never as HTML.",
+    "safeLink(address)": "A URL for an http(s) or same-site address, else null."
+  },
+  "selectors": {
+    "root": ".kx-chat-message",
+    "content": ".kx-chat-message-content",
+    "thinking": ".kx-chat-message-thinking",
+    "extras": ".kx-chat-message-extras",
+    "note": ".kx-chat-message-note",
+    "actions": ".kx-chat-message-actions"
+  },
+  "examples": [
+    {
+      "title": "Chat Message",
+      "snippet": "<div id=\"reply\"></div>\n<script type=\"module\">\n  import { createChatMessage } from \"/kinetic/components/chat-message/chat-message.js\";\n  const reply = createChatMessage({ from: \"assistant\" });\n  document.getElementById(\"reply\").append(reply.el);\n  reply.thinking(\"Reading Marketing tasks\");\n  reply.append(\"**Two** tasks are late:\\n\\n- Launch email\\n- Pricing page copy\");\n  reply.finish();\n</script>"
+    }
+  ],
+  "accessibility": {
+    "role": "article named after who speaks. aria-busy while it is written.",
+    "keyboard": [
+      "Tab moves through links, code blocks and the actions",
+      "Enter or Space presses an action"
+    ],
+    "focus": "Write again moves the focus to the message, because its buttons go away.",
+    "aria": [
+      "Good reply and Poor reply are toggle buttons with aria-pressed.",
+      "Copied is said in a status.",
+      "Conversation announces the finished reply once; the message itself is not a live region."
+    ]
+  },
+  "do": [
+    "Say what is being done while thinking: Reading Marketing tasks.",
+    "Pass reply.signal to whatever fetches the words, so Stop really stops it."
+  ],
+  "dont": [
+    "Don't pass HTML; tags are shown as text.",
+    "Don't put the reply in a box inside the panel's box."
+  ],
+  "recommendedWith": [
+    "conversation",
+    "source-card",
+    "action-confirmation",
+    "access-notice"
+  ],
+  "discovery": {
+    "aliases": [
+      "ai message",
+      "chat bubble",
+      "assistant reply",
+      "thinking indicator",
+      "typing indicator",
+      "streaming text",
+      "message actions"
+    ],
+    "tasks": [
+      "show an ai reply while it is being written",
+      "show that the assistant is thinking",
+      "copy regenerate or rate an ai answer",
+      "render markdown from a language model safely"
+    ],
+    "neighbors": [
+      {
+        "id": "conversation",
+        "choose": "Conversation is the scrolling list that holds the messages and announces them; Chat Message is one turn."
+      },
+      {
+        "id": "reactions",
+        "choose": "Reactions are emoji from several people on a comment; Chat Message has one person's private feedback on a reply."
+      }
+    ]
+  }
+}

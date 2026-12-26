@@ -1,0 +1,83 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "radio-group",
+  "name": "Radio Group",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": ["form", "choice", "exclusive", "single-select", "options"],
+  "summary": "Pick exactly one option from a small, visible set.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default", "color.bg.muted", "color.fg.default", "color.fg.muted", "color.fg.disabled",
+      "color.border.default", "color.border.strong", "color.border.focus",
+      "color.action.bg", "color.action.fg", "shadow.focus",
+      "radio.size", "radio.border.width", "radio.gap"
+    ]
+  },
+  "files": [
+    { "path": "components/radio-group/radio-group.css",  "type": "css" },
+    { "path": "components/radio-group/radio-group.html", "type": "example" }
+  ],
+  "variants": {
+    "orientation": { "type": "enum", "values": ["vertical", "horizontal"], "default": "vertical" }
+  },
+  "props": {
+    "name":     { "type": "string",  "required": true, "notes": "Shared across radios in the group." },
+    "value":    { "type": "string",  "notes": "Currently selected value." },
+    "disabled": { "type": "boolean", "default": false }
+  },
+  "selectors": {
+    "root":    ".kx-radio-group",
+    "option":  ".kx-radio",
+    "input":   ".kx-radio-input",
+    "box":     ".kx-radio-dot",
+    "label":   ".kx-radio-label",
+    "legend":  ".kx-radio-legend"
+  },
+  "examples": [
+    {
+      "title":   "Pick a billing cycle",
+      "snippet": "<fieldset class=\"kx-radio-group\" role=\"radiogroup\" aria-labelledby=\"bl\">\n  <legend id=\"bl\" class=\"kx-radio-legend\">Billing cycle</legend>\n  <label class=\"kx-radio\"><input type=\"radio\" name=\"cycle\" value=\"monthly\" class=\"kx-radio-input\" checked /><span class=\"kx-radio-dot\" aria-hidden=\"true\"></span><span class=\"kx-radio-label\">Monthly</span></label>\n  <label class=\"kx-radio\"><input type=\"radio\" name=\"cycle\" value=\"annual\"  class=\"kx-radio-input\" /><span class=\"kx-radio-dot\" aria-hidden=\"true\"></span><span class=\"kx-radio-label\">Annual</span></label>\n</fieldset>"
+    }
+  ],
+  "accessibility": {
+    "role":     "<fieldset role=\"radiogroup\"> with a <legend> as the group label.",
+    "keyboard": ["Arrow keys move the native selection within the group", "Tab moves in and out of the group"],
+    "focus":    "Focus ring is on each input via the dot."
+  },
+  "do": [
+    "Use when 2–5 options are mutually exclusive.",
+    "Always show all options; don't hide behind a dropdown for small sets.",
+    "Pair with a <legend> that names the group."
+  ],
+  "dont": [
+    "Don't use a radio group with more than ~7 options — switch to Select.",
+    "Don't pre-select nothing when a default is meaningful."
+  ],
+  "recommendedWith": ["checkbox", "select", "card"],
+  "discovery": {
+    "aliases": [
+      "radio buttons",
+      "radios",
+      "option buttons",
+      "single choice",
+      "choice list"
+    ],
+    "tasks": [
+      "pick exactly one option from a few that are all visible",
+      "choose a plan from three options"
+    ],
+    "neighbors": [
+      {
+        "id": "select",
+        "choose": "Select hides the options in a list (good for many); Radio Group shows every option."
+      },
+      {
+        "id": "filter-chip",
+        "choose": "Filter Chips toggle filters on a list; Radio Group is a single required form choice."
+      }
+    ]
+  }
+}

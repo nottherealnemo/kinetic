@@ -1,0 +1,29 @@
+<button type="button" class="kx-btn kx-chat-launcher" data-intent="primary" data-opens-chat="#assistant" aria-haspopup="dialog" aria-expanded="false" aria-controls="assistant"><svg data-lucide="sparkles" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>Ask</button>
+<dialog class="kx-chat-panel" id="assistant" aria-labelledby="assistant-title">
+  <header class="kx-chat-panel-header">
+    <h2 class="kx-chat-panel-title" id="assistant-title">Assistant</h2>
+    <button type="button" class="kx-btn" data-intent="ghost" data-size="sm" data-chat-close aria-label="Close assistant"><svg data-lucide="x" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </header>
+  <div class="kx-conversation">
+    <div class="kx-conversation-log" role="log" aria-live="off" aria-label="Conversation with the assistant" tabindex="0">
+      <div class="kx-conversation-empty">
+        <p class="kx-conversation-title">What would you like to know?</p>
+        <p>I can read the work your role lets you see.</p>
+        <ul class="kx-prompt-suggestions" role="list" aria-label="Suggested questions">
+          <li><button type="button" class="kx-prompt-suggestion" data-prompt="What is late in Marketing?">What is late in Marketing?</button></li>
+          <li><button type="button" class="kx-prompt-suggestion" data-prompt="Summarise my week">Summarise my week</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="kx-chat-panel-footer">
+    <form class="kx-prompt-composer">
+      <label class="kx-prompt-composer-label" for="assistant-prompt">Ask the assistant</label>
+      <textarea class="kx-prompt-composer-input" id="assistant-prompt" rows="2" maxlength="4000" placeholder="Ask about your work"></textarea>
+      <div class="kx-prompt-composer-bar">
+        <span class="kx-prompt-composer-hint" data-keys>Shift + Enter for a new line</span>
+        <button type="submit" class="kx-btn" data-intent="primary" data-size="sm" aria-label="Send"><svg data-lucide="arrow-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+      </div>
+    </form>
+  </div>
+</dialog>

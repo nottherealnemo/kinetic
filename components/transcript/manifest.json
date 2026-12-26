@@ -1,0 +1,132 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "transcript",
+  "name": "Transcript",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "speech",
+    "captions",
+    "translation",
+    "live"
+  ],
+  "summary": "What people say, written down line by line while they talk, with who said it and when. Shows a translation above the original, and follows new lines only while you are at the end.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button",
+      "skeleton"
+    ],
+    "tokens": [
+      "color.fg.default",
+      "color.fg.subtle",
+      "color.border.strong",
+      "color.border.focus",
+      "color.bg.elevated",
+      "shadow.md",
+      "transcript.gap",
+      "transcript.padding",
+      "transcript.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/transcript/transcript.css",
+      "type": "css"
+    },
+    {
+      "path": "components/transcript/transcript.js",
+      "type": "script"
+    },
+    {
+      "path": "components/transcript/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/transcript/transcript.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "aria-label on .kx-transcript-log."
+    },
+    "empty": {
+      "type": "html",
+      "notes": ".kx-transcript-empty: what is shown before the first line."
+    }
+  },
+  "events": {},
+  "api": {
+    "createTranscript(el)": "The list: { add({ name, time, text, lang, done }), loading(on), clear(), lines }. done: a line from before, which is not read out.",
+    "line": "What add() returns: { append(text), finish(), translate({ text, lang } | { busy: true } | null), remove(), text, el }."
+  },
+  "selectors": {
+    "root": ".kx-transcript",
+    "log": ".kx-transcript-log",
+    "empty": ".kx-transcript-empty",
+    "line": ".kx-transcript-line",
+    "translation": ".kx-transcript-translation",
+    "text": ".kx-transcript-text",
+    "jump": ".kx-transcript-jump"
+  },
+  "examples": [
+    {
+      "title": "Transcript",
+      "snippet": "<div class=\"kx-transcript\" style=\"height:280px\">\n  <div class=\"kx-transcript-log\" role=\"log\" aria-live=\"off\" aria-label=\"Transcript\" tabindex=\"0\">\n    <div class=\"kx-transcript-empty\"><p>The transcript starts when someone speaks.</p></div>\n  </div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "log with aria-live off, and one polite status that says each line once when it is complete.",
+    "keyboard": [
+      "The list is a Tab stop, so arrow keys and Page Up / Page Down scroll it",
+      "Latest returns to the end"
+    ],
+    "focus": "Never taken by a new line.",
+    "aria": [
+      "The original and the translation each carry their own lang.",
+      "If a translation comes right after the line, it is read out instead of the original."
+    ]
+  },
+  "do": [
+    "Give it a height: it scrolls inside.",
+    "Say near it whether something listens, and offer a way to pause."
+  ],
+  "dont": [
+    "Don't announce words one by one.",
+    "Don't show a translation without the original."
+  ],
+  "recommendedWith": [
+    "skeleton",
+    "dropdown-menu",
+    "avatar"
+  ],
+  "discovery": {
+    "aliases": [
+      "live transcript",
+      "live captions",
+      "closed captions",
+      "subtitles",
+      "speech transcript",
+      "interview transcript"
+    ],
+    "tasks": [
+      "show what people say as text while they speak",
+      "show a translation next to the original words",
+      "list who said what and when"
+    ],
+    "neighbors": [
+      {
+        "id": "conversation",
+        "choose": "Conversation is a chat with an assistant that people type into; Transcript is a record of what people say to each other."
+      },
+      {
+        "id": "chat-message",
+        "choose": "Chat Message is one written turn with actions such as copy; a line of a Transcript is only read."
+      }
+    ]
+  }
+}

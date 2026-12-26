@@ -1,0 +1,116 @@
+{
+  "artwork": [
+    {
+      "path": "components/gradient-background/assets/champagne-folds.webp",
+      "sha256": "dc4ea3665891522652f327ad3b092c57ce42426bcccab4d5f4108f56164321aa",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        768,
+        512
+      ]
+    },
+    {
+      "path": "components/gradient-background/assets/milk-glass.webp",
+      "sha256": "084c033cfaa9b0cccbe5e3c7a3b89d1be60d765639bbf71d8acd4ebdc30f57a2",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        768,
+        512
+      ]
+    },
+    {
+      "path": "components/gradient-background/assets/rose-dusk.webp",
+      "sha256": "b1759f0760f5fdb91748f62894f65356b8b99a2858a7d94de10d38220dbca164",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        768,
+        512
+      ]
+    },
+    {
+      "path": "components/gradient-background/assets/sage-mist.webp",
+      "sha256": "de3aa2a325778dfe00c73a1d4468dde765a61cbb61b7f90ce0c4bbc425546e91",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        768,
+        512
+      ]
+    },
+    {
+      "path": "components/gradient-background/assets/lavender-dusk.webp",
+      "sha256": "b0b2f3a6444371372d1b0b2625ce3cfa03e554ec50b7a5febe067a3cc4f30286",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        768,
+        512
+      ]
+    },
+    {
+      "path": "components/gradient-background/assets/smoked-bronze.webp",
+      "sha256": "4573e892b79d9f88ea190bf94a0765be705289ff72bdfba0b551e422e0534222",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        768,
+        512
+      ]
+    },
+    {
+      "path": "examples/assets/editorial-desk-lamp.webp",
+      "sha256": "0d916caa6382c7c51f9ef0ba840e15fea473b88adafb59ee671ae1f674b1b929",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        144,
+        144
+      ]
+    },
+    {
+      "path": "examples/assets/editorial-contour-tray.webp",
+      "sha256": "0567a734a5ba80d1194678d52c912950dd3e4eaf3f527be68b57d1d0534a6f39",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        144,
+        144
+      ]
+    },
+    {
+      "path": "examples/assets/editorial-studio-throw.webp",
+      "sha256": "886cef194e7974d3c8cc98071a0f3adea7a9ff14c97bf92b750d449e9b101160",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        144,
+        144
+      ]
+    }
+  ],
+  "derivatives": [
+    {
+      "path": "examples/assets/sample-lamp.webp",
+      "sha256": "929ef2d89207f44f665bb0b21a6648a9282b41c0668ded0de2d048e2716e3669",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "path": "examples/assets/sample-tray.webp",
+      "sha256": "ab38df7056c4714859f1e5def233ef0bbbd740ce9ae97add68fefe130bf556e4",
+      "origin": "Original procedural canvas artwork; no input images, models, external assets or copied geometry",
+      "generator": "scripts/generate-artwork.mjs",
+      "dimensions": [
+        720,
+        480
+      ]
+    }
+  ]
+}

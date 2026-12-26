@@ -1,0 +1,12 @@
+<button type="button" class="kx-btn" data-intent="secondary" id="notes-open" aria-expanded="false" aria-controls="notes">Notes</button>
+<!-- Kinetic's own windows load window-layers.js themselves. For a floating window of your own: -->
+<section id="notes" role="dialog" aria-label="Notes" hidden>…</section>
+<script type="module">
+  import { registerWindow, windowOpened, canOpenWindow } from "./components/window-layers/window-layers.js";
+  const notes = document.getElementById("notes"), button = document.getElementById("notes-open");
+  registerWindow(notes, () => { notes.hidden = true; button.setAttribute("aria-expanded", "false"); }); // how it gives way
+  button.addEventListener("click", () => {
+    if (!canOpenWindow(notes)) return;                                                                   // something has to be answered first
+    notes.hidden = false; button.setAttribute("aria-expanded", "true"); windowOpened(notes);             // older ones in its way give way
+  });
+</script>

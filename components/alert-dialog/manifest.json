@@ -1,0 +1,171 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "alert-dialog",
+  "name": "Alert Dialog",
+  "version": "0.1.0",
+  "category": "overlays",
+  "tags": [
+    "alertdialog",
+    "cancel",
+    "destructive",
+    "irreversible",
+    "warning",
+    "interrupt",
+    "decision"
+  ],
+  "summary": "An interrupting modal decision prompt (role=\"alertdialog\") for destructive or irreversible actions. Reuses Dialog and Button, disables backdrop dismissal, and defaults focus safely to Cancel.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "dialog",
+      "button"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.overlay",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.border.default",
+      "color.status.danger.bg",
+      "color.status.warning.bg",
+      "alert-dialog.maxWidth",
+      "alert-dialog.radius",
+      "alert-dialog.paddingY",
+      "alert-dialog.paddingX",
+      "alert-dialog.gap",
+      "alert-dialog.shadow",
+      "alert-dialog.backdrop",
+      "alert-dialog.border.width",
+      "alert-dialog.icon.size",
+      "alert-dialog.transition"
+    ]
+  },
+  "files": [
+    { "path": "components/alert-dialog/alert-dialog.css",  "type": "css" },
+    { "path": "components/alert-dialog/alert-dialog.js",   "type": "script" },
+    { "path": "components/alert-dialog/alert-dialog.html", "type": "example" }
+  ],
+  "variants": {
+    "tone": {
+      "type": "enum",
+      "values": ["neutral", "warning", "danger"],
+      "default": "danger",
+      "notes": "danger for irreversible deletion or revocation; warning for discarding unsaved changes; neutral for high-impact confirmation."
+    }
+  },
+  "props": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "notes": "ID referenced by aria-labelledby on the <dialog role=\"alertdialog\">."
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "notes": "ID referenced by aria-describedby so screen readers announce the consequence immediately."
+    },
+    "cancelLabel": {
+      "type": "string",
+      "default": "Cancel",
+      "notes": "Safe default action (value=\"cancel\"). Receives initial focus on open."
+    },
+    "confirmLabel": {
+      "type": "string",
+      "default": "Confirm",
+      "notes": "Explicit decision action (value=\"confirm\")."
+    },
+    "closeOnEscape": {
+      "type": "boolean",
+      "default": true,
+      "notes": "Escape closes with returnValue=\"cancel\". Set data-close-on-escape=\"false\" only when an explicit choice is mandatory."
+    }
+  },
+  "events": {
+    "kx-alert-dialog-confirm": "Fired on the dialog after the confirm button closes it (detail { action: 'confirm', returnValue: 'confirm' }).",
+    "kx-alert-dialog-cancel": "Fired on the dialog after Cancel or Escape closes it (detail { action: 'cancel', returnValue }).",
+    "kx-alert-dialog-close": "Fired on every close with detail { action: 'confirm' | 'cancel', returnValue }."
+  },
+  "api": {
+    "initAlertDialogs": "initAlertDialogs(root = document). Wires safe default focus, Escape cancel normalization, backdrop protection and semantic events.",
+    "openAlertDialog": "openAlertDialog(dialog, opener?). Opens an alert dialog modally with safe default focus and restores focus to opener on close."
+  },
+  "selectors": {
+    "root": "dialog.kx-dialog.kx-alert-dialog[role=\"alertdialog\"]",
+    "panel": ".kx-dialog-panel",
+    "header": ".kx-alert-dialog-header",
+    "title": ".kx-dialog-title",
+    "body": ".kx-dialog-body",
+    "footer": ".kx-dialog-footer.kx-alert-dialog-footer"
+  },
+  "examples": [
+    {
+      "title": "Destructive confirmation",
+      "snippet": "<button class=\"kx-btn\" data-intent=\"danger\" data-opens=\"#revoke-key-dialog\">Revoke API key</button>\n\n<dialog id=\"revoke-key-dialog\" class=\"kx-dialog kx-alert-dialog\" data-tone=\"danger\" role=\"alertdialog\" aria-labelledby=\"revoke-key-title\" aria-describedby=\"revoke-key-desc\">\n  <form method=\"dialog\" class=\"kx-dialog-panel\">\n    <header class=\"kx-alert-dialog-header\">\n      <div>\n        <h2 id=\"revoke-key-title\" class=\"kx-dialog-title\">Revoke production API key?</h2>\n        <p id=\"revoke-key-desc\" class=\"kx-dialog-body\">Any service authenticating with this key will fail immediately. You will need to issue a new key.</p>\n      </div>\n    </header>\n    <footer class=\"kx-dialog-footer kx-alert-dialog-footer\">\n      <button class=\"kx-btn\" data-intent=\"ghost\" type=\"submit\" value=\"cancel\" autofocus>Cancel</button>\n      <button class=\"kx-btn\" data-intent=\"danger\" type=\"submit\" value=\"confirm\">Revoke key</button>\n    </footer>\n  </form>\n</dialog>"
+    },
+    {
+      "title": "Unsaved changes warning",
+      "snippet": "<button class=\"kx-btn\" data-intent=\"secondary\" data-opens=\"#discard-draft-dialog\">Discard draft</button>\n\n<dialog id=\"discard-draft-dialog\" class=\"kx-dialog kx-alert-dialog\" data-tone=\"warning\" role=\"alertdialog\" aria-labelledby=\"discard-title\" aria-describedby=\"discard-desc\">\n  <form method=\"dialog\" class=\"kx-dialog-panel\">\n    <header class=\"kx-alert-dialog-header\">\n      <div>\n        <h2 id=\"discard-title\" class=\"kx-dialog-title\">Discard unsaved changes?</h2>\n        <p id=\"discard-desc\" class=\"kx-dialog-body\">Your edits to this webhook configuration have not been saved and will be lost.</p>\n      </div>\n    </header>\n    <footer class=\"kx-dialog-footer kx-alert-dialog-footer\">\n      <button class=\"kx-btn\" data-intent=\"ghost\" type=\"submit\" value=\"cancel\" autofocus>Keep editing</button>\n      <button class=\"kx-btn\" data-intent=\"primary\" type=\"submit\" value=\"confirm\">Discard changes</button>\n    </footer>\n  </form>\n</dialog>"
+    }
+  ],
+  "accessibility": {
+    "role": "Uses <dialog role=\"alertdialog\"> opened via showModal(), labelled by its title and described by its consequence text.",
+    "focus": "Initial focus lands safely on Cancel (or [data-alert-cancel] / non-danger control), never on a destructive button. Focus is trapped inside while open and returns to the opener on close.",
+    "keyboard": [
+      "Tab and Shift+Tab cycle within the dialog actions",
+      "Enter or Space activates the focused Cancel or Confirm button",
+      "Escape cancels cleanly with returnValue=\"cancel\""
+    ],
+    "backdrop": "Clicking the backdrop does not dismiss an Alert Dialog; the person must choose Cancel, Confirm, or press Escape."
+  },
+  "do": [
+    "Use Alert Dialog when an irreversible or destructive decision requires explicit confirmation.",
+    "Place safe default focus on Cancel (or Keep editing), never on the destructive button.",
+    "State the specific item and consequence clearly in aria-describedby."
+  ],
+  "dont": [
+    "Don't dismiss an Alert Dialog on backdrop click — require an explicit Cancel, Confirm, or Escape.",
+    "Don't put multi-field forms inside an Alert Dialog — use Dialog or Sheet.",
+    "Don't use Alert Dialog for passive status feedback — use inline Alert or Toast."
+  ],
+  "recommendedWith": [
+    "dialog",
+    "button",
+    "alert",
+    "toast"
+  ],
+  "discovery": {
+    "aliases": [
+      "confirm dialog",
+      "destructive confirmation",
+      "irreversible action prompt",
+      "interrupting confirmation",
+      "warning modal",
+      "danger prompt"
+    ],
+    "tasks": [
+      "interrupt for an irreversible or destructive decision with safe default focus on cancel",
+      "confirm discarding unsaved changes where clicking outside must not dismiss",
+      "explicit yes or no warning prompt that requires pressing cancel or confirm",
+      "ask if they are sure before permanently deleting something",
+      "choose whether to continue, with focus starting on cancel"
+    ],
+    "neighbors": [
+      {
+        "id": "dialog",
+        "choose": "Dialog is for general modal forms or dismissible tasks; Alert Dialog interrupts for a destructive or critical confirm/cancel decision, ignores backdrop clicks, and defaults focus safely to Cancel."
+      },
+      {
+        "id": "alert",
+        "choose": "Alert is an inline, non-blocking message inside the page; Alert Dialog blocks the page modally until the person chooses Cancel or Confirm."
+      },
+      {
+        "id": "toast",
+        "choose": "Toast is a brief corner announcement that disappears on its own; Alert Dialog blocks interaction and requires an explicit decision."
+      },
+      {
+        "id": "popover",
+        "choose": "Popover is a small non-modal panel anchored to a button while the page stays usable; Alert Dialog traps focus modally for a high-stakes choice."
+      }
+    ]
+  }
+}

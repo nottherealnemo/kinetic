@@ -1,0 +1,9 @@
+<div id="reply"></div>
+<script type="module">
+  import { createChatMessage } from "/kinetic/components/chat-message/chat-message.js";
+  const reply = createChatMessage({ from: "assistant" });
+  document.getElementById("reply").append(reply.el);
+  reply.thinking("Reading Marketing tasks");
+  reply.append("**Two** tasks are late:\n\n- Launch email\n- Pricing page copy");
+  reply.finish();
+</script>

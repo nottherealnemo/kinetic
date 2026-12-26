@@ -1,0 +1,141 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "chat-panel",
+  "name": "Chat Panel",
+  "version": "0.1.1",
+  "category": "chat",
+  "tags": [
+    "chat",
+    "ai",
+    "assistant",
+    "launcher",
+    "widget"
+  ],
+  "summary": "A chat that opens over a corner of the page while the page stays usable, and fills the screen on a phone. Comes with its launcher button, which shows when a reply arrived while it was closed.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button",
+      "dialog",
+      "conversation",
+      "prompt-composer",
+      "window-layers"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.fg.default",
+      "color.border.default",
+      "shadow.lg",
+      "chat-panel.width",
+      "chat-panel.height",
+      "chat-panel.inset",
+      "chat-panel.radius",
+      "chat-panel.shadow",
+      "chat-panel.border.width"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/chat-panel/chat-panel.css",
+      "type": "css"
+    },
+    {
+      "path": "components/chat-panel/chat-panel.js",
+      "type": "script"
+    },
+    {
+      "path": "components/chat-panel/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/chat-panel/chat-panel.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "data-opens-chat": {
+      "type": "string",
+      "required": true,
+      "notes": "On any button: #id of the panel. Add .kx-chat-launcher to float it in the corner."
+    }
+  },
+  "events": {
+    "kx-chat-panel-toggle": "On the panel when it opens or closes. detail { open }."
+  },
+  "api": {
+    "initChatPanels(root)": "Wire panels added after load. Close one from code with panel.close()."
+  },
+  "selectors": {
+    "root": ".kx-chat-panel",
+    "launcher": ".kx-chat-launcher",
+    "header": ".kx-chat-panel-header",
+    "title": ".kx-chat-panel-title",
+    "footer": ".kx-chat-panel-footer"
+  },
+  "examples": [
+    {
+      "title": "Chat Panel",
+      "snippet": "<button type=\"button\" class=\"kx-btn kx-chat-launcher\" data-intent=\"primary\" data-opens-chat=\"#assistant\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"assistant\"><svg data-lucide=\"sparkles\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/></svg>Ask</button>\n<dialog class=\"kx-chat-panel\" id=\"assistant\" aria-labelledby=\"assistant-title\">\n  <header class=\"kx-chat-panel-header\">\n    <h2 class=\"kx-chat-panel-title\" id=\"assistant-title\">Assistant</h2>\n    <button type=\"button\" class=\"kx-btn\" data-intent=\"ghost\" data-size=\"sm\" data-chat-close aria-label=\"Close assistant\"><svg data-lucide=\"x\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button>\n  </header>\n  <div class=\"kx-conversation\">\n    <div class=\"kx-conversation-log\" role=\"log\" aria-live=\"off\" aria-label=\"Conversation with the assistant\" tabindex=\"0\">\n      <div class=\"kx-conversation-empty\">\n        <p class=\"kx-conversation-title\">What would you like to know?</p>\n        <p>I can read the work your role lets you see.</p>\n        <ul class=\"kx-prompt-suggestions\" role=\"list\" aria-label=\"Suggested questions\">\n          <li><button type=\"button\" class=\"kx-prompt-suggestion\" data-prompt=\"What is late in Marketing?\">What is late in Marketing?</button></li>\n          <li><button type=\"button\" class=\"kx-prompt-suggestion\" data-prompt=\"Summarise my week\">Summarise my week</button></li>\n        </ul>\n      </div>\n    </div>\n  </div>\n  <div class=\"kx-chat-panel-footer\">\n    <form class=\"kx-prompt-composer\">\n      <label class=\"kx-prompt-composer-label\" for=\"assistant-prompt\">Ask the assistant</label>\n      <textarea class=\"kx-prompt-composer-input\" id=\"assistant-prompt\" rows=\"2\" maxlength=\"4000\" placeholder=\"Ask about your work\"></textarea>\n      <div class=\"kx-prompt-composer-bar\">\n        <span class=\"kx-prompt-composer-hint\" data-keys>Shift + Enter for a new line</span>\n        <button type=\"submit\" class=\"kx-btn\" data-intent=\"primary\" data-size=\"sm\" aria-label=\"Send\"><svg data-lucide=\"arrow-up\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/></svg></button>\n      </div>\n    </form>\n  </div>\n</dialog>"
+    }
+  ],
+  "accessibility": {
+    "role": "A native dialog named by its title: not modal on wide screens, modal on phones.",
+    "keyboard": [
+      "Enter or Space on the launcher opens it",
+      "Escape closes it",
+      "A notification panel, dialog or menu that opens where it is minimizes it to its launcher; it stays there, with everything in it, until it is opened again",
+      "On a phone Tab stays inside"
+    ],
+    "focus": "Moves to the text box (on a phone to the conversation, so the keyboard stays down) and returns to the opener.",
+    "aria": [
+      "aria-expanded on the launcher.",
+      "New reply is announced when one ends while the panel is closed."
+    ]
+  },
+  "do": [
+    "Keep one per app, in the same corner on every page."
+  ],
+  "dont": [
+    "Don't open it by itself.",
+    "Don't put a form that must be finished in it; use Dialog or Sheet."
+  ],
+  "recommendedWith": [
+    "conversation",
+    "prompt-composer",
+    "prompt-suggestions"
+  ],
+  "discovery": {
+    "aliases": [
+      "chat widget",
+      "chatbot",
+      "ai assistant panel",
+      "chat launcher",
+      "copilot panel",
+      "assistant window",
+      "chat popup"
+    ],
+    "tasks": [
+      "add an ai assistant that opens from a button in the corner",
+      "chatbot over the page"
+    ],
+    "neighbors": [
+      {
+        "id": "sheet",
+        "choose": "Sheet slides in from an edge and blocks the page; Chat Panel leaves the page usable."
+      },
+      {
+        "id": "popover",
+        "choose": "Popover closes when you press outside; Chat Panel stays until it is closed."
+      },
+      {
+        "id": "conversation",
+        "choose": "Conversation is the list of messages; put it on a page by itself when the chat is the page."
+      }
+    ]
+  }
+}

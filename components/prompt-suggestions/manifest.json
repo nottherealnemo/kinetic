@@ -1,0 +1,108 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "prompt-suggestions",
+  "name": "Prompt Suggestions",
+  "version": "0.1.0",
+  "category": "chat",
+  "tags": [
+    "chat",
+    "ai",
+    "prompt",
+    "starter"
+  ],
+  "summary": "A few questions people can ask with one press, to start a chat or to follow up on a reply.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.border.strong",
+      "color.border.focus",
+      "prompt-suggestions.gap",
+      "prompt-suggestions.height",
+      "prompt-suggestions.paddingX",
+      "prompt-suggestions.radius",
+      "prompt-suggestions.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/prompt-suggestions/prompt-suggestions.css",
+      "type": "css"
+    },
+    {
+      "path": "components/prompt-suggestions/prompt-suggestions.js",
+      "type": "script"
+    },
+    {
+      "path": "components/prompt-suggestions/prompt-suggestions.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "prompt": {
+      "type": "string",
+      "required": true,
+      "notes": "data-prompt: what is asked. The words on the button may be shorter."
+    }
+  },
+  "events": {},
+  "api": {
+    "createPromptSuggestions(prompts, { label })": "The list, from strings or { label, prompt } pairs. Attach it to a reply for follow-ups."
+  },
+  "selectors": {
+    "root": ".kx-prompt-suggestions",
+    "suggestion": ".kx-prompt-suggestion"
+  },
+  "examples": [
+    {
+      "title": "Prompt Suggestions",
+      "snippet": "<ul class=\"kx-prompt-suggestions\" role=\"list\" aria-label=\"Suggested questions\">\n  <li><button type=\"button\" class=\"kx-prompt-suggestion\" data-prompt=\"What is late in Marketing?\">What is late in Marketing?</button></li>\n  <li><button type=\"button\" class=\"kx-prompt-suggestion\" data-prompt=\"Summarise my week\">Summarise my week</button></li>\n</ul>"
+    }
+  ],
+  "accessibility": {
+    "role": "A named list of buttons.",
+    "keyboard": [
+      "Tab to a question, Enter or Space asks it"
+    ],
+    "focus": "Conversation moves it to the text box after asking.",
+    "aria": [
+      "The list has an aria-label."
+    ]
+  },
+  "do": [
+    "Offer three or four, matched to what this person's role can see.",
+    "Write them as the person would say them."
+  ],
+  "dont": [
+    "Don't suggest something the assistant will refuse.",
+    "Don't use them as filters."
+  ],
+  "recommendedWith": [
+    "conversation",
+    "prompt-composer"
+  ],
+  "discovery": {
+    "aliases": [
+      "suggested prompts",
+      "prompt starters",
+      "conversation starters",
+      "suggested questions",
+      "quick replies",
+      "follow-up questions"
+    ],
+    "tasks": [
+      "suggest questions to ask an ai assistant",
+      "offer follow-up questions under a reply"
+    ],
+    "neighbors": [
+      {
+        "id": "filter-chip",
+        "choose": "Filter Chip stays pressed and narrows a list; a suggestion asks a question once."
+      }
+    ]
+  }
+}

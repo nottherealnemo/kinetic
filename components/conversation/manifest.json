@@ -1,0 +1,133 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "conversation",
+  "name": "Conversation",
+  "version": "0.1.0",
+  "category": "chat",
+  "tags": [
+    "chat",
+    "ai",
+    "assistant",
+    "log",
+    "thread"
+  ],
+  "summary": "The scrolling list of chat messages. Follows new words only while you are at the end, announces each finished reply once, and connects a text box to one function that writes the replies.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button",
+      "chat-message",
+      "prompt-composer"
+    ],
+    "tokens": [
+      "color.fg.default",
+      "color.fg.muted",
+      "color.border.strong",
+      "color.border.focus",
+      "shadow.md",
+      "color.bg.elevated",
+      "conversation.gap",
+      "conversation.padding",
+      "conversation.maxWidth"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/conversation/conversation.css",
+      "type": "css"
+    },
+    {
+      "path": "components/conversation/conversation.js",
+      "type": "script"
+    },
+    {
+      "path": "components/conversation/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/conversation/conversation.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "aria-label on .kx-conversation-log."
+    },
+    "empty": {
+      "type": "html",
+      "notes": ".kx-conversation-empty: a greeting and suggestions, hidden once there is a message."
+    }
+  },
+  "events": {},
+  "api": {
+    "connectConversation(root, { respond, name })": "Runs a chat. respond(prompt, reply, { signal, history }) writes to reply; it may be async. Returns { log, ask(prompt), stop(), clear() }.",
+    "createConversation(el)": "Only the list: { add({ from, text }), clear(), announce(text), messages }."
+  },
+  "selectors": {
+    "root": ".kx-conversation",
+    "log": ".kx-conversation-log",
+    "empty": ".kx-conversation-empty",
+    "title": ".kx-conversation-title",
+    "list": ".kx-conversation-list",
+    "jump": ".kx-conversation-jump"
+  },
+  "examples": [
+    {
+      "title": "Conversation",
+      "snippet": "<section id=\"chat\" style=\"display:flex; flex-direction:column; height:560px\">\n  <div class=\"kx-conversation\">\n    <div class=\"kx-conversation-log\" role=\"log\" aria-live=\"off\" aria-label=\"Conversation with the assistant\" tabindex=\"0\">\n      <div class=\"kx-conversation-empty\">\n        <p class=\"kx-conversation-title\">What would you like to know?</p>\n        <p>I can read the work your role lets you see.</p>\n        <ul class=\"kx-prompt-suggestions\" role=\"list\" aria-label=\"Suggested questions\">\n          <li><button type=\"button\" class=\"kx-prompt-suggestion\" data-prompt=\"What is late in Marketing?\">What is late in Marketing?</button></li>\n          <li><button type=\"button\" class=\"kx-prompt-suggestion\" data-prompt=\"Summarise my week\">Summarise my week</button></li>\n        </ul>\n      </div>\n    </div>\n  </div>\n  <form class=\"kx-prompt-composer\">\n    <label class=\"kx-prompt-composer-label\" for=\"chat-prompt\">Ask the assistant</label>\n    <textarea class=\"kx-prompt-composer-input\" id=\"chat-prompt\" rows=\"2\" maxlength=\"4000\" placeholder=\"Ask about your work\"></textarea>\n    <div class=\"kx-prompt-composer-bar\">\n      <span class=\"kx-prompt-composer-hint\" data-keys>Shift + Enter for a new line</span>\n      <button type=\"submit\" class=\"kx-btn\" data-intent=\"primary\" data-size=\"sm\" aria-label=\"Send\"><svg data-lucide=\"arrow-up\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/></svg></button>\n    </div>\n  </form>\n</section>\n<script type=\"module\">\n  import { connectConversation } from \"/kinetic/components/conversation/conversation.js\";\n  import { createSourceList } from \"/kinetic/components/source-card/source-card.js\";\n  connectConversation(document.getElementById(\"chat\"), {\n    async respond(prompt, reply, { signal, history }) {\n      reply.thinking(\"Reading Marketing tasks\");\n      for await (const words of answerTo(prompt, history, signal)) reply.append(words); // your script, or later a model\n      reply.attach(createSourceList([{ title: \"Launch email\", meta: \"Marketing, due 14 March\", href: \"/tasks/12\" }]));\n    }\n  });\n</script>"
+    }
+  ],
+  "accessibility": {
+    "role": "log with aria-live off, and one polite status that says each reply once when it is complete.",
+    "keyboard": [
+      "The list is a Tab stop, so arrow keys and Page Up / Page Down scroll it",
+      "Latest returns to the end"
+    ],
+    "focus": "Stays in the text box while replies arrive. New content never takes it.",
+    "aria": [
+      "Long replies are announced up to about 600 characters, then it says the rest is in the conversation.",
+      "Sources, confirmations and access notices in a reply are announced with it (data-announce)."
+    ]
+  },
+  "do": [
+    "Give it a height: it fills a flex column and scrolls inside.",
+    "Decide in your own code, not in the reply, what a role may see; give the responder only that."
+  ],
+  "dont": [
+    "Don't announce words one by one.",
+    "Don't put it in another scrolling box."
+  ],
+  "recommendedWith": [
+    "chat-panel",
+    "prompt-suggestions",
+    "source-card"
+  ],
+  "discovery": {
+    "aliases": [
+      "chat log",
+      "chat thread",
+      "message list",
+      "chat history",
+      "chat window",
+      "ai chat"
+    ],
+    "tasks": [
+      "list of messages between a person and an ai assistant",
+      "keep the chat scrolled to the newest message",
+      "connect a scripted responder to a chat"
+    ],
+    "neighbors": [
+      {
+        "id": "chat-message",
+        "choose": "Chat Message is one turn; Conversation is the list that scrolls and announces them."
+      },
+      {
+        "id": "chat-panel",
+        "choose": "Chat Panel is the window that opens over the page; Conversation is what is inside it."
+      }
+    ]
+  }
+}

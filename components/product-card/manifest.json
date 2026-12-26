@@ -1,0 +1,138 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "product-card",
+  "name": "Product Card",
+  "version": "0.1.0",
+  "category": "surfaces",
+  "tags": [
+    "dashboard",
+    "commerce",
+    "catalog",
+    "inventory",
+    "product",
+    "merchandising"
+  ],
+  "summary": "A product preview for storefront grids, catalog pages, and inventory views, with a thumbnail, price, availability, and product link.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "card",
+      "badge"
+    ],
+    "tokens": [
+      "space.2",
+      "font.size.caption",
+      "color.fg.muted",
+      "card.radius",
+      "color.link",
+      "color.link.hover",
+      "color.border.focus",
+      "font.weight.semibold",
+      "space.3",
+      "color.bg.subtle",
+      "color.border.strong",
+      "badge.height",
+      "color.fg.default",
+      "color.status.success.bg"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/product-card/product-card.css",
+      "type": "css"
+    },
+    {
+      "path": "components/product-card/product-card.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "media": {
+      "type": "enum",
+      "values": [
+        "image",
+        "placeholder"
+      ],
+      "default": "placeholder"
+    }
+  },
+  "props": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "price": {
+      "type": "string",
+      "required": true,
+      "notes": "Include currency or localize the amount."
+    },
+    "metadata": {
+      "type": "string",
+      "notes": "Add concise information needed to distinguish products, such as SKU or category."
+    },
+    "availability": {
+      "type": "string",
+      "required": true,
+      "notes": "Use explicit stock text, not badge color alone."
+    },
+    "destination": {
+      "type": "string",
+      "required": true,
+      "notes": "Use a real, named product destination."
+    }
+  },
+  "selectors": {
+    "root": ".kx-product-card",
+    "media": ".kx-product-card-media",
+    "placeholder": ".kx-product-card-placeholder",
+    "price": ".kx-product-card-price",
+    "link": ".kx-product-card-link"
+  },
+  "examples": [
+    {
+      "title": "Dashboard product card",
+      "snippet": "<article class=\"kx-card kx-product-card\">\n  <div class=\"kx-product-card-placeholder\">Product photo unavailable</div>\n  <h3 class=\"kx-card-title\">Form Desk Lamp</h3>\n  <p class=\"kx-product-card-meta\">Lighting · SKU LT-024</p>\n  <p class=\"kx-product-card-facts\"><span class=\"kx-product-card-price\">$149.00</span><span class=\"kx-badge\" data-tone=\"success\">In stock</span></p>\n  <a class=\"kx-product-card-link\" href=\"#form-desk-lamp-details\">View Form Desk Lamp details</a>\n</article>"
+    }
+  ],
+  "accessibility": {
+    "semantics": "An article with a heading; stock and price remain visible text.",
+    "media": "Use informative alt text only when the image adds details beyond the product name; show a text placeholder when absent.",
+    "focus": "One explicit product link with visible keyboard focus."
+  },
+  "do": [
+    "Show currency and inventory state.",
+    "Use the same stable image ratio for products in the same row."
+  ],
+  "dont": [
+    "Don't use stock color as the only availability cue.",
+    "Don't make fake action buttons or invisible whole-card controls.",
+    "Don't use a Product Card in place of an inventory table when people need to compare or bulk-edit many items."
+  ],
+  "recommendedWith": [
+    "badge",
+    "data-table",
+    "card"
+  ],
+  "discovery": {
+    "aliases": [
+      "catalog card",
+      "ecommerce card",
+      "stock tile",
+      "merchandise tile",
+      "product listing card",
+      "inventory product tile"
+    ],
+    "tasks": [
+      "show best selling products on a commerce dashboard",
+      "list products with thumbnails prices and stock badges",
+      "show an inventory item and its current price",
+      "show an item in a storefront collection grid with an availability label"
+    ],
+    "neighbors": [
+      {
+        "id": "card",
+        "choose": "Choose Product Card for its documented dashboard content model; choose Card for unstructured content."
+      }
+    ]
+  }
+}

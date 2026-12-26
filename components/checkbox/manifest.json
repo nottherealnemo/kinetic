@@ -1,0 +1,83 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "checkbox",
+  "name": "Checkbox",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": ["form", "boolean", "toggle", "multi-select", "consent"],
+  "summary": "A boolean input for one or many independent choices.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default", "color.bg.muted", "color.fg.default", "color.fg.muted", "color.fg.disabled",
+      "color.border.default", "color.border.strong", "color.border.focus",
+      "color.action.bg", "color.action.fg", "shadow.focus",
+      "checkbox.size", "checkbox.radius", "checkbox.border.width", "checkbox.gap"
+    ]
+  },
+  "files": [
+    { "path": "components/checkbox/checkbox.css",  "type": "css" },
+    { "path": "components/checkbox/checkbox.html", "type": "example" }
+  ],
+  "variants": {
+    "state": { "type": "enum", "values": ["default", "indeterminate", "error"], "default": "default" }
+  },
+  "props": {
+    "label":    { "type": "string",  "required": true, "notes": "Always visible next to the box." },
+    "checked":  { "type": "boolean", "default": false },
+    "disabled": { "type": "boolean", "default": false },
+    "required": { "type": "boolean", "default": false },
+    "name":     { "type": "string" }
+  },
+  "selectors": {
+    "root":    ".kx-check",
+    "control": ".kx-check-input",
+    "box":     ".kx-check-box",
+    "label":   ".kx-check-label"
+  },
+  "examples": [
+    {
+      "title":   "Consent",
+      "snippet": "<label class=\"kx-check\">\n  <input type=\"checkbox\" class=\"kx-check-input\" />\n  <span class=\"kx-check-box\" aria-hidden=\"true\"></span>\n  <span class=\"kx-check-label\">Email me product updates</span>\n</label>"
+    }
+  ],
+  "accessibility": {
+    "role":     "Native <input type=\"checkbox\"> is used so screen readers and form submission work without JS.",
+    "keyboard": ["Space toggles"],
+    "focus":    "Focus ring is on the hidden input; the box picks up a visible outline via CSS."
+  },
+  "do": [
+    "Use for multi-select or an independent boolean choice.",
+    "Keep the label next to the box."
+  ],
+  "dont": [
+    "Don't use a checkbox for mutually exclusive choices — use Radio Group.",
+    "Don't rely on indeterminate without a visible explanation."
+  ],
+  "recommendedWith": ["button", "card", "radio-group"],
+  "discovery": {
+    "aliases": [
+      "check box",
+      "tick box",
+      "checkmark",
+      "agree checkbox",
+      "multi select options"
+    ],
+    "tasks": [
+      "agree to terms before signing up",
+      "pick several options in a form",
+      "turn on an option that is saved with the form"
+    ],
+    "neighbors": [
+      {
+        "id": "switch",
+        "choose": "Switch takes effect immediately (a setting); Checkbox is a choice submitted with the form."
+      },
+      {
+        "id": "filter-chip",
+        "choose": "Filter Chips filter results immediately; Checkboxes are form choices."
+      }
+    ]
+  }
+}

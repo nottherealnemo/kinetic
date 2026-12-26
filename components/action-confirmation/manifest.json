@@ -1,0 +1,160 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "action-confirmation",
+  "name": "Action Confirmation",
+  "version": "0.2.0",
+  "category": "chat",
+  "tags": [
+    "chat",
+    "ai",
+    "approval",
+    "permission"
+  ],
+  "summary": "A card in the chat that says exactly what the assistant will change and does nothing until the person agrees. Then it shows the result in place.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button",
+      "input",
+      "select"
+    ],
+    "tokens": [
+      "color.fg.default",
+      "color.fg.muted",
+      "color.border.strong",
+      "color.border.focus",
+      "color.status.danger.bg",
+      "color.bg.elevated",
+      "action-confirmation.gap",
+      "action-confirmation.padding",
+      "action-confirmation.radius",
+      "action-confirmation.border.width",
+      "action-confirmation.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/action-confirmation/action-confirmation.css",
+      "type": "css"
+    },
+    {
+      "path": "components/action-confirmation/action-confirmation.js",
+      "type": "script"
+    },
+    {
+      "path": "components/action-confirmation/action-confirmation.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "state": {
+      "type": "enum",
+      "values": [
+        "waiting",
+        "working",
+        "done",
+        "failed",
+        "cancelled"
+      ],
+      "default": "waiting",
+      "notes": "data-state."
+    },
+    "destructive": {
+      "type": "boolean",
+      "default": false,
+      "notes": "The confirm button uses the danger intent."
+    }
+  },
+  "props": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "notes": "A question with the action and how much it touches."
+    },
+    "changes": {
+      "type": "array",
+      "notes": "[{ label, from, to }]: every value that will change."
+    },
+    "confirmLabel": {
+      "type": "string",
+      "default": "Confirm",
+      "notes": "Name the action: Move tasks."
+    },
+    "fields": {
+      "type": "array",
+      "notes": "[{ name, label, options?, value?, placeholder? }]: what the person can correct before agreeing. With options a Select, without a text box."
+    },
+    "review": {
+      "type": "function",
+      "notes": "(values, changedName) => { title, body, changes, confirmLabel, missing, wrong, values }. Called at the start and after each correction. missing is a question: while it is there, the action cannot be confirmed."
+    }
+  },
+  "events": {
+    "kx-action-decision": "detail { approved }. Fires once."
+  },
+  "api": {
+    "createActionConfirmation({ title, body, changes, confirmLabel, cancelLabel, destructive, fields, review })": "{ el, decision, settle(state, text), values, refresh(), approve() }. decision resolves true or false once; call settle(\"done\" | \"failed\", text) when the work ends."
+  },
+  "selectors": {
+    "root": ".kx-action-confirmation",
+    "title": ".kx-action-confirmation-title",
+    "changes": ".kx-action-confirmation-changes",
+    "actions": ".kx-action-confirmation-actions",
+    "result": ".kx-action-confirmation-result",
+    "fields": ".kx-action-confirmation-fields",
+    "missing": ".kx-action-confirmation-missing"
+  },
+  "examples": [
+    {
+      "title": "Action Confirmation",
+      "snippet": "<div id=\"confirm\"></div>\n<script type=\"module\">\n  import { createActionConfirmation } from \"/kinetic/components/action-confirmation/action-confirmation.js\";\n  const card = createActionConfirmation({ title: \"Move 2 tasks to Mai Tran?\", changes: [{ label: \"Owner\", from: \"Leo Park\", to: \"Mai Tran\" }], confirmLabel: \"Move tasks\" });\n  document.getElementById(\"confirm\").append(card.el);\n  card.decision.then((yes) => { if (yes) card.settle(\"done\", \"2 tasks moved to Mai Tran.\"); });\n</script>"
+    }
+  ],
+  "accessibility": {
+    "role": "A group named by its question.",
+    "keyboard": [
+      "Tab to the action, then Cancel; Enter or Space presses"
+    ],
+    "focus": "Never taken when the card appears. After an answer it moves to the card, because the buttons go away.",
+    "aria": [
+      "Announced with the reply as Needs your answer.",
+      "The result is a status.",
+      "A question about something missing is a status, and describes the field it is about."
+    ]
+  },
+  "do": [
+    "Build it from the action your code will run.",
+    "Check the permission again when the action runs.",
+    "When the assistant is not sure, leave the field empty and ask with missing; never fill in a guess."
+  ],
+  "dont": [
+    "Don't act before the answer.",
+    "Don't take the values from the words of a reply.",
+    "Don't use Yes and No as labels."
+  ],
+  "recommendedWith": [
+    "chat-message",
+    "conversation"
+  ],
+  "discovery": {
+    "aliases": [
+      "confirm before acting",
+      "approval card",
+      "tool approval",
+      "human in the loop",
+      "action approval",
+      "permission request card"
+    ],
+    "tasks": [
+      "ask the person to approve what an ai assistant wants to change",
+      "show old and new values and wait for approval in a chat",
+      "let the person correct what an assistant understood before it acts"
+    ],
+    "neighbors": [
+      {
+        "id": "alert-dialog",
+        "choose": "Alert Dialog blocks the whole page for something the person started; Action Confirmation waits in the chat for something the assistant proposes."
+      }
+    ]
+  }
+}

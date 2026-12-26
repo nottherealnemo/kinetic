@@ -1,0 +1,64 @@
+/* Kinetic — List */
+.kx-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--kx-font-family-sans);
+  color: var(--kx-color-fg-default);
+  background: var(--kx-color-bg-default);
+  border: var(--kx-list-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-list-radius);
+}
+/* Inside a Card or panel: no second frame, rows line up with the text around them. */
+.kx-list[data-surface="plain"] { border: 0; border-radius: 0; background: transparent; }
+.kx-list[data-surface="plain"] .kx-list-item { padding-inline: 0; }
+
+.kx-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--kx-list-item-gap);
+  box-sizing: border-box;
+  min-height: var(--kx-list-item-minHeight);
+  padding: var(--kx-list-item-paddingY) var(--kx-list-item-paddingX);
+}
+.kx-list-item[hidden] { display: none; }
+.kx-list[data-density="compact"] .kx-list-item { padding-block: var(--kx-space-2); }
+
+/* Drawn between shown rows only, so filtering rows out never leaves a stray line. */
+.kx-list-item:not([hidden]) ~ .kx-list-item:not([hidden]) { border-top: var(--kx-list-border-width) solid var(--kx-color-border-default); }
+
+.kx-list-leading { display: inline-flex; flex: none; color: var(--kx-color-fg-muted); }
+.kx-list-leading > svg { width: var(--kx-list-icon-size); height: var(--kx-list-icon-size); }
+
+.kx-list-content { flex: 1 1 auto; min-width: 0; }
+.kx-list-title,
+.kx-list-text { margin: 0; overflow-wrap: anywhere; line-height: var(--kx-font-leading-normal); }
+.kx-list-title { font-size: var(--kx-list-title-font-size); font-weight: var(--kx-list-title-font-weight); }
+.kx-list-text  { font-size: var(--kx-list-text-font-size); color: var(--kx-color-fg-muted); }
+
+.kx-list-trailing {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--kx-space-2);
+  font-size: var(--kx-list-text-font-size);
+  color: var(--kx-color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* One link, whole row: the title's link is stretched over the row. */
+.kx-list-link { color: inherit; text-decoration: none; }
+.kx-list-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--kx-list-link-radius); }
+.kx-list-link:focus-visible { outline: none; }
+.kx-list-link:focus-visible::after { box-shadow: var(--kx-shadow-focus); }
+.kx-list-item:has(.kx-list-link):hover { background: var(--kx-color-bg-subtle); }
+.kx-list-item:has(.kx-list-link[aria-current]) { background: var(--kx-color-bg-muted); }
+.kx-list:not([data-surface="plain"]) > .kx-list-item:first-child { border-start-start-radius: var(--kx-list-link-radius); border-start-end-radius: var(--kx-list-link-radius); }
+.kx-list:not([data-surface="plain"]) > .kx-list-item:last-child  { border-end-start-radius: var(--kx-list-link-radius); border-end-end-radius: var(--kx-list-link-radius); }
+/* Buttons in a linked row sit above the stretched link and keep their own click. */
+.kx-list-trailing > :is(a, button) { position: relative; z-index: 1; }
+
+@media (pointer: coarse) {
+  .kx-list-trailing > .kx-btn { min-height: var(--kx-list-touch-size); }
+}

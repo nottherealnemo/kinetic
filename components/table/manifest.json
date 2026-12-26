@@ -1,0 +1,206 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "table",
+  "name": "Data Table",
+  "version": "0.2.0",
+  "category": "data",
+  "tags": [
+    "table",
+    "list",
+    "data",
+    "records",
+    "grid"
+  ],
+  "summary": "Tabular records in a native <table> that scrolls sideways on narrow screens. Optional table.js adds working sort headers, row selection with an explicit this-page / all-results scope for bulk actions, a column chooser, and loading / empty / error message rows.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "badge",
+      "button",
+      "checkbox"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.subtle",
+      "color.border.default",
+      "color.border.strong",
+      "table.radius",
+      "table.border.width",
+      "table.cell.paddingY",
+      "table.cell.paddingX",
+      "table.head.font.size",
+      "table.head.font.weight",
+      "table.body.font.size",
+      "table.row.minHeight",
+      "table.message.paddingY",
+      "button.height.sm",
+      "table.head.background",
+      "table.row.alternate",
+      "color.bg.elevated"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/table/table.css",
+      "type": "css"
+    },
+    {
+      "path": "components/table/table.js",
+      "type": "script"
+    },
+    {
+      "path": "components/table/table.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "density": {
+      "type": "enum",
+      "values": [
+        "comfortable",
+        "compact"
+      ],
+      "default": "comfortable"
+    }
+  },
+  "props": {
+    "caption": {
+      "type": "string",
+      "notes": "Required for accessibility; visually hidden if not styled visible."
+    },
+    "sortable": {
+      "type": "boolean",
+      "default": false
+    },
+    "stickyHead": {
+      "type": "boolean",
+      "default": false
+    },
+    "sortMode": {
+      "type": "enum",
+      "values": [
+        "client",
+        "manual"
+      ],
+      "default": "client",
+      "notes": "data-sort=\"manual\" on .kx-table-wrap: table.js only sets aria-sort and fires kx-table-sort; your code sorts the data (paged or server results)."
+    },
+    "selectable": {
+      "type": "boolean",
+      "default": false,
+      "notes": "A first column of .kx-table-select checkboxes (rows carry data-id) and a .kx-table-select-all header box."
+    },
+    "total": {
+      "type": "number",
+      "notes": "data-total: how many rows match across all pages. Lets the selection bar offer \"Select all N\"."
+    },
+    "items": {
+      "type": "string",
+      "default": "rows",
+      "notes": "data-items (plural noun) for the selection bar: \"3 projects selected\"."
+    },
+    "columns": {
+      "type": "array",
+      "notes": "A [data-kx-table-columns][data-for=<wrap id>] chooser of checkboxes whose values match th[data-col]. The row-header column should not be hideable."
+    }
+  },
+  "events": {
+    "kx-table-sort": "On the wrap after a sort header is pressed. detail { column, direction }.",
+    "kx-table-select": "On the wrap when the selection changes. detail { scope: 'none' | 'some' | 'page' | 'all', count, ids (null for 'all'), total }.",
+    "kx-table-columns": "On the wrap when a column is shown or hidden. detail { hidden: [data-col…] }."
+  },
+  "selectors": {
+    "root": ".kx-table-wrap",
+    "table": ".kx-table",
+    "sort": ".kx-table-sort",
+    "actions": ".kx-table-rowactions",
+    "selectHead": ".kx-table-select-head",
+    "selectAll": ".kx-table-select-all",
+    "selectCell": ".kx-table-select-cell",
+    "select": ".kx-table-select",
+    "selection": ".kx-table-selection",
+    "columns": "[data-kx-table-columns]",
+    "message": ".kx-table-message"
+  },
+  "examples": [
+    {
+      "title": "Selectable rows with a page / all scope",
+      "snippet": "<div class=\"kx-table-selection\" data-for=\"orders\"></div>\n<div class=\"kx-table-wrap\" id=\"orders\" data-kx-table data-total=\"42\" data-items=\"orders\">\n  <table class=\"kx-table\">\n    <caption class=\"kx-visually-hidden\">Orders</caption>\n    <thead><tr>\n      <th scope=\"col\" class=\"kx-table-select-head\"><label class=\"kx-check\"><input class=\"kx-check-input kx-table-select-all\" type=\"checkbox\" /><span class=\"kx-check-box\" aria-hidden=\"true\"></span></label></th>\n      <th scope=\"col\" data-col=\"order\"><button class=\"kx-table-sort\" type=\"button\">Order</button></th>\n      <th scope=\"col\" data-col=\"total\"><button class=\"kx-table-sort\" type=\"button\">Total</button></th>\n    </tr></thead>\n    <tbody>\n      <tr data-id=\"A-1001\"><td class=\"kx-table-select-cell\"><label class=\"kx-check\"><input class=\"kx-check-input kx-table-select\" type=\"checkbox\" /><span class=\"kx-check-box\" aria-hidden=\"true\"></span></label></td><th scope=\"row\">A-1001</th><td data-sort-value=\"120\">$120</td></tr>\n      <tr data-id=\"A-1002\"><td class=\"kx-table-select-cell\"><label class=\"kx-check\"><input class=\"kx-check-input kx-table-select\" type=\"checkbox\" /><span class=\"kx-check-box\" aria-hidden=\"true\"></span></label></td><th scope=\"row\">A-1002</th><td data-sort-value=\"35\">$35</td></tr>\n    </tbody>\n  </table>\n</div>"
+    },
+    {
+      "title": "Column chooser and a message row",
+      "snippet": "<fieldset data-kx-table-columns data-for=\"orders\">\n  <legend>Columns</legend>\n  <label class=\"kx-check\"><input class=\"kx-check-input\" type=\"checkbox\" value=\"total\" checked /><span class=\"kx-check-box\" aria-hidden=\"true\"></span>Total</label>\n</fieldset>\n<!-- Inside tbody while loading, or when nothing matches (colspan is kept right by table.js): -->\n<tr class=\"kx-table-message\"><td>No orders match “refund”.</td></tr>"
+    },
+    {
+      "title": "Projects table",
+      "snippet": "<div class=\"kx-table-wrap\">\n  <table class=\"kx-table\">\n    <caption class=\"kx-visually-hidden\">Projects</caption>\n    <thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Status</th><th scope=\"col\">Updated</th><th scope=\"col\" class=\"kx-table-actions-head\"><span class=\"kx-visually-hidden\">Actions</span></th></tr></thead>\n    <tbody>\n      <tr><th scope=\"row\">kinetic-01</th><td><span class=\"kx-badge\" data-tone=\"success\">live</span></td><td>4m ago</td><td class=\"kx-table-rowactions\"><button class=\"kx-btn\" data-intent=\"ghost\" data-size=\"sm\">View</button></td></tr>\n      <tr><th scope=\"row\">docs-site</th><td><span class=\"kx-badge\" data-tone=\"warning\">action</span></td><td>1h ago</td><td class=\"kx-table-rowactions\"><button class=\"kx-btn\" data-intent=\"ghost\" data-size=\"sm\">View</button></td></tr>\n    </tbody>\n  </table>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "Native <table> with <thead>/<tbody>, <th scope='col'> on column headers and <th scope='row'> on the first cell of each row so screen readers announce context.",
+    "keyboard": [
+      "Tab reaches each actionable cell (sort buttons, row-action buttons)",
+      "Sort buttons toggle aria-sort between 'none', 'ascending', 'descending'; the new order is announced",
+      "Space on a row checkbox selects it; the header checkbox selects or clears this page and shows mixed when some are selected",
+      "The selection bar's button switches between this page and every matching row; its status says which scope is active"
+    ],
+    "focus": "Row-action buttons inherit Button focus ring; sort headers show focus-visible ring.",
+    "aria": [
+      "Row checkboxes are named \"Select <row header>\"; the header box says how many rows on this page it covers",
+      "Hidden columns are removed with the hidden attribute, so they are not read",
+      "aria-busy on the wrap while new rows load; message rows span every visible column"
+    ]
+  },
+  "do": [
+    "Wrap the <table> in .kx-table-wrap so overflow becomes horizontal scroll on narrow widths.",
+    "Use <th scope='row'> for the primary identifier column — it keeps rows readable when scrolled.",
+    "Pair with Pagination for long result sets and Empty State when there are zero rows.",
+    "With selection, always say the scope: \"3 selected on this page\" vs \"All 26 selected\", and repeat it in bulk-action confirmations.",
+    "Clear the selection when filters change, so a bulk action never hits rows people can no longer see."
+  ],
+  "dont": [
+    "Don't stack the table into cards at small widths without a user toggle — the horizontal scroll works.",
+    "Don't put more than two actions per row inline — collapse extras into an overflow menu.",
+    "Don't let people hide the row-header column; it names each row for screen readers."
+  ],
+  "recommendedWith": [
+    "badge",
+    "button",
+    "pagination",
+    "input"
+  ],
+  "discovery": {
+    "aliases": [
+      "data table",
+      "data grid",
+      "grid",
+      "spreadsheet view",
+      "list view with columns",
+      "records table",
+      "table with checkboxes",
+      "column chooser"
+    ],
+    "tasks": [
+      "show records in rows and sortable columns",
+      "compare items across columns",
+      "list of projects with owner and status",
+      "select rows and run a bulk action on them",
+      "select every result across all pages",
+      "show or hide table columns"
+    ],
+    "neighbors": [
+      {
+        "id": "tree-view",
+        "choose": "Tree View for nested hierarchies; Table for flat records with columns."
+      },
+      {
+        "id": "checkbox",
+        "choose": "Checkbox is one yes / no choice in a form; Table's selection column uses it to pick rows for a bulk action."
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "window-layers",
+  "name": "Window Layers",
+  "version": "0.1.0",
+  "category": "overlays",
+  "tags": [
+    "overlay",
+    "stacking",
+    "z-index",
+    "minimize",
+    "windows",
+    "script"
+  ],
+  "summary": "One rule for windows that would cover each other: the newest one is readable, older ones in its way are minimized, and nothing opens over a question that must be answered. A script without looks of its own; Kinetic's dialogs, popovers, menus and chat already use it.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": []
+  },
+  "files": [
+    {
+      "path": "components/window-layers/window-layers.js",
+      "type": "script"
+    },
+    {
+      "path": "components/window-layers/window-layers.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "rank": {
+      "type": "enum",
+      "values": [
+        "must-answer",
+        "modal",
+        "floating"
+      ],
+      "default": "floating",
+      "notes": "From high to low. must-answer: an Alert Dialog, or a modal dialog with data-must-answer; it is never minimized and nothing lower opens over it. modal: Dialog, Sheet, Command Palette, Image Viewer; minimizes every floating window. floating: Chat Panel, Popover, menus and pickers; minimizes older floating windows it would overlap."
+    }
+  },
+  "props": {
+    "data-must-answer": {
+      "type": "boolean",
+      "required": false,
+      "notes": "On a modal dialog that people can't skip: ranks it like an Alert Dialog."
+    }
+  },
+  "api": {
+    "registerWindow(element, minimize)": "A floating window of your own, and how it gives way. minimize() must not move the focus out of the newer window.",
+    "windowOpened(element)": "Call once it is open and in place. Also for a part of the page someone just opened, such as a reading pane.",
+    "canOpenWindow(element)": "false while a higher window waits. A dialog that may not open simply stays closed."
+  },
+  "selectors": {},
+  "examples": [
+    {
+      "title": "A floating window of your own",
+      "snippet": "<!-- Kinetic's own windows load window-layers.js themselves. For a floating window of your own: -->\n<section id=\"notes\" role=\"dialog\" aria-label=\"Notes\" hidden>…</section>\n<script type=\"module\">\n  import { registerWindow, windowOpened, canOpenWindow } from \"./components/window-layers/window-layers.js\";\n  const notes = document.getElementById(\"notes\"), button = document.getElementById(\"notes-open\");\n  registerWindow(notes, () => { notes.hidden = true; button.setAttribute(\"aria-expanded\", \"false\"); }); // how it gives way\n  button.addEventListener(\"click\", () => {\n    if (!canOpenWindow(notes)) return;                                                                   // something has to be answered first\n    notes.hidden = false; button.setAttribute(\"aria-expanded\", \"true\"); windowOpened(notes);             // older ones in its way give way\n  });\n</script>"
+    }
+  ],
+  "accessibility": {
+    "role": "None of its own.",
+    "keyboard": [
+      "Escape closes the window that has the focus; one that was minimized stays minimized."
+    ],
+    "focus": "Stays in the newer window. If the minimized one had it, it goes to that one's button first, so closing the newer window leads there.",
+    "aria": [
+      "The button of a minimized window goes back to aria-expanded=\"false\"."
+    ]
+  },
+  "do": [
+    "Keep what was typed, the conversation and running work when a window is minimized.",
+    "Put a menu or picker inside the window it belongs to in the DOM, so that window stays open."
+  ],
+  "dont": [
+    "Don't solve two overlapping windows with a higher z-index.",
+    "Don't open a minimized window again by itself."
+  ],
+  "recommendedWith": [
+    "chat-panel",
+    "popover",
+    "dialog",
+    "alert-dialog"
+  ],
+  "discovery": {
+    "aliases": [
+      "window manager",
+      "stacking order",
+      "overlay manager",
+      "window priority",
+      "layering rule"
+    ],
+    "tasks": [
+      "keep open windows from covering each other",
+      "minimize the chat when notifications open over it",
+      "stop a popup from opening on top of a confirmation"
+    ],
+    "neighbors": [
+      {
+        "id": "dialog",
+        "choose": "Dialog is a window; Window Layers decides which of several open windows gives way."
+      },
+      {
+        "id": "popover",
+        "choose": "Popover is a small panel by its button and already follows this rule; use Window Layers directly only for a floating window of your own."
+      }
+    ]
+  }
+}

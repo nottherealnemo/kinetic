@@ -1,0 +1,164 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "select",
+  "name": "Select",
+  "version": "0.1.1",
+  "category": "forms",
+  "tags": [
+    "form",
+    "dropdown",
+    "picker",
+    "options",
+    "native"
+  ],
+  "summary": "Native single-select for a bounded list of options. Picker chrome belongs to the OS; styling is the trigger only.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "field"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.subtle",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.strong",
+      "color.border.focus",
+      "color.status.danger.bg",
+      "shadow.focus",
+      "select.radius",
+      "select.height.sm",
+      "select.height.md",
+      "select.height.lg",
+      "select.paddingX",
+      "select.paddingRight",
+      "select.font.size",
+      "select.border.width",
+      "color.bg.elevated",
+      "color.border.control"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/select/select.css",
+      "type": "css"
+    },
+    {
+      "path": "components/select/select.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "state": {
+      "type": "enum",
+      "values": [
+        "default",
+        "error"
+      ],
+      "default": "default"
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "hint": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "placeholder": {
+      "type": "string",
+      "notes": "Rendered as a first disabled <option>."
+    }
+  },
+  "selectors": {
+    "root": ".kx-field",
+    "control": ".kx-select",
+    "label": ".kx-field-label",
+    "hint": ".kx-field-hint",
+    "error": ".kx-field-error"
+  },
+  "examples": [
+    {
+      "title": "Role picker",
+      "snippet": "<label class=\"kx-field\">\n  <span class=\"kx-field-label\">Role</span>\n  <select class=\"kx-select\">\n    <option>Admin</option>\n    <option>Editor</option>\n    <option>Viewer</option>\n  </select>\n  <span class=\"kx-field-hint\">Admins can invite others.</span>\n</label>"
+    }
+  ],
+  "accessibility": {
+    "role": "Native <select>: OS-level listbox, full keyboard and screen-reader support.",
+    "keyboard": [
+      "Space / Enter opens",
+      "Up/Down moves",
+      "Type-ahead jumps to matching option"
+    ],
+    "focus": "Focus ring from shadow.focus."
+  },
+  "do": [
+    "Use for bounded lists where the set is known.",
+    "Prefer Radio Group when you have <6 options and want them all visible."
+  ],
+  "dont": [
+    "Don't use Select when people need to type to find an option in a long list — use Combobox (id: combobox) for searchable choices.",
+    "Don't attempt a custom popover menu here; the native picker wins on mobile."
+  ],
+  "recommendedWith": [
+    "input",
+    "button",
+    "radio-group"
+  ],
+  "discovery": {
+    "aliases": [
+      "dropdown",
+      "dropdown list",
+      "select box",
+      "picker",
+      "native select",
+      "choose from list",
+      "pick list",
+      "picklist"
+    ],
+    "tasks": [
+      "let people pick one value for a form field from a short list",
+      "choose a country from a list",
+      "pick a value in a form",
+      "one choice from a small fixed set of options in a form"
+    ],
+    "neighbors": [
+      {
+        "id": "dropdown-menu",
+        "choose": "Dropdown Menu runs actions; Select picks a value that is submitted with the form."
+      },
+      {
+        "id": "combobox",
+        "choose": "Combobox when the list is long and people need to type to find; Select for a short fixed list."
+      },
+      {
+        "id": "radio-group",
+        "choose": "Radio Group shows every option at once; Select saves space."
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+/* Decorative raster artwork: meaningful copy and controls remain real DOM. */
+.kx-gradient-background {
+  --kx-gradient-solid: #ddca9e;
+  --kx-gradient-image: url("./assets/champagne-folds.webp");
+  --kx-gradient-focal: center;
+  background-color: var(--kx-gradient-solid);
+  background-image: var(--kx-gradient-image);
+  background-size: cover;
+  background-position: var(--kx-gradient-focal);
+  background-repeat: no-repeat;
+  border-radius: var(--kx-radius-2xl,26px);
+}
+.kx-gradient-background[data-art="milk-glass"] {
+  --kx-gradient-solid: #e7e2d7;
+  --kx-gradient-image: url("./assets/milk-glass.webp");
+}
+.kx-gradient-background[data-art="rose-dusk"] {
+  --kx-gradient-solid: #ac7574;
+  --kx-gradient-image: url("./assets/rose-dusk.webp");
+}
+.kx-gradient-background[data-art="sage-mist"] {
+  --kx-gradient-solid: #929b82;
+  --kx-gradient-image: url("./assets/sage-mist.webp");
+}
+.kx-gradient-background[data-art="lavender-dusk"] {
+  --kx-gradient-solid: #8d879c;
+  --kx-gradient-image: url("./assets/lavender-dusk.webp");
+}
+.kx-gradient-background[data-art="smoked-bronze"] {
+  --kx-gradient-solid: #45362e;
+  --kx-gradient-image: url("./assets/smoked-bronze.webp");
+}
+.kx-gradient-background[data-focal="left"] { --kx-gradient-focal: left center; }
+.kx-gradient-background[data-focal="right"] { --kx-gradient-focal: right center; }
+.kx-gradient-background[data-ratio="banner"] { aspect-ratio: 2 / 1; }
+.kx-gradient-background[data-ratio="cover"] { aspect-ratio: 3 / 2; }
+.kx-gradient-background[data-ratio] { box-sizing: border-box; }
+.kx-gradient-background-demo { display: grid; align-items: center; justify-items: start; padding: clamp(16px, 5vw, 60px); }
+.kx-gradient-background-demo > .kx-card { max-inline-size: 31ch; }
+.kx-gradient-background-collection { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-inline-size: 74rem; margin-inline: auto; gap: 20px; }
+.kx-gradient-background-collection figure { margin: 0; display: grid; gap: 8px; }
+.kx-gradient-background-collection figcaption { font: 600 14px/1.4 var(--kx-font-family-sans, sans-serif); }
+@media (forced-colors: active) {
+  .kx-gradient-background { background: Canvas; border: 1px solid CanvasText; }
+}
+
+@media (max-width: 850px) { .kx-gradient-background-collection { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .kx-gradient-background-collection { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,11 @@
+<div class="kx-field">
+  <label class="kx-field-label" for="launch-date">Launch date</label>
+  <div class="kx-date-picker" data-kx-date-picker data-min="2027-01-04" data-max="2027-06-30">
+    <input id="launch-date" class="kx-input kx-date-picker-input" type="text" inputmode="numeric" autocomplete="off" placeholder="YYYY-MM-DD" aria-describedby="launch-date-hint" />
+    <button type="button" class="kx-date-picker-trigger" aria-label="Choose launch date" aria-haspopup="dialog" aria-expanded="false" aria-controls="launch-date-calendar">
+      <svg data-lucide="calendar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+    </button>
+    <div id="launch-date-calendar" class="kx-date-picker-popover" hidden></div>
+  </div>
+  <span id="launch-date-hint" class="kx-field-hint">YYYY-MM-DD, between 4 Jan and 30 Jun 2027.</span>
+</div>

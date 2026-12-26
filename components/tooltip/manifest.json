@@ -1,0 +1,76 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "tooltip",
+  "name": "Tooltip",
+  "version": "0.1.1",
+  "category": "overlays",
+  "tags": ["tooltip", "hint", "hover", "help", "describe", "icon"],
+  "summary": "A short text hint that appears on hover or keyboard focus. It adds a description; it never holds the only copy of important information.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.inverse", "color.fg.inverse",
+      "tooltip.radius", "tooltip.paddingY", "tooltip.paddingX", "tooltip.font.size",
+      "tooltip.maxWidth", "tooltip.offset", "tooltip.delay"
+    ]
+  },
+  "files": [
+    { "path": "components/tooltip/tooltip.css",  "type": "css" },
+    { "path": "components/tooltip/tooltip.js",   "type": "script" },
+    { "path": "components/tooltip/tooltip.html", "type": "example" }
+  ],
+  "variants": {
+    "placement": { "type": "enum", "values": ["top", "bottom"], "default": "top", "notes": "Set data-placement on .kx-tooltip-wrap. Tooltips shift sideways to stay on screen, but never flip vertically — pick bottom for triggers near the top of the viewport." }
+  },
+  "props": {
+    "text": { "type": "string", "required": true, "notes": "One short phrase, plain text only. No links or buttons." }
+  },
+  "selectors": {
+    "root":    ".kx-tooltip-wrap",
+    "tooltip": ".kx-tooltip"
+  },
+  "examples": [
+    {
+      "title":   "Icon button with tooltip",
+      "snippet": "<span class=\"kx-tooltip-wrap\">\n  <button class=\"kx-btn\" data-intent=\"ghost\" aria-label=\"Copy link\" aria-describedby=\"tip-copy\"><svg data-lucide=\"copy\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg></button>\n  <span class=\"kx-tooltip\" id=\"tip-copy\" role=\"tooltip\" hidden>Copy link to clipboard</span>\n</span>"
+    }
+  ],
+  "accessibility": {
+    "role":     "role='tooltip', referenced from the trigger with aria-describedby.",
+    "keyboard": ["Shows when the trigger gets keyboard focus", "Escape hides it without moving focus"],
+    "focus":    "Tooltips are never focusable. The trigger must be a focusable element.",
+    "aria":     [
+      "The tooltip describes; it doesn't name. Icon-only triggers still need their own aria-label.",
+      "Stays open while the pointer is over the tooltip itself (WCAG 1.4.13 hoverable)."
+    ]
+  },
+  "do": [
+    "Use tooltips to explain icon-only buttons and abbreviations.",
+    "Keep the text to one short line."
+  ],
+  "dont": [
+    "Don't put links, buttons or anything interactive in a tooltip.",
+    "Don't hide information people need to finish a task — touch users never see tooltips."
+  ],
+  "recommendedWith": ["button", "badge"],
+  "discovery": {
+    "aliases": [
+      "hint",
+      "hover text",
+      "help text bubble",
+      "title tip",
+      "info tip"
+    ],
+    "tasks": [
+      "explain an icon button on hover",
+      "short hint when focusing a control"
+    ],
+    "neighbors": [
+      {
+        "id": "popover",
+        "choose": "Popover holds content people interact with; Tooltip is a short read-only hint."
+      }
+    ]
+  }
+}

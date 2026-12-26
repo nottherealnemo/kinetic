@@ -1,0 +1,81 @@
+/* Kinetic — Timeline */
+.kx-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--kx-font-family-sans);
+  color: var(--kx-color-fg-default);
+}
+
+.kx-timeline-item {
+  --kx-timeline-ink: var(--kx-color-fg-muted);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--kx-timeline-marker-size) minmax(0, 1fr);
+  column-gap: var(--kx-timeline-gap);
+  padding-bottom: var(--kx-timeline-item-spacing);
+}
+.kx-timeline-item:last-child { padding-bottom: 0; }
+
+/* The line runs from under this marker to the next one. */
+.kx-timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--kx-timeline-marker-size) + var(--kx-space-1));
+  bottom: calc(-1 * var(--kx-space-1) + var(--kx-space-2));
+  left: calc((var(--kx-timeline-marker-size) - var(--kx-timeline-line-width)) / 2);
+  border-left: var(--kx-timeline-line-width) solid var(--kx-color-border-strong);
+}
+
+.kx-timeline-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kx-timeline-marker-size);
+  height: var(--kx-timeline-marker-size);
+  color: var(--kx-timeline-ink);
+}
+.kx-timeline-marker > svg { width: var(--kx-timeline-icon-size); height: var(--kx-timeline-icon-size); }
+/* No icon: a plain dot. */
+.kx-timeline-marker:empty::before {
+  content: "";
+  box-sizing: border-box;
+  width: var(--kx-timeline-dot-size);
+  height: var(--kx-timeline-dot-size);
+  border: 2px solid var(--kx-timeline-ink);
+  border-radius: var(--kx-radius-pill);
+  background: var(--kx-timeline-ink);
+}
+
+.kx-timeline-item[data-tone="success"] { --kx-timeline-ink: var(--kx-color-status-success-bg); }
+.kx-timeline-item[data-tone="warning"] { --kx-timeline-ink: var(--kx-color-status-warning-bg); }
+.kx-timeline-item[data-tone="danger"]  { --kx-timeline-ink: var(--kx-color-status-danger-bg); }
+.kx-timeline-item[data-tone="info"]    { --kx-timeline-ink: var(--kx-color-status-info-bg); }
+
+/* Progress through known stages. The words in the item say the same thing. */
+.kx-timeline-item[data-state="done"]    { --kx-timeline-ink: var(--kx-color-fg-default); }
+.kx-timeline-item[data-state="current"] { --kx-timeline-ink: var(--kx-color-accent-bg); }
+.kx-timeline-item[data-state="upcoming"] .kx-timeline-marker:empty::before { background: transparent; }
+.kx-timeline-item[data-state="upcoming"] .kx-timeline-title { color: var(--kx-color-fg-muted); font-weight: var(--kx-font-weight-regular); }
+.kx-timeline-item:is([data-state="current"], [data-state="upcoming"])::before { border-left-style: dashed; }
+
+/* The first line of text centres on the marker. */
+.kx-timeline-content { min-width: 0; padding-top: calc((var(--kx-timeline-marker-size) - 1lh) / 2); font-size: var(--kx-timeline-font-size); line-height: var(--kx-font-leading-normal); }
+.kx-timeline-title { margin: 0; overflow-wrap: anywhere; }
+.kx-timeline-title strong { font-weight: var(--kx-timeline-title-font-weight); }
+.kx-timeline-title a { color: var(--kx-color-link); border-radius: var(--kx-radius-sm); }
+.kx-timeline-title a:hover { color: var(--kx-color-link-hover); }
+.kx-timeline-title a:focus-visible { outline: none; box-shadow: var(--kx-shadow-focus); }
+.kx-timeline-time { display: block; font-size: var(--kx-timeline-time-font-size); color: var(--kx-color-fg-muted); }
+.kx-timeline-body { margin: var(--kx-space-2) 0 0; color: var(--kx-color-fg-muted); overflow-wrap: anywhere; }
+
+/* A day or phase heading between groups of items. */
+.kx-timeline-group { margin: var(--kx-space-6) 0 var(--kx-space-3); font-size: var(--kx-timeline-font-size); font-weight: var(--kx-font-weight-semibold); color: var(--kx-color-fg-default); font-family: var(--kx-font-family-sans); }
+.kx-timeline-group:first-child { margin-top: 0; }
+
+/* Items added while the page is open (data-new) settle in once. */
+.kx-timeline-item[data-new] { animation: kx-timeline-in var(--kx-duration-slow) var(--kx-easing-standard) both; }
+@keyframes kx-timeline-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .kx-timeline-item[data-new] { animation: none; }
+}

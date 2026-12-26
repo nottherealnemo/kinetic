@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kinetic preview</title>
+  <!-- Before the first paint: waiting for preview.js showed a dark page's previews in white first. -->
+  <script>if (new URLSearchParams(location.search).get("theme") === "dark") document.documentElement.dataset.theme = "dark";</script>
+  <link rel="stylesheet" href="/dist/tokens.css" />
+  <link rel="stylesheet" href="/components/button/button.css" />
+  <link rel="stylesheet" href="/components/field/field.css" />
+  <link rel="stylesheet" href="/components/input/input.css" />
+  <link rel="stylesheet" href="/components/card/card.css" />
+  <link rel="stylesheet" href="/components/chart-frame/chart.css" />
+  <link rel="stylesheet" href="/components/gradient-background/gradient-background.css" />
+  <link rel="stylesheet" href="/components/stat-card/stat-card.css" />
+  <link rel="stylesheet" href="/components/news-card/news-card.css" />
+  <link rel="stylesheet" href="/components/product-card/product-card.css" />
+  <link rel="stylesheet" href="/components/badge/badge.css" />
+  <link rel="stylesheet" href="/components/dialog/dialog.css" />
+  <link rel="stylesheet" href="/components/alert-dialog/alert-dialog.css" />
+  <link rel="stylesheet" href="/components/textarea/textarea.css" />
+  <link rel="stylesheet" href="/components/checkbox/checkbox.css" />
+  <link rel="stylesheet" href="/components/radio-group/radio-group.css" />
+  <link rel="stylesheet" href="/components/switch/switch.css" />
+  <link rel="stylesheet" href="/components/select/select.css" />
+  <link rel="stylesheet" href="/components/tabs/tabs.css" />
+  <link rel="stylesheet" href="/components/alert/alert.css" />
+  <link rel="stylesheet" href="/components/combobox/combobox.css" />
+  <link rel="stylesheet" href="/components/number-input/number-input.css" />
+  <link rel="stylesheet" href="/components/code-input/code-input.css" />
+  <link rel="stylesheet" href="/components/multi-select/multi-select.css" />
+  <link rel="stylesheet" href="/components/error-summary/error-summary.css" />
+  <link rel="stylesheet" href="/components/pagination/pagination.css" />
+  <link rel="stylesheet" href="/components/table/table.css" />
+  <link rel="stylesheet" href="/components/list/list.css" />
+  <link rel="stylesheet" href="/components/description-list/description-list.css" />
+  <link rel="stylesheet" href="/components/timeline/timeline.css" />
+  <link rel="stylesheet" href="/components/event-calendar/event-calendar.css" />
+  <link rel="stylesheet" href="/components/breadcrumb/breadcrumb.css" />
+  <link rel="stylesheet" href="/components/avatar/avatar.css" />
+  <link rel="stylesheet" href="/components/skeleton/skeleton.css" />
+  <link rel="stylesheet" href="/components/progress/progress.css" />
+  <link rel="stylesheet" href="/components/empty-state/empty-state.css" />
+  <link rel="stylesheet" href="/components/dropdown-menu/dropdown-menu.css" />
+  <link rel="stylesheet" href="/components/context-menu/context-menu.css" />
+  <link rel="stylesheet" href="/components/menubar/menubar.css" />
+  <link rel="stylesheet" href="/components/hover-card/hover-card.css" />
+  <link rel="stylesheet" href="/components/navigation-menu/navigation-menu.css" />
+  <link rel="stylesheet" href="/components/tooltip/tooltip.css" />
+  <link rel="stylesheet" href="/components/toast/toast.css" />
+  <link rel="stylesheet" href="/components/sheet/sheet.css" />
+  <link rel="stylesheet" href="/components/sidebar/sidebar.css" />
+  <link rel="stylesheet" href="/components/date-picker/date-picker.css" />
+  <link rel="stylesheet" href="/components/command-palette/command-palette.css" />
+  <link rel="stylesheet" href="/components/file-upload/file-upload.css" />
+  <link rel="stylesheet" href="/components/stepper/stepper.css" />
+  <link rel="stylesheet" href="/components/accordion/accordion.css" />
+  <link rel="stylesheet" href="/components/popover/popover.css" />
+  <link rel="stylesheet" href="/components/slider/slider.css" />
+  <link rel="stylesheet" href="/components/filter-chip/filter-chip.css" />
+  <link rel="stylesheet" href="/components/tag-input/tag-input.css" />
+  <link rel="stylesheet" href="/components/tree-view/tree-view.css" />
+  <link rel="stylesheet" href="/components/input-group/input-group.css" />
+  <link rel="stylesheet" href="/examples/analytics-dashboard.css" />
+  <style>
+    html, body { margin: 0; padding: 0; background: var(--kx-color-bg-default); color: var(--kx-color-fg-default); font-family: var(--kx-font-family-sans); }
+    /* No min-height on body — height must reflect intrinsic content so the
+       parent can size the iframe without a feedback loop. */
+    body { overflow-x: hidden; }
+    #stage { padding: 16px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
+    .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .demo-col { display: flex; flex-direction: column; gap: 12px; }
+    .demo-mobile-form { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+    .demo-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .demo-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--kx-color-bg-subtle); border: 1px solid var(--kx-color-border-default); border-radius: var(--kx-radius-md); font-size: var(--kx-font-size-body-sm); }
+    .demo-glass-scene { min-inline-size: 0; padding: clamp(15px,8vw,66px); border-radius: var(--kx-radius-xl); background: radial-gradient(ellipse at 18% 32%, var(--kx-color-accent-bg) 0 20%, transparent 52%), repeating-linear-gradient(135deg,var(--kx-color-bg-rail) 0 24px,var(--kx-color-data-primary) 24px 27px,var(--kx-color-bg-muted) 27px 54px); }
+    .demo-glass-scene .kx-card { max-inline-size: 410px; margin-inline: auto; }
+    /* On small iframes, make Card surfaces track width. */
+    @media (max-width: 480px) {
+      .kx-card { max-width: 100% !important; }
+    }
+  </style>
+  <script type="module" src="/components/chart-frame/chart.js"></script>
+<link rel="stylesheet" href="/components/access-notice/access-notice.css">
+<script type="module" src="/components/access-notice/access-notice.js"></script>
+<link rel="stylesheet" href="/components/action-confirmation/action-confirmation.css">
+<script type="module" src="/components/action-confirmation/action-confirmation.js"></script>
+<link rel="stylesheet" href="/components/attachment/attachment.css">
+<link rel="stylesheet" href="/components/chat-message/chat-message.css">
+<script type="module" src="/components/chat-message/chat-message.js"></script>
+<link rel="stylesheet" href="/components/chat-panel/chat-panel.css">
+<script type="module" src="/components/chat-panel/chat-panel.js"></script>
+<link rel="stylesheet" href="/components/conversation/conversation.css">
+<script type="module" src="/components/conversation/conversation.js"></script>
+<link rel="stylesheet" href="/components/editable-table/editable-table.css">
+<script type="module" src="/components/editable-table/editable-table.js"></script>
+<link rel="stylesheet" href="/components/emoji-picker/emoji-picker.css">
+<script type="module" src="/components/emoji-picker/emoji-picker.js"></script>
+<script type="module" src="/components/emoji-picker/emoji-data.js"></script>
+<script type="module" src="/components/event-calendar/event-calendar-views.js"></script>
+<link rel="stylesheet" href="/components/image-viewer/image-viewer.css">
+<script type="module" src="/components/image-viewer/image-viewer.js"></script>
+<link rel="stylesheet" href="/components/link-card/link-card.css">
+<script type="module" src="/components/link-card/link-card.js"></script>
+<link rel="stylesheet" href="/components/prompt-composer/prompt-composer.css">
+<script type="module" src="/components/prompt-composer/prompt-composer.js"></script>
+<link rel="stylesheet" href="/components/prompt-suggestions/prompt-suggestions.css">
+<script type="module" src="/components/prompt-suggestions/prompt-suggestions.js"></script>
+<link rel="stylesheet" href="/components/reactions/reactions.css">
+<link rel="stylesheet" href="/components/source-card/source-card.css">
+<script type="module" src="/components/source-card/source-card.js"></script>
+<link rel="stylesheet" href="/components/status-icon/status-icon.css">
+<script type="module" src="/components/status-icon/status-icon.js"></script>
+<link rel="stylesheet" href="/components/transcript/transcript.css">
+<script type="module" src="/components/transcript/transcript.js"></script>
+<script type="module" src="/components/window-layers/window-layers.js"></script>
+</head>
+<body>
+  <div id="stage">Loading…</div>
+  <script type="module" src="/components/dialog/dialog.js"></script>
+  <script type="module" src="/components/alert-dialog/alert-dialog.js"></script>
+  <script type="module" src="/components/tabs/tabs.js"></script>
+  <script type="module" src="/components/combobox/combobox.js"></script>
+  <script type="module" src="/components/number-input/number-input.js"></script>
+  <script type="module" src="/components/code-input/code-input.js"></script>
+  <script type="module" src="/components/multi-select/multi-select.js"></script>
+  <script type="module" src="/components/error-summary/error-summary.js"></script>
+  <script type="module" src="/components/dropdown-menu/dropdown-menu.js"></script>
+  <script type="module" src="/components/context-menu/context-menu.js"></script>
+  <script type="module" src="/components/menubar/menubar.js"></script>
+  <script type="module" src="/components/hover-card/hover-card.js"></script>
+  <script type="module" src="/components/navigation-menu/navigation-menu.js"></script>
+  <script type="module" src="/components/tooltip/tooltip.js"></script>
+  <script type="module" src="/components/toast/toast.js"></script>
+  <script type="module" src="/components/sheet/sheet.js"></script>
+  <script type="module" src="/components/sidebar/sidebar.js"></script>
+  <script type="module" src="/components/date-picker/date-picker.js"></script>
+  <script type="module" src="/components/command-palette/command-palette.js"></script>
+  <script type="module" src="/components/file-upload/file-upload.js"></script>
+  <script type="module" src="/components/stepper/stepper.js"></script>
+  <script type="module" src="/components/accordion/accordion.js"></script>
+  <script type="module" src="/components/popover/popover.js"></script>
+  <script type="module" src="/components/slider/slider.js"></script>
+  <script type="module" src="/components/filter-chip/filter-chip.js"></script>
+  <script type="module" src="/components/tag-input/tag-input.js"></script>
+  <script type="module" src="/components/tree-view/tree-view.js"></script>
+  <script type="module" src="/components/input-group/input-group.js"></script>
+  <script type="module" src="/components/table/table.js"></script>
+  <script type="module" src="/components/event-calendar/event-calendar.js"></script>
+  <script type="module" src="/components/field/field.js"></script>
+  <script type="module" src="/gallery/preview.js"></script>
+</body>
+</html>

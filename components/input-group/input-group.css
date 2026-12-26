@@ -1,0 +1,118 @@
+/* Kinetic — Input Group (one bordered box: addons, inputs and inline actions) */
+.kx-input-group {
+  --kx-ig-height: var(--kx-input-group-height-md);
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--kx-ig-height);
+  background: var(--kx-color-bg-default);
+  color: var(--kx-color-fg-default);
+  border: var(--kx-input-group-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-input-group-radius);
+  font-family: var(--kx-font-family-sans);
+  font-size: var(--kx-input-group-font-size);
+  overflow: hidden;
+  transition: border-color var(--kx-duration-fast) var(--kx-easing-standard),
+              box-shadow var(--kx-duration-fast) var(--kx-easing-standard);
+}
+.kx-input-group[data-size="sm"] { --kx-ig-height: var(--kx-input-group-height-sm); font-size: var(--kx-font-size-body-sm); }
+.kx-input-group[data-size="lg"] { --kx-ig-height: var(--kx-input-group-height-lg); }
+@media (pointer: coarse) {
+  /* 44px inside the border, so the flush buttons below are full 44px targets. */
+  .kx-input-group, .kx-input-group[data-size="sm"] { --kx-ig-height: calc(var(--kx-input-group-height-touch) + 2 * var(--kx-input-group-border-width)); }
+}
+.kx-input-group:hover { border-color: var(--kx-color-border-strong); }
+/* The ring follows the text box, not the inline buttons, which ring themselves. */
+.kx-input-group:has(.kx-input:focus-visible) {
+  border-color: var(--kx-color-border-focus);
+  box-shadow: var(--kx-shadow-focus);
+}
+.kx-field[data-state="error"] .kx-input-group,
+.kx-input-group:has(.kx-input[aria-invalid="true"]) { border-color: var(--kx-color-status-danger-bg); }
+.kx-field[data-state="error"] .kx-input-group:has(.kx-input:focus-visible),
+.kx-input-group:has(.kx-input[aria-invalid="true"]:focus-visible) {
+  border-color: var(--kx-color-status-danger-bg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kx-color-status-danger-bg) 35%, transparent);
+}
+.kx-input-group:has(.kx-input:disabled) { background: var(--kx-color-bg-muted); cursor: not-allowed; }
+
+/* Inputs inside lose their own box; the group draws it. */
+.kx-input-group > .kx-input {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: calc(var(--kx-ig-height) - 2 * var(--kx-input-group-border-width));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: inherit;
+}
+.kx-input-group > .kx-input:focus-visible,
+.kx-input-group > .kx-input[aria-invalid="true"]:focus-visible { box-shadow: none; }
+.kx-input-group > .kx-input:disabled { background: transparent; }
+
+/* Fixed text or a symbol before/after the value ("https://", "$", "kg"). */
+.kx-input-group-addon {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  /* The cap includes padding, so two long addons always leave the input room to type. */
+  box-sizing: border-box;
+  max-width: var(--kx-input-group-addon-maxWidth);
+  padding-inline: var(--kx-input-group-addon-paddingX);
+  background: var(--kx-color-bg-subtle);
+  color: var(--kx-color-fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+.kx-input-group-addon:first-child { border-inline-end: var(--kx-input-group-border-width) solid var(--kx-color-border-default); }
+.kx-input-group-addon:last-child  { border-inline-start: var(--kx-input-group-border-width) solid var(--kx-color-border-default); }
+/* Inline variant: text sits inside the box with no tinted panel ("$ 0.00"). */
+.kx-input-group-addon[data-inline] { background: transparent; border: 0; padding-inline-end: 0; }
+.kx-input-group-addon[data-inline]:last-child { padding-inline: 0 var(--kx-input-group-addon-paddingX); }
+/* Between grouped inputs ("to", "×"). */
+.kx-input-group-separator {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding-inline: var(--kx-space-1);
+  color: var(--kx-color-fg-muted);
+  user-select: none;
+}
+
+/* Buttons inside the box: "Search", "Copy", "Show", "Clear". */
+.kx-input-group > .kx-input-group-action {
+  flex: none;
+  align-self: stretch;
+  height: auto;
+  min-width: var(--kx-input-group-action-minWidth);
+  margin: var(--kx-input-group-action-inset);
+  border-radius: calc(var(--kx-input-group-radius) - var(--kx-input-group-action-inset));
+}
+.kx-input-group > .kx-input-group-action[hidden] { display: none; }
+@media (pointer: coarse) {
+  /* On touch, buttons fill the box height instead of sitting inset: at least 44 x 44px. */
+  .kx-input-group > .kx-input-group-action {
+    margin: 0;
+    border-radius: 0;
+    min-width: var(--kx-input-group-height-touch);
+  }
+}
+.kx-input-group > .kx-input-group-action:focus-visible { box-shadow: inset 0 0 0 2px var(--kx-color-border-focus); }
+
+/* Polite announcements ("Copied", "Password shown"); visually hidden. */
+.kx-input-group-status {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

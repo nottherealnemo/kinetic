@@ -1,0 +1,7 @@
+<div id="confirm"></div>
+<script type="module">
+  import { createActionConfirmation } from "/kinetic/components/action-confirmation/action-confirmation.js";
+  const card = createActionConfirmation({ title: "Move 2 tasks to Mai Tran?", changes: [{ label: "Owner", from: "Leo Park", to: "Mai Tran" }], confirmLabel: "Move tasks" });
+  document.getElementById("confirm").append(card.el);
+  card.decision.then((yes) => { if (yes) card.settle("done", "2 tasks moved to Mai Tran."); });
+</script>

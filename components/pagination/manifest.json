@@ -1,0 +1,85 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "pagination",
+  "name": "Pagination",
+  "version": "0.1.0",
+  "category": "navigation",
+  "tags": ["navigation", "paging", "list", "table"],
+  "summary": "Page-by-page navigation for a long result set. Renders Prev / page numbers / Next with a truncation window so wide ranges stay compact.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default", "color.bg.subtle", "color.bg.muted",
+      "color.fg.default", "color.fg.muted", "color.fg.disabled",
+      "color.border.default", "color.border.strong", "color.border.focus",
+      "color.action.bg", "color.action.fg",
+      "shadow.focus",
+      "pagination.gap", "pagination.item.size", "pagination.item.radius",
+      "pagination.item.font.size", "pagination.item.font.weight", "pagination.border.width"
+    ]
+  },
+  "files": [
+    { "path": "components/pagination/pagination.css",  "type": "css" },
+    { "path": "components/pagination/pagination.html", "type": "example" }
+  ],
+  "variants": {
+    "align": { "type": "enum", "values": ["start", "center", "end"], "default": "end" }
+  },
+  "props": {
+    "label":       { "type": "string",  "default": "Pagination" },
+    "currentPage": { "type": "number",  "required": true },
+    "totalPages":  { "type": "number",  "required": true }
+  },
+  "selectors": {
+    "root":    ".kx-pagination",
+    "item":    ".kx-pagination-item",
+    "current": ".kx-pagination-item[aria-current='page']",
+    "gap":     ".kx-pagination-ellipsis",
+    "disabled": ".kx-pagination-item[aria-disabled='true']"
+  },
+  "examples": [
+    {
+      "title":   "Page 3 of 12",
+      "snippet": "<nav class=\"kx-pagination\" aria-label=\"Pagination\">\n  <a class=\"kx-pagination-item\" rel=\"prev\" href=\"?page=2\">Prev</a>\n  <a class=\"kx-pagination-item\" href=\"?page=1\">1</a>\n  <a class=\"kx-pagination-item\" href=\"?page=2\">2</a>\n  <a class=\"kx-pagination-item\" aria-current=\"page\" href=\"?page=3\">3</a>\n  <a class=\"kx-pagination-item\" href=\"?page=4\">4</a>\n  <span class=\"kx-pagination-ellipsis\" aria-hidden=\"true\">…</span>\n  <a class=\"kx-pagination-item\" href=\"?page=12\">12</a>\n  <a class=\"kx-pagination-item\" rel=\"next\" href=\"?page=4\">Next</a>\n</nav>"
+    },
+    {
+      "title":   "Page 1 of 12 (Prev disabled)",
+      "snippet": "<nav class=\"kx-pagination\" aria-label=\"Pagination\">\n  <a class=\"kx-pagination-item\" rel=\"prev\" aria-disabled=\"true\">Prev</a>\n  <a class=\"kx-pagination-item\" aria-current=\"page\" href=\"?page=1\">1</a>\n  <a class=\"kx-pagination-item\" href=\"?page=2\">2</a>\n  <a class=\"kx-pagination-item\" href=\"?page=3\">3</a>\n  <span class=\"kx-pagination-ellipsis\" aria-hidden=\"true\">…</span>\n  <a class=\"kx-pagination-item\" href=\"?page=12\">12</a>\n  <a class=\"kx-pagination-item\" rel=\"next\" href=\"?page=2\">Next</a>\n</nav>"
+    }
+  ],
+  "accessibility": {
+    "role":     "<nav aria-label='Pagination'>. The current page uses aria-current='page'. Prev/Next are plain links with rel attributes.",
+    "keyboard": ["Tab moves between links", "Enter/Space activates the link"],
+    "focus":    "Visible ring from shadow.focus on every item."
+  },
+  "do": [
+    "Always show Prev and Next so the keyboard-only path is one tab away.",
+    "Truncate the middle with an ellipsis when the range is wide.",
+    "Disable Prev on the first page and Next on the last — don't hide them."
+  ],
+  "dont": [
+    "Don't use Pagination when the whole list fits — a 'Show more' button is simpler.",
+    "Don't link an ellipsis; it carries no page number."
+  ],
+  "recommendedWith": ["table", "button"],
+  "discovery": {
+    "aliases": [
+      "pager",
+      "page numbers",
+      "next previous",
+      "paging",
+      "page navigation"
+    ],
+    "tasks": [
+      "split a long table into pages",
+      "next and previous page links for results"
+    ],
+    "neighbors": [
+      {
+        "id": "stepper",
+        "choose": "Stepper moves through steps of a task; Pagination moves through pages of results."
+      }
+    ]
+  }
+}

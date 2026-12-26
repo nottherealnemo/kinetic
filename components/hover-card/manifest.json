@@ -1,0 +1,148 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "hover-card",
+  "name": "Hover Card",
+  "version": "0.1.0",
+  "category": "overlays",
+  "tags": [
+    "hover",
+    "preview",
+    "profile",
+    "link",
+    "card"
+  ],
+  "summary": "A small preview of what a link leads to, such as a person or a project, shown on hover or keyboard focus. An extra: everything in it is also on the linked page.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default",
+      "color.border.default",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.link",
+      "color.link.hover",
+      "shadow.focus",
+      "duration.fast",
+      "easing.standard",
+      "hover-card.width",
+      "hover-card.padding",
+      "hover-card.radius",
+      "hover-card.shadow",
+      "hover-card.border.width",
+      "hover-card.offset",
+      "hover-card.viewport.inset",
+      "hover-card.font.size",
+      "hover-card.openDelay",
+      "hover-card.closeDelay"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/hover-card/hover-card.css",
+      "type": "css"
+    },
+    {
+      "path": "components/hover-card/hover-card.js",
+      "type": "script"
+    },
+    {
+      "path": "components/hover-card/hover-card.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "side": {
+      "type": "enum",
+      "values": [
+        "bottom",
+        "top"
+      ],
+      "default": "bottom",
+      "notes": "data-side, set by hover-card.js: it flips to top when there is no room below."
+    }
+  },
+  "props": {
+    "trigger": {
+      "type": "html",
+      "required": true,
+      "notes": "A real link (a[href]). Its aria-describedby points at one short text in the card."
+    },
+    "content": {
+      "type": "html",
+      "required": true,
+      "notes": "Preview content built from spans, so the card is valid inside a paragraph. It may hold a link."
+    }
+  },
+  "events": {
+    "kx-hover-card-toggle": "On the .kx-hover-card when it opens or closes. detail { open }."
+  },
+  "selectors": {
+    "root": ".kx-hover-card-wrap",
+    "trigger": ".kx-hover-card-trigger",
+    "card": ".kx-hover-card",
+    "header": ".kx-hover-card-header",
+    "heading": ".kx-hover-card-heading",
+    "title": ".kx-hover-card-title",
+    "meta": ".kx-hover-card-meta",
+    "body": ".kx-hover-card-body"
+  },
+  "examples": [
+    {
+      "title": "Person",
+      "snippet": "<span class=\"kx-hover-card-wrap\">\n  <a class=\"kx-hover-card-trigger\" href=\"/people/mai\" aria-describedby=\"mai-role\">Mai Tran</a>\n  <span class=\"kx-hover-card\" hidden>\n    <span class=\"kx-hover-card-header\">\n      <span class=\"kx-avatar\" aria-hidden=\"true\">M</span>\n      <span class=\"kx-hover-card-heading\">\n        <span class=\"kx-hover-card-title\">Mai Tran</span>\n        <span class=\"kx-hover-card-meta\" id=\"mai-role\">Product designer, Hanoi</span>\n      </span>\n    </span>\n    <span class=\"kx-hover-card-body\">Owns the billing and onboarding flows.</span>\n  </span>\n</span>"
+    }
+  ],
+  "accessibility": {
+    "role": "No role: it is extra content next to a link. The link is announced with one short description from the card.",
+    "keyboard": [
+      "Focusing the link shows the card at once; focus stays on the link",
+      "Tab moves into any link inside the card; tabbing past it closes the card",
+      "Escape closes it; if focus was inside, it returns to the link"
+    ],
+    "focus": "Never moves by itself.",
+    "aria": [
+      "Stays open while the pointer is on the card and until Escape, blur or leaving it (WCAG 1.4.13).",
+      "Touch never opens it: a tap follows the link, so the linked page must hold the same information."
+    ]
+  },
+  "do": [
+    "Use it on links to people, projects or records that people compare in passing.",
+    "Keep it to a title, one line of facts and a sentence."
+  ],
+  "dont": [
+    "Don't put anything in it that people can't get another way; touch users never see it.",
+    "Don't put form fields or actions in it; use Popover.",
+    "Don't use it to explain a control; use Tooltip.",
+    "Don't put it inside an element with overflow: hidden; it will be cut off."
+  ],
+  "recommendedWith": [
+    "avatar",
+    "table",
+    "badge"
+  ],
+  "discovery": {
+    "aliases": [
+      "link preview",
+      "profile preview",
+      "preview card",
+      "hovercard",
+      "user card on hover"
+    ],
+    "tasks": [
+      "preview a person's profile when hovering their name",
+      "show a summary of a linked record on hover",
+      "peek at a link before opening it"
+    ],
+    "neighbors": [
+      {
+        "id": "tooltip",
+        "choose": "Tooltip is a few words that explain a control; Hover Card previews what a link leads to."
+      },
+      {
+        "id": "popover",
+        "choose": "Popover opens on click and can hold fields and actions; Hover Card opens on hover and is only a preview."
+      }
+    ]
+  }
+}

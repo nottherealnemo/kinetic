@@ -1,0 +1,132 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "context-menu",
+  "name": "Context Menu",
+  "version": "0.1.0",
+  "category": "overlays",
+  "tags": [
+    "menu",
+    "right-click",
+    "long-press",
+    "actions",
+    "canvas",
+    "shortcut"
+  ],
+  "summary": "A list of actions for the thing under the pointer, opened by right-click, long press or the keyboard, and always also from a visible button on that thing.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "dropdown-menu",
+      "button"
+    ],
+    "tokens": [
+      "color.bg.muted",
+      "duration.fast",
+      "easing.standard",
+      "context-menu.minWidth",
+      "context-menu.viewport.inset",
+      "context-menu.item.minHeight.touch"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/context-menu/context-menu.css",
+      "type": "css"
+    },
+    {
+      "path": "components/context-menu/context-menu.js",
+      "type": "script"
+    },
+    {
+      "path": "components/context-menu/context-menu.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "targets": {
+      "type": "html",
+      "required": true,
+      "notes": "One or more .kx-context-menu-target elements (rows, cards, a canvas) sharing one menu."
+    },
+    "button": {
+      "type": "html",
+      "required": true,
+      "notes": ".kx-context-menu-button inside each target, named after it ('Actions for Q3 report.pdf'). It opens the same menu."
+    },
+    "items": {
+      "type": "array",
+      "required": true,
+      "notes": "Dropdown Menu items: label, optional data-intent='danger', optional aria-disabled. Separators group related items."
+    }
+  },
+  "events": {
+    "kx-context-menu-select": "On the .kx-context-menu root when an item is chosen, after the menu closed and focus went back. detail { item, target }."
+  },
+  "selectors": {
+    "root": ".kx-context-menu",
+    "target": ".kx-context-menu-target",
+    "button": ".kx-context-menu-button",
+    "list": ".kx-context-menu-list",
+    "item": ".kx-menu-item",
+    "separator": ".kx-menu-separator"
+  },
+  "examples": [
+    {
+      "title": "File row",
+      "snippet": "<div class=\"kx-context-menu\" data-kx-context-menu>\n  <div class=\"kx-context-menu-target\">\n    <span>Q3 report.pdf</span>\n    <button type=\"button\" class=\"kx-btn kx-context-menu-button\" data-intent=\"ghost\" data-size=\"sm\" aria-label=\"Actions for Q3 report.pdf\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"file-actions\"><svg data-lucide=\"ellipsis\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/></svg></button>\n  </div>\n  <ul class=\"kx-menu-list kx-context-menu-list\" id=\"file-actions\" role=\"menu\" aria-label=\"File actions\" hidden>\n    <li role=\"none\"><button type=\"button\" class=\"kx-menu-item\" role=\"menuitem\">Open</button></li>\n    <li role=\"none\"><button type=\"button\" class=\"kx-menu-item\" role=\"menuitem\">Duplicate</button></li>\n    <li class=\"kx-menu-separator\" role=\"separator\"></li>\n    <li role=\"none\"><button type=\"button\" class=\"kx-menu-item\" role=\"menuitem\" data-intent=\"danger\">Delete</button></li>\n  </ul>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "role='menu' with role='menuitem' children. Each target's visible button is a menu button with aria-haspopup='menu', aria-expanded and aria-controls.",
+    "keyboard": [
+      "Shift+F10 or the Menu key on anything focused inside a target opens it and focuses the first item",
+      "Enter / Space on the target's button do the same",
+      "Up / Down move and wrap; Home / End jump; typing a letter jumps to the next match",
+      "Enter / Space choose; Escape closes; Tab closes and moves on"
+    ],
+    "focus": "Focus moves into the menu and returns to whatever was focused in the target, or to its button. The menu closes when the page scrolls.",
+    "aria": [
+      "Right-click and long press are invisible, so the button on each target is required, not optional.",
+      "Stays inside the viewport at 320px; items are 44px tall on touch."
+    ]
+  },
+  "do": [
+    "Give every target a visible button that opens the same menu.",
+    "Name the button after its target, so a list of rows doesn't read 'Actions, Actions, Actions'."
+  ],
+  "dont": [
+    "Don't put an action only in the context menu.",
+    "Don't take over right-click on text, links or inputs, where people expect the browser's own menu.",
+    "Don't put it inside a transformed element; the menu is placed against the viewport."
+  ],
+  "recommendedWith": [
+    "table",
+    "card",
+    "dialog"
+  ],
+  "discovery": {
+    "aliases": [
+      "right click menu",
+      "right-click menu",
+      "contextual menu",
+      "long press menu",
+      "shortcut menu"
+    ],
+    "tasks": [
+      "menu that opens on right click on a row or card",
+      "right-click or long-press a file to see its actions",
+      "custom right click menu on a canvas"
+    ],
+    "neighbors": [
+      {
+        "id": "dropdown-menu",
+        "choose": "Dropdown Menu opens from a button only; Context Menu also opens on right-click or long press on the thing itself."
+      },
+      {
+        "id": "menubar",
+        "choose": "Menubar lists an editor's commands across the top; Context Menu lists the commands for one thing."
+      }
+    ]
+  }
+}

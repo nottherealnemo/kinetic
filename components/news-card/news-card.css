@@ -1,0 +1,9 @@
+.kx-news-card { min-inline-size: 0; }
+.kx-news-card .kx-card-title { overflow-wrap: anywhere; }
+.kx-news-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--kx-space-2); margin: 0; color: var(--kx-color-fg-muted); font-size: var(--kx-font-size-caption); }
+.kx-news-card-meta > span { font-weight: var(--kx-font-weight-semibold); }
+.kx-news-card-media { display: block; inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--kx-card-radius); }
+.kx-news-card .kx-card-body { margin: 0; overflow-wrap: anywhere; }
+.kx-news-card-link { display: inline-flex; inline-size: fit-content; align-items: center; min-block-size: 44px; max-inline-size: 100%; color: var(--kx-color-link); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.kx-news-card-link:hover { color: var(--kx-color-link-hover); }
+.kx-news-card-link:focus-visible { outline: 2px solid var(--kx-color-border-focus); outline-offset: 2px; }

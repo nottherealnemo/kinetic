@@ -1,0 +1,96 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "toast",
+  "name": "Toast",
+  "version": "0.1.1",
+  "category": "feedback",
+  "tags": ["toast", "notification", "snackbar", "saved", "confirmation", "message", "announce"],
+  "summary": "A brief message in the corner confirming that something happened. It disappears on its own and never blocks the page.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default", "color.bg.muted", "color.fg.default", "color.fg.muted",
+      "color.border.default", "color.border.strong", "shadow.focus",
+      "color.status.success.bg", "color.status.warning.bg", "color.status.danger.bg", "color.status.info.bg",
+      "toast.width", "toast.radius", "toast.paddingY", "toast.paddingX", "toast.gap",
+      "toast.stack.gap", "toast.inset", "toast.shadow", "toast.border.width",
+      "toast.accent.width", "toast.transition"
+    ]
+  },
+  "files": [
+    { "path": "components/toast/toast.css",  "type": "css" },
+    { "path": "components/toast/toast.js",   "type": "script" },
+    { "path": "components/toast/LICENSE-lucide.txt", "type": "license" },
+    { "path": "components/toast/toast.html", "type": "example" }
+  ],
+  "variants": {
+    "tone": { "type": "enum", "values": ["neutral", "success", "warning", "danger", "info"], "default": "neutral" }
+  },
+  "props": {
+    "title":    { "type": "string", "required": true },
+    "body":     { "type": "string" },
+    "duration": { "type": "number", "default": 5000, "notes": "Milliseconds before it hides. 0 keeps it until dismissed. Paused while hovered or focused." }
+  },
+  "api": {
+    "showToast": "showToast({ title, body?, tone?, duration? }) → dismiss(). Import from components/toast/toast.js.",
+    "declarative": "Any element with data-toast-title shows a toast on click; also reads data-toast-body, data-toast-tone, data-toast-duration."
+  },
+  "selectors": {
+    "region": ".kx-toast-region",
+    "root":   ".kx-toast",
+    "title":  ".kx-toast-title",
+    "body":   ".kx-toast-body",
+    "close":  ".kx-toast-close"
+  },
+  "examples": [
+    {
+      "title":   "Toast from a button",
+      "snippet": "<button class=\"kx-btn\" data-intent=\"primary\"\n        data-toast-title=\"Changes saved\"\n        data-toast-body=\"Your profile is up to date.\"\n        data-toast-tone=\"success\">Save</button>"
+    },
+    {
+      "title":   "Toast from script",
+      "snippet": "import { showToast } from \"/components/toast/toast.js\";\nshowToast({ title: \"Export ready\", body: \"report.csv has finished downloading.\", tone: \"info\" });"
+    }
+  ],
+  "accessibility": {
+    "role":     "Toasts live in one ol.kx-toast-region with role='status' and aria-live='polite', created on load so the first toast is announced.",
+    "keyboard": ["Tab reaches the dismiss button", "Enter / Space dismiss"],
+    "focus":    "Toasts never take focus. Hovering or focusing a toast pauses its timer.",
+    "aria":     ["Polite announcements wait for the screen reader to finish speaking. For errors that need action, use Alert in the page instead."],
+    "motion":   "Slide-in and fade-out stop under prefers-reduced-motion: reduce."
+  },
+  "do": [
+    "Confirm actions the person just took: saved, sent, copied.",
+    "Keep it to a title and at most one short sentence."
+  ],
+  "dont": [
+    "Don't put the only copy of an error in a toast — it disappears.",
+    "Don't put actions people must take in a toast; use a Dialog or Alert."
+  ],
+  "recommendedWith": ["button", "alert"],
+  "discovery": {
+    "aliases": [
+      "snackbar",
+      "notification",
+      "growl",
+      "flash message",
+      "temporary message"
+    ],
+    "tasks": [
+      "notification after saving changes",
+      "brief message that disappears",
+      "confirm that a link was copied"
+    ],
+    "neighbors": [
+      {
+        "id": "alert",
+        "choose": "Alert stays on the page; Toast disappears on its own."
+      },
+      {
+        "id": "alert-dialog",
+        "choose": "Alert Dialog blocks interaction until the person presses Cancel or Confirm; Toast never blocks or takes focus."
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "stat-card",
+  "name": "Stats Card",
+  "version": "0.1.0",
+  "category": "surfaces",
+  "tags": [
+    "dashboard",
+    "kpi",
+    "metric",
+    "analytics",
+    "delta",
+    "trend"
+  ],
+  "summary": "A KPI tile for reporting, account summaries, and dashboards, with a value, period, and change against a named baseline.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "card",
+      "badge"
+    ],
+    "tokens": [
+      "space.2",
+      "font.size.caption",
+      "color.fg.muted",
+      "font.size.body",
+      "font.weight.semibold",
+      "font.tracking.tight",
+      "badge.height",
+      "color.fg.default",
+      "color.status.success.bg",
+      "color.bg.subtle"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/stat-card/stat-card.css",
+      "type": "css"
+    },
+    {
+      "path": "components/stat-card/stat-card.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "tone": {
+      "type": "enum",
+      "values": [
+        "neutral",
+        "success",
+        "danger"
+      ],
+      "default": "neutral",
+      "notes": "Set the delta Badge data-tone to reflect favorable or unfavorable movement, not the sign of the delta."
+    }
+  },
+  "props": {
+    "metric": {
+      "type": "string",
+      "required": true,
+      "notes": "Use a concise heading such as Net revenue."
+    },
+    "value": {
+      "type": "string",
+      "required": true,
+      "notes": "Include display units or currency with the value."
+    },
+    "comparison": {
+      "type": "string",
+      "required": true,
+      "notes": "Name the comparison baseline (e.g., vs September 2026)."
+    },
+    "change": {
+      "type": "string",
+      "notes": "Use explicit direction (e.g., Up 12.4%). For unavailable data use a textual explanation, not zero."
+    }
+  },
+  "selectors": {
+    "root": ".kx-stat-card",
+    "period": ".kx-stat-card-period",
+    "value": ".kx-stat-card-value",
+    "comparison": ".kx-stat-card-comparison",
+    "delta": ".kx-stat-card-delta"
+  },
+  "examples": [
+    {
+      "title": "Dashboard stats card",
+      "snippet": "<article class=\"kx-card kx-stat-card\">\n  <h3 class=\"kx-card-title\">Net revenue</h3>\n  <p class=\"kx-stat-card-period\">October 2026</p>\n  <p class=\"kx-stat-card-value\">$84,260</p>\n  <p class=\"kx-stat-card-comparison\"><span class=\"kx-badge kx-stat-card-delta\" data-tone=\"success\">Up 12.4%</span> <span>vs September 2026</span></p>\n</article>"
+    }
+  ],
+  "accessibility": {
+    "semantics": "Visible heading, metric, period and comparison preserve order for assistive technology.",
+    "polarity": "Use direction in words and choose tone by impact, not mathematical sign. An increase in refunds is unfavorable.",
+    "interaction": "Read-only KPI tiles are not focusable."
+  },
+  "do": [
+    "Name the reporting period and the comparison baseline.",
+    "Use a favorable tone for a decrease in a lower-is-better metric."
+  ],
+  "dont": [
+    "Don't communicate direction or whether it is favorable by color alone.",
+    "Don't substitute zero for unavailable data.",
+    "Don't use a Stats Card for a time series; pair the headline with a Line Chart when the shape of a trend matters."
+  ],
+  "recommendedWith": [
+    "line-chart",
+    "card",
+    "badge"
+  ],
+  "discovery": {
+    "aliases": [
+      "stat card",
+      "stats cards",
+      "KPI card",
+      "metric tile",
+      "summary metric",
+      "scorecard"
+    ],
+    "tasks": [
+      "show revenue with a percentage change from last month",
+      "show a KPI at the top of an analytics dashboard",
+      "display a headline metric with direction and comparison period"
+    ],
+    "neighbors": [
+      {
+        "id": "card",
+        "choose": "Choose Stats Card for its documented dashboard content model; choose Card for unstructured content."
+      }
+    ]
+  }
+}

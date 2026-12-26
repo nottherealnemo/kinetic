@@ -1,0 +1,162 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "attachment",
+  "name": "Attachment",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "attachment",
+    "file",
+    "download",
+    "thumbnail"
+  ],
+  "summary": "A file or picture that belongs to a message: its name, type and size with Download or Remove, or the image itself.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button"
+    ],
+    "tokens": [
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.subtle",
+      "color.border.default",
+      "color.border.focus",
+      "color.bg.elevated",
+      "attachment.width",
+      "attachment.padding",
+      "attachment.gap",
+      "attachment.radius",
+      "attachment.border.width",
+      "attachment.font.size",
+      "attachment.image.height",
+      "attachment.tile"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/attachment/attachment.css",
+      "type": "css"
+    },
+    {
+      "path": "components/attachment/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/attachment/attachment.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "kind": {
+      "type": "enum",
+      "values": [
+        "file",
+        "image"
+      ],
+      "default": "file",
+      "notes": "data-kind='image' shows the picture in a link (.kx-attachment-image)."
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "default",
+        "sm"
+      ],
+      "default": "default",
+      "notes": "data-size='sm' on .kx-attachments: images are small tiles, for a message still being written."
+    },
+    "state": {
+      "type": "enum",
+      "values": [
+        "default",
+        "missing"
+      ],
+      "default": "default",
+      "notes": "data-state='missing' for a file that is no longer there: keep its name, say so in the meta line and leave out Download."
+    }
+  },
+  "props": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "notes": "The file name. Cut with an ellipsis; the button's aria-label has it in full."
+    },
+    "meta": {
+      "type": "string",
+      "required": true,
+      "notes": "Type and size, or what went wrong."
+    },
+    "action": {
+      "type": "html",
+      "notes": "One icon-only Button: Download when reading, Remove when writing."
+    }
+  },
+  "selectors": {
+    "list": ".kx-attachments",
+    "root": ".kx-attachment",
+    "name": ".kx-attachment-name",
+    "meta": ".kx-attachment-meta",
+    "image": ".kx-attachment-image"
+  },
+  "examples": [
+    {
+      "title": "A file",
+      "snippet": "<ul class=\"kx-attachments\" aria-label=\"Attachments\">\n  <li class=\"kx-attachment\">\n    <span class=\"kx-attachment-icon\"><svg data-lucide=\"file\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/></svg></span>\n    <span class=\"kx-attachment-text\"><span class=\"kx-attachment-name\">interview-notes.pdf</span><span class=\"kx-attachment-meta\">PDF · 240 KB</span></span>\n    <a class=\"kx-btn\" data-intent=\"ghost\" href=\"interview-notes.pdf\" download aria-label=\"Download interview-notes.pdf\"><svg data-lucide=\"download\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg></a>\n  </li>\n</ul>"
+    },
+    {
+      "title": "An image",
+      "snippet": "<ul class=\"kx-attachments\" aria-label=\"Attachments\">\n  <li class=\"kx-attachment\" data-kind=\"image\"><a class=\"kx-attachment-image\" href=\"screenshot.png\"><img src=\"screenshot.png\" alt=\"Checkout on a small phone\" width=\"240\" height=\"180\" /></a></li>\n</ul>"
+    }
+  ],
+  "accessibility": {
+    "role": "A labelled list. Download is a link, Remove a button; both have the file name in their aria-label.",
+    "keyboard": [
+      "Tab moves through the images and actions",
+      "Enter opens an image or downloads a file"
+    ],
+    "focus": "After Remove, move the focus to the next attachment's button, or back to the field.",
+    "aria": [
+      "The icon is hidden: the type is written out."
+    ]
+  },
+  "do": [
+    "Give images width and height, so nothing moves when they arrive.",
+    "Serve files people upload as downloads, never as pages of your own site.",
+    "Show images people upload only as PNG, JPEG, GIF, WebP or AVIF; offer an SVG as a download."
+  ],
+  "dont": [
+    "Don't use it to pick files; that is File Upload.",
+    "Don't show a preview you had to guess."
+  ],
+  "recommendedWith": [
+    "image-viewer",
+    "file-upload",
+    "button"
+  ],
+  "discovery": {
+    "aliases": [
+      "file attachment",
+      "attached file",
+      "file card",
+      "file chip",
+      "attachment list",
+      "image thumbnail"
+    ],
+    "tasks": [
+      "show the files attached to a comment",
+      "download a file from a message",
+      "show a thumbnail of an attached picture"
+    ],
+    "neighbors": [
+      {
+        "id": "file-upload",
+        "choose": "File Upload is where files are picked and sent; Attachment shows one that is already part of a message."
+      },
+      {
+        "id": "link-card",
+        "choose": "Link Card is for a web address; Attachment is for a file."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+/* Kinetic — Code Input (one short code, drawn as one cell per character) */
+.kx-code-input {
+  --kx-ci-size: var(--kx-code-input-cell-size);
+  position: relative;
+  width: 100%;
+  height: var(--kx-ci-size);
+  font-family: var(--kx-font-family-mono);
+  font-size: var(--kx-code-input-font-size);
+  color: var(--kx-color-fg-default);
+}
+@media (pointer: coarse) { .kx-code-input { --kx-ci-size: var(--kx-code-input-cell-size-touch); } }
+
+/* One real text input covers the cells: it takes typing, paste and autofill,
+   and is what assistive tech reads. Its own text is hidden once the cells draw it. */
+.kx-code-input-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--kx-space-3);
+  border: var(--kx-code-input-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-code-input-radius);
+  background: var(--kx-color-bg-default);
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0.4em;
+}
+.kx-code-input[data-kx-wired] .kx-code-input-field {
+  border-color: transparent;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  outline: none;
+  cursor: text;
+  forced-color-adjust: none;
+}
+.kx-code-input[data-kx-wired] .kx-code-input-field::selection { background: transparent; color: transparent; }
+.kx-code-input[data-kx-wired] .kx-code-input-field:-webkit-autofill { -webkit-text-fill-color: transparent; transition: background-color 9999s; }
+
+.kx-code-input-cells { display: flex; gap: var(--kx-code-input-gap); height: 100%; }
+.kx-code-input-cell {
+  display: grid;
+  place-items: center;
+  flex: 0 1 var(--kx-ci-size);
+  box-sizing: border-box;
+  min-width: 0;
+  height: 100%;
+  border: var(--kx-code-input-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-code-input-radius);
+  background: var(--kx-color-bg-default);
+  transition: border-color var(--kx-duration-fast) var(--kx-easing-standard),
+              box-shadow var(--kx-duration-fast) var(--kx-easing-standard);
+}
+/* A wider space between groups: 123 456. */
+.kx-code-input-cell[data-group-start] { margin-inline-start: var(--kx-code-input-group-gap); }
+.kx-code-input:hover .kx-code-input-cell { border-color: var(--kx-color-border-strong); }
+.kx-field[data-state="error"] .kx-code-input-cell,
+.kx-code-input-field[aria-invalid="true"] ~ .kx-code-input-cells .kx-code-input-cell { border-color: var(--kx-color-status-danger-bg); }
+.kx-code-input .kx-code-input-field:focus ~ .kx-code-input-cells .kx-code-input-cell[data-active] {
+  border-color: var(--kx-color-border-focus);
+  box-shadow: var(--kx-shadow-focus);
+}
+.kx-code-input-field:focus ~ .kx-code-input-cells .kx-code-input-cell[data-active]:empty::after {
+  content: "";
+  width: 1px;
+  height: 1.2em;
+  background: currentColor;
+  animation: kx-code-input-caret 1.1s steps(1) infinite;
+}
+.kx-code-input-char { animation: kx-code-input-in var(--kx-duration-fast) var(--kx-easing-standard); }
+
+.kx-code-input-field:disabled { cursor: not-allowed; }
+.kx-code-input-field:disabled ~ .kx-code-input-cells .kx-code-input-cell {
+  background: var(--kx-color-bg-muted);
+  border-color: var(--kx-color-border-default);
+  color: var(--kx-color-fg-disabled);
+}
+
+@keyframes kx-code-input-caret { 50% { opacity: 0; } }
+@keyframes kx-code-input-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .kx-code-input-char,
+  .kx-code-input-field:focus ~ .kx-code-input-cells .kx-code-input-cell[data-active]:empty::after { animation: none; }
+}

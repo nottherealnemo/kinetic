@@ -1,0 +1,166 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "multi-select",
+  "name": "Multi-select",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": [
+    "form",
+    "multiple",
+    "listbox",
+    "tags",
+    "choices",
+    "filter"
+  ],
+  "summary": "Picks several values from a known list. Type to filter, tick options without the list closing, and see each choice as a removable tag. Can cap how many are chosen, and posts like a native multiple select.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "field",
+      "tag-input",
+      "combobox"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.fg.muted",
+      "color.fg.disabled",
+      "color.status.danger.bg",
+      "font.weight.medium",
+      "font.size.caption",
+      "multi-select.height.touch",
+      "multi-select.paddingRight",
+      "multi-select.font.size",
+      "multi-select.option.minHeight",
+      "multi-select.option.font.size",
+      "multi-select.check.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/multi-select/multi-select.css",
+      "type": "css"
+    },
+    {
+      "path": "components/multi-select/multi-select.js",
+      "type": "script"
+    },
+    {
+      "path": "components/multi-select/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/multi-select/multi-select.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "options": {
+      "type": "array",
+      "required": true,
+      "notes": "li.kx-combobox-option.kx-multi-select-option[role=option][data-value]. aria-selected='true' starts it chosen."
+    },
+    "max": {
+      "type": "number",
+      "notes": "data-max on the root. At the limit the other options are aria-disabled and the list says why."
+    },
+    "name": {
+      "type": "string",
+      "notes": "data-name on the root; posts one value per choice, like <select multiple>."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "notes": "On the input; means at least one choice. Works with Field's data-error-required."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "notes": "On the input."
+    }
+  },
+  "events": {
+    "kx-multi-select-change": "On the root when a value is added or removed. detail { values, added?, removed? }."
+  },
+  "selectors": {
+    "root": ".kx-multi-select",
+    "box": ".kx-multi-select > .kx-tag-input",
+    "tags": ".kx-multi-select .kx-tag-list",
+    "input": ".kx-multi-select .kx-tag-input-field",
+    "menu": ".kx-multi-select-menu",
+    "option": ".kx-multi-select-option",
+    "note": ".kx-multi-select-note"
+  },
+  "examples": [
+    {
+      "title": "Up to three topics, required",
+      "snippet": "<div class=\"kx-field\" data-validate data-error-required=\"Choose at least one topic.\">\n  <label class=\"kx-field-label\" for=\"topics\">Topics</label>\n  <div class=\"kx-multi-select\" data-kx-multi-select data-name=\"topics\" data-max=\"3\">\n    <div class=\"kx-tag-input\">\n      <ul class=\"kx-tag-list\" aria-label=\"Chosen topics\"></ul>\n      <input class=\"kx-tag-input-field\" id=\"topics\" role=\"combobox\" aria-autocomplete=\"list\" aria-expanded=\"false\" aria-controls=\"topics-menu\" autocomplete=\"off\" placeholder=\"Choose topics\" required />\n    </div>\n    <ul class=\"kx-combobox-menu kx-multi-select-menu\" id=\"topics-menu\" role=\"listbox\" aria-multiselectable=\"true\" aria-label=\"Topics\" hidden>\n      <li class=\"kx-combobox-option kx-multi-select-option\" role=\"option\" data-value=\"tokens\" aria-selected=\"true\">Design tokens</li>\n      <li class=\"kx-combobox-option kx-multi-select-option\" role=\"option\" data-value=\"a11y\">Accessibility</li>\n      <li class=\"kx-combobox-option kx-multi-select-option\" role=\"option\" data-value=\"motion\">Motion</li>\n      <li class=\"kx-combobox-option kx-multi-select-option\" role=\"option\" data-value=\"docs\">Documentation</li>\n    </ul>\n  </div>\n  <span class=\"kx-field-hint\">Up to 3.</span>\n  <span class=\"kx-field-error\" hidden></span>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "A text input with role='combobox' that controls a role='listbox' with aria-multiselectable='true'.",
+    "keyboard": [
+      "Down / Up Arrow open the list and move through it, wrapping at the ends",
+      "Enter chooses or un-chooses the active option; the list stays open",
+      "Escape closes the list and clears the filter; Tab closes it and moves on",
+      "Backspace in the empty field moves to the last tag; Backspace or Delete there removes it; Left / Right move along the tags"
+    ],
+    "aria": [
+      "The active option is tracked with aria-activedescendant, so focus stays in the field",
+      "aria-selected marks chosen options, with a tick as well as weight",
+      "Choices, removals, the limit and no matches are announced in a polite status",
+      "Each tag's button is named 'Remove <value>'"
+    ],
+    "focus": "The whole box shows the ring; tag buttons show their own.",
+    "touch": "Options and the box are at least 44px tall on coarse pointers."
+  },
+  "do": [
+    "Use it when several values can be true at once and the list is longer than about six.",
+    "Say the limit in the hint when there is one.",
+    "Give the listbox and the tag list their own aria-label."
+  ],
+  "dont": [
+    "Don't use it for one value; use Select or Combobox.",
+    "Don't use it for values people make up; use Tag Input.",
+    "Don't use it for two to six short options with room to show them; use Checkboxes."
+  ],
+  "recommendedWith": [
+    "field",
+    "error-summary"
+  ],
+  "discovery": {
+    "aliases": [
+      "multiselect",
+      "multiple select",
+      "multi-select dropdown",
+      "multi select combobox",
+      "checkbox dropdown"
+    ],
+    "tasks": [
+      "choose many values from a long list",
+      "pick more than one category from a dropdown",
+      "assign several teams or labels to an item from a known list",
+      "limit how many values can be chosen from a list"
+    ],
+    "neighbors": [
+      {
+        "id": "combobox",
+        "choose": "Combobox keeps one value from the list; Multi-select keeps several, each shown as a tag."
+      },
+      {
+        "id": "tag-input",
+        "choose": "Tag Input takes any text people type; Multi-select only allows values from its list."
+      },
+      {
+        "id": "select",
+        "choose": "Select is for one value from a short list; Multi-select is for several."
+      },
+      {
+        "id": "checkbox",
+        "choose": "Checkboxes show every option at once, best for two to six; Multi-select folds a longer list away."
+      }
+    ]
+  }
+}

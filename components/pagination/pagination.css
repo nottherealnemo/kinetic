@@ -1,0 +1,62 @@
+/* Kinetic — Pagination */
+.kx-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-pagination-gap);
+  flex-wrap: wrap;
+}
+.kx-pagination[data-align="start"]  { justify-content: flex-start; }
+.kx-pagination[data-align="center"] { justify-content: center; }
+.kx-pagination[data-align="end"]    { justify-content: flex-end; }
+
+.kx-pagination-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--kx-pagination-item-size);
+  height: var(--kx-pagination-item-size);
+  padding: 0 var(--kx-space-2);
+  border: var(--kx-pagination-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-pagination-item-radius);
+  background: var(--kx-color-bg-default);
+  color: var(--kx-color-fg-default);
+  font-size: var(--kx-pagination-item-font-size);
+  font-weight: var(--kx-pagination-item-font-weight);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--kx-duration-fast) var(--kx-easing-standard),
+              border-color var(--kx-duration-fast) var(--kx-easing-standard),
+              color var(--kx-duration-fast) var(--kx-easing-standard);
+}
+.kx-pagination-item:hover {
+  background: var(--kx-color-bg-subtle);
+  border-color: var(--kx-color-border-strong);
+}
+.kx-pagination-item:focus-visible {
+  outline: none;
+  border-color: var(--kx-color-border-focus);
+  box-shadow: var(--kx-shadow-focus);
+}
+.kx-pagination-item[aria-current="page"] {
+  background: var(--kx-color-action-bg);
+  color: var(--kx-color-action-fg);
+  border-color: var(--kx-color-action-bg);
+  cursor: default;
+}
+.kx-pagination-item[aria-disabled="true"],
+.kx-pagination-item[disabled] {
+  color: var(--kx-color-fg-disabled);
+  background: var(--kx-color-bg-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.kx-pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--kx-pagination-item-size);
+  height: var(--kx-pagination-item-size);
+  color: var(--kx-color-fg-muted);
+  user-select: none;
+}

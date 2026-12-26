@@ -1,0 +1,82 @@
+/* Kinetic — Tree View (nested, expandable hierarchy with one selected item) */
+.kx-tree,
+.kx-tree [role="group"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kx-tree {
+  --kx-tree-row: var(--kx-tree-view-row-minHeight);
+  min-width: 0;
+  font-family: var(--kx-font-family-sans);
+  font-size: var(--kx-tree-view-font-size);
+  color: var(--kx-color-fg-default);
+}
+@media (pointer: coarse) {
+  .kx-tree { --kx-tree-row: var(--kx-tree-view-row-minHeight-touch); }
+}
+.kx-tree [role="treeitem"] { outline: none; }
+.kx-tree [role="treeitem"][aria-expanded="false"] > [role="group"] { display: none; }
+
+.kx-tree-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-1);
+  min-height: var(--kx-tree-row);
+  /* tree-view.js sets --kx-tree-level (1 = top). Indent is capped so deep
+     levels still fit a 320px screen. */
+  padding-left: calc(var(--kx-tree-view-row-paddingX) + (min(var(--kx-tree-level, 1), 6) - 1) * var(--kx-tree-view-indent));
+  padding-right: var(--kx-tree-view-row-paddingX);
+  border-radius: var(--kx-tree-view-row-radius);
+  cursor: pointer;
+  user-select: none;
+}
+.kx-tree-row:hover { background: var(--kx-color-bg-subtle); }
+.kx-tree [role="treeitem"]:focus-visible > .kx-tree-row { box-shadow: inset 0 0 0 2px var(--kx-color-border-focus); }
+
+/* Selected: tinted row, bar and weight, so it is not color alone. */
+.kx-tree [role="treeitem"][aria-selected="true"] > .kx-tree-row {
+  background: var(--kx-color-bg-muted);
+  box-shadow: inset 3px 0 0 var(--kx-color-action-bg);
+  font-weight: var(--kx-font-weight-semibold);
+}
+.kx-tree [role="treeitem"][aria-selected="true"]:focus-visible > .kx-tree-row {
+  box-shadow: inset 3px 0 0 var(--kx-color-action-bg), inset 0 0 0 2px var(--kx-color-border-focus);
+}
+.kx-tree [role="treeitem"][aria-disabled="true"] > .kx-tree-row { color: var(--kx-color-fg-disabled); cursor: not-allowed; }
+
+/* Expand / collapse chevron; leaves keep the space so labels line up. */
+.kx-tree-toggle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--kx-tree-view-toggle-size);
+  height: var(--kx-tree-row);
+}
+[aria-expanded] > .kx-tree-row > .kx-tree-toggle::before {
+  content: ""; width: 12px; height: 12px; background: currentColor;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m9 18 6-6-6-6'/></svg>") center / contain no-repeat;
+  transition: transform var(--kx-duration-fast) var(--kx-easing-standard);
+}
+[aria-expanded="true"] > .kx-tree-row > .kx-tree-toggle::before { transform: rotate(90deg); }
+@media (forced-colors: active) { [aria-expanded] > .kx-tree-row > .kx-tree-toggle::before { forced-color-adjust: none; background: CanvasText; } }
+
+.kx-tree-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kx-tree-count {
+  flex: none;
+  color: var(--kx-color-fg-muted);
+  font-size: var(--kx-tree-view-count-font-size);
+  font-weight: var(--kx-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.kx-tree-empty {
+  margin: 0;
+  padding: var(--kx-space-3) var(--kx-tree-view-row-paddingX);
+  color: var(--kx-color-fg-muted);
+  font-size: var(--kx-tree-view-font-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [aria-expanded] > .kx-tree-row > .kx-tree-toggle::before { transition: none; }
+}

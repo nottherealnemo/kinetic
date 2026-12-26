@@ -1,0 +1,147 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "menubar",
+  "name": "Menubar",
+  "version": "0.1.0",
+  "category": "navigation",
+  "tags": [
+    "menu",
+    "commands",
+    "editor",
+    "desktop",
+    "toolbar"
+  ],
+  "summary": "File, Edit and View style menus across the top of an editor, holding every command, with shortcuts and items that can be ticked.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "dropdown-menu"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.border.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "shadow.focus",
+      "duration.fast",
+      "easing.standard",
+      "menubar.gap",
+      "menubar.padding",
+      "menubar.radius",
+      "menubar.border.width",
+      "menubar.font.size",
+      "menubar.trigger.height",
+      "menubar.trigger.height.touch",
+      "menubar.trigger.paddingX",
+      "menubar.trigger.radius",
+      "menubar.list.minWidth",
+      "menubar.viewport.inset"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/menubar/menubar.css",
+      "type": "css"
+    },
+    {
+      "path": "components/menubar/menubar.js",
+      "type": "script"
+    },
+    {
+      "path": "components/menubar/menubar.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "aria-label on the bar, e.g. 'Document'."
+    },
+    "menus": {
+      "type": "array",
+      "required": true,
+      "notes": "Each is a trigger and a list of items: role='menuitem', 'menuitemcheckbox' or 'menuitemradio' (inside a role='group' list)."
+    },
+    "shortcut": {
+      "type": "string",
+      "notes": "Text in .kx-menubar-shortcut plus aria-keyshortcuts on the item. The app listens for the keys, not the menubar."
+    }
+  },
+  "events": {
+    "kx-menubar-select": "On the .kx-menubar when an item is chosen. detail { item, checked }; checked is null for plain commands."
+  },
+  "selectors": {
+    "root": ".kx-menubar",
+    "menu": ".kx-menubar-menu",
+    "trigger": ".kx-menubar-trigger",
+    "list": ".kx-menu-list",
+    "item": ".kx-menu-item",
+    "shortcut": ".kx-menubar-shortcut",
+    "separator": ".kx-menu-separator"
+  },
+  "examples": [
+    {
+      "title": "Document editor",
+      "snippet": "<ul class=\"kx-menubar\" data-kx-menubar role=\"menubar\" aria-label=\"Document\">\n  <li class=\"kx-menubar-menu\" role=\"none\">\n    <button type=\"button\" class=\"kx-menubar-trigger\" role=\"menuitem\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"mb-file\">File</button>\n    <ul class=\"kx-menu-list\" id=\"mb-file\" role=\"menu\" aria-label=\"File\" hidden>\n      <li role=\"none\"><button type=\"button\" class=\"kx-menu-item\" role=\"menuitem\">New document</button></li>\n      <li role=\"none\"><button type=\"button\" class=\"kx-menu-item\" role=\"menuitem\">Make a copy</button></li>\n    </ul>\n  </li>\n  <li class=\"kx-menubar-menu\" role=\"none\">\n    <button type=\"button\" class=\"kx-menubar-trigger\" role=\"menuitem\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"mb-view\">View</button>\n    <ul class=\"kx-menu-list\" id=\"mb-view\" role=\"menu\" aria-label=\"View\" hidden>\n      <li role=\"none\"><button type=\"button\" class=\"kx-menu-item\" role=\"menuitemcheckbox\" aria-checked=\"true\">Show word count</button></li>\n    </ul>\n  </li>\n</ul>"
+    }
+  ],
+  "accessibility": {
+    "role": "WAI-ARIA menubar: role='menubar' with role='menuitem' triggers, each opening a role='menu'.",
+    "keyboard": [
+      "One Tab stop; Left / Right move between menus, and switch the open one",
+      "Down / Enter / Space open and focus the first item; Up opens at the last",
+      "Up / Down / Home / End and typing a letter move inside a menu",
+      "Enter chooses; Space ticks a checkable item and keeps the menu open; Escape closes and returns to the bar"
+    ],
+    "focus": "Focus returns to the menu's name on the bar when a menu closes.",
+    "aria": [
+      "Checkable items carry aria-checked and a tick, not only a colour.",
+      "Shortcut text is hidden on touch, and items grow to 44px."
+    ]
+  },
+  "do": [
+    "Use the names people know: File, Edit, View, Help.",
+    "Only show a shortcut that works.",
+    "Keep items in place and use aria-disabled when they don't apply."
+  ],
+  "dont": [
+    "Don't use it for site navigation; use Navigation Menu.",
+    "Don't use it for a handful of actions; use Dropdown Menu."
+  ],
+  "recommendedWith": [
+    "textarea",
+    "context-menu",
+    "command-palette"
+  ],
+  "discovery": {
+    "aliases": [
+      "menu bar",
+      "application menu",
+      "app menu bar",
+      "file edit view menu",
+      "desktop menu"
+    ],
+    "tasks": [
+      "file, edit and view menus at the top of an editor",
+      "menus with keyboard shortcuts and tickable options",
+      "all commands of a document editor in a row of menus"
+    ],
+    "neighbors": [
+      {
+        "id": "navigation-menu",
+        "choose": "Navigation Menu goes to pages; Menubar runs commands."
+      },
+      {
+        "id": "dropdown-menu",
+        "choose": "Dropdown Menu is one button with a few actions; Menubar is a row of menus holding every command."
+      },
+      {
+        "id": "context-menu",
+        "choose": "Context Menu lists commands for one thing under the pointer; Menubar lists commands for the whole document."
+      }
+    ]
+  }
+}

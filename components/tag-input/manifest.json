@@ -1,0 +1,180 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "tag-input",
+  "name": "Tag Input",
+  "version": "0.1.1",
+  "category": "forms",
+  "tags": [
+    "tags",
+    "tag input",
+    "tokens",
+    "keywords",
+    "multi value",
+    "labels",
+    "emails"
+  ],
+  "summary": "A text field that turns each typed value into a removable tag — keywords, labels, email recipients. Enter or comma adds; duplicates, empty text and over-limit entries show an inline error.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "input"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.subtle",
+      "color.border.default",
+      "color.border.strong",
+      "color.border.focus",
+      "color.status.danger.bg",
+      "shadow.focus",
+      "tag-input.minHeight",
+      "tag-input.paddingX",
+      "tag-input.paddingY",
+      "tag-input.gap",
+      "tag-input.radius",
+      "tag-input.border.width",
+      "tag-input.font.size",
+      "tag-input.tag.height",
+      "tag-input.tag.paddingX",
+      "tag-input.tag.radius",
+      "tag-input.tag.maxWidth",
+      "tag-input.remove.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/tag-input/tag-input.css",
+      "type": "css"
+    },
+    {
+      "path": "components/tag-input/tag-input.js",
+      "type": "script"
+    },
+    {
+      "path": "components/tag-input/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/tag-input/tag-input.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "state": {
+      "type": "enum",
+      "values": [
+        "default",
+        "error",
+        "disabled"
+      ],
+      "default": "default",
+      "notes": "error is set by tag-input.js (data-state='error' + a linked .kx-field-error); disabled: data-disabled on the box and disabled on the field."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "<label for> pointing at the text field."
+    },
+    "values": {
+      "type": "array",
+      "notes": "Starting tags: li.kx-tag with .kx-tag-label and a .kx-tag-remove button labelled 'Remove <tag>'."
+    },
+    "max": {
+      "type": "number",
+      "notes": "data-max: the most tags allowed."
+    },
+    "name": {
+      "type": "string",
+      "notes": "data-name: adds a hidden input carrying the values comma-separated, for form posts."
+    },
+    "hint": {
+      "type": "string",
+      "notes": "Say how to add ('Press Enter or comma') in a .kx-field-hint linked by aria-describedby."
+    }
+  },
+  "events": {
+    "kx-tags-change": "On the box after tags are added or removed. detail { values, added?, removed? }."
+  },
+  "api": {
+    "setTags(box, values)": "Replace every tag from app code (e.g. Clear all filters). Fires kx-tags-change."
+  },
+  "selectors": {
+    "root": ".kx-tag-input",
+    "list": ".kx-tag-list",
+    "tag": ".kx-tag",
+    "remove": ".kx-tag-remove",
+    "field": ".kx-tag-input-field"
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "snippet": "<div class=\"kx-field\">\n  <label class=\"kx-field-label\" for=\"keywords\">Keywords</label>\n  <div class=\"kx-tag-input\" data-kx-tag-input data-max=\"6\" data-name=\"keywords\">\n    <ul class=\"kx-tag-list\" aria-label=\"Keywords added\">\n      <li class=\"kx-tag\"><span class=\"kx-tag-label\">logo</span><button type=\"button\" class=\"kx-tag-remove\" aria-label=\"Remove logo\"><svg data-lucide=\"x\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button></li>\n      <li class=\"kx-tag\"><span class=\"kx-tag-label\">dark mode</span><button type=\"button\" class=\"kx-tag-remove\" aria-label=\"Remove dark mode\"><svg data-lucide=\"x\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button></li>\n    </ul>\n    <input class=\"kx-tag-input-field\" id=\"keywords\" aria-describedby=\"keywords-hint\" autocomplete=\"off\" />\n  </div>\n  <span class=\"kx-field-hint\" id=\"keywords-hint\">Press Enter or comma after each keyword. Up to 6.</span>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "A labelled text field plus a list (ul with aria-label) of tags, each with a 'Remove <tag>' button. Additions and removals are announced in a polite live region.",
+    "keyboard": [
+      "Enter or comma adds the typed text; pasting a comma-separated list adds each",
+      "Backspace in the empty field moves to the last tag's remove button; Backspace / Delete there removes it",
+      "Left / Right Arrow move between remove buttons and back to the field"
+    ],
+    "focus": "After removing a tag focus moves to the next tag's remove button, or back to the field. Clicking empty space in the box focuses the field.",
+    "aria": [
+      "Errors use .kx-field-error linked with aria-describedby and aria-invalid='true'; the typed text is kept so it can be fixed.",
+      "Long tags are cut with an ellipsis and keep their full text in a title and in the remove button's label."
+    ]
+  },
+  "do": [
+    "Use it for open-ended values: keywords, labels, recipients.",
+    "Tell people how to add a value in the hint.",
+    "Set a sensible maximum and say what it is."
+  ],
+  "dont": [
+    "Don't use it to pick from a short fixed list — use Filter Chip or Checkbox.",
+    "Don't use it to pick one value from a long list — use Combobox.",
+    "Don't remove tags on a single Backspace from the field; the two-step pattern prevents accidents."
+  ],
+  "recommendedWith": [
+    "filter-chip",
+    "combobox",
+    "input"
+  ],
+  "discovery": {
+    "aliases": [
+      "tags input",
+      "token input",
+      "tokenizer",
+      "chips input",
+      "keyword input",
+      "multi-value input",
+      "email recipients field",
+      "labels field"
+    ],
+    "tasks": [
+      "type keywords and turn them into removable tags",
+      "enter several email addresses",
+      "add labels to an item",
+      "collect multiple free-text values in one field"
+    ],
+    "neighbors": [
+      {
+        "id": "filter-chip",
+        "choose": "Filter Chip toggles options you already know; Tag Input collects values people type."
+      },
+      {
+        "id": "combobox",
+        "choose": "Combobox picks one value from a long searchable list; Tag Input keeps several typed values."
+      },
+      {
+        "id": "badge",
+        "choose": "Badge is a read-only label; Tag Input tags are editable values."
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "textarea",
+  "name": "Textarea",
+  "version": "0.1.1",
+  "category": "forms",
+  "tags": [
+    "form",
+    "field",
+    "multi-line",
+    "message",
+    "notes"
+  ],
+  "summary": "Multi-line text entry for free-form content like notes, descriptions or messages.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "field"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.subtle",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.strong",
+      "color.border.focus",
+      "color.status.danger.bg",
+      "shadow.focus",
+      "textarea.radius",
+      "textarea.paddingX",
+      "textarea.paddingY",
+      "textarea.font.size",
+      "textarea.minHeight",
+      "textarea.border.width",
+      "color.bg.elevated",
+      "color.border.control"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/textarea/textarea.css",
+      "type": "css"
+    },
+    {
+      "path": "components/textarea/textarea.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "state": {
+      "type": "enum",
+      "values": [
+        "default",
+        "error"
+      ],
+      "default": "default"
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "hint": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string",
+      "notes": "Sets aria-invalid; linked via aria-describedby."
+    },
+    "rows": {
+      "type": "number",
+      "default": 4
+    },
+    "maxLength": {
+      "type": "number"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "selectors": {
+    "root": ".kx-field",
+    "control": ".kx-textarea",
+    "label": ".kx-field-label",
+    "hint": ".kx-field-hint",
+    "error": ".kx-field-error"
+  },
+  "examples": [
+    {
+      "title": "Notes field",
+      "snippet": "<label class=\"kx-field\">\n  <span class=\"kx-field-label\">Notes</span>\n  <textarea class=\"kx-textarea\" rows=\"4\" placeholder=\"Anything we should know?\"></textarea>\n  <span class=\"kx-field-hint\">Optional. Visible only to admins.</span>\n</label>"
+    }
+  ],
+  "accessibility": {
+    "label": "Every textarea has a visible <label>; placeholder is never a substitute.",
+    "aria": [
+      "aria-invalid when in error",
+      "aria-describedby ties the error/hint id"
+    ],
+    "focus": "Focus ring uses shadow.focus; border switches to border.focus.",
+    "resize": "Allow vertical resize; horizontal resize is disabled to avoid layout damage."
+  },
+  "do": [
+    "Use a textarea when 2+ lines of input are common.",
+    "Pair with a character counter if there is a hard limit.",
+    "Give rows a sensible default so the field doesn't feel cramped."
+  ],
+  "dont": [
+    "Don't use a textarea for single-line input — use Input.",
+    "Don't disable resize entirely; vertical resize helps long messages.",
+    "Don't hide the label."
+  ],
+  "recommendedWith": [
+    "input",
+    "button",
+    "card"
+  ],
+  "discovery": {
+    "aliases": [
+      "multiline text",
+      "text area",
+      "comment box",
+      "long text field",
+      "message field"
+    ],
+    "tasks": [
+      "write a longer message or description",
+      "comment box with several lines"
+    ],
+    "neighbors": [
+      {
+        "id": "input",
+        "choose": "Input for a single line; Textarea for several."
+      }
+    ]
+  }
+}

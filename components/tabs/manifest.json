@@ -1,0 +1,86 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "tabs",
+  "name": "Tabs",
+  "version": "0.1.0",
+  "category": "navigation",
+  "tags": ["navigation", "tabs", "tabpanel", "sections", "page"],
+  "summary": "Horizontal tablist that swaps between sibling panels. Arrow-key traversal, roving tabindex.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default", "color.bg.subtle", "color.bg.muted", "color.fg.default", "color.fg.muted",
+      "color.border.default", "color.accent.bg", "color.border.focus", "shadow.focus",
+      "tabs.list.gap", "tabs.tab.paddingX", "tabs.tab.paddingY",
+      "tabs.tab.radius", "tabs.tab.font.size", "tabs.underline.height"
+    ]
+  },
+  "files": [
+    { "path": "components/tabs/tabs.css",  "type": "css" },
+    { "path": "components/tabs/tabs.html", "type": "example" },
+    { "path": "components/tabs/tabs.js",   "type": "script" }
+  ],
+  "variants": {},
+  "props": {
+    "orientation": { "type": "enum", "values": ["horizontal"], "default": "horizontal" }
+  },
+  "selectors": {
+    "root":  ".kx-tabs",
+    "list":  ".kx-tabs-list",
+    "tab":   ".kx-tabs-tab",
+    "panel": ".kx-tabs-panel"
+  },
+  "examples": [
+    {
+      "title":   "Three sections",
+      "snippet": "<div class=\"kx-tabs\">\n  <div class=\"kx-tabs-list\" role=\"tablist\" aria-label=\"Settings\">\n    <button class=\"kx-tabs-tab\" role=\"tab\" id=\"t1\" aria-controls=\"p1\" aria-selected=\"true\" tabindex=\"0\">Profile</button>\n    <button class=\"kx-tabs-tab\" role=\"tab\" id=\"t2\" aria-controls=\"p2\" aria-selected=\"false\" tabindex=\"-1\">Notifications</button>\n    <button class=\"kx-tabs-tab\" role=\"tab\" id=\"t3\" aria-controls=\"p3\" aria-selected=\"false\" tabindex=\"-1\">Billing</button>\n  </div>\n  <section class=\"kx-tabs-panel\" role=\"tabpanel\" id=\"p1\" aria-labelledby=\"t1\">…profile fields…</section>\n  <section class=\"kx-tabs-panel\" role=\"tabpanel\" id=\"p2\" aria-labelledby=\"t2\" hidden>…notification settings…</section>\n  <section class=\"kx-tabs-panel\" role=\"tabpanel\" id=\"p3\" aria-labelledby=\"t3\" hidden>…billing…</section>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role":     "role=\"tablist\" with role=\"tab\" children; each panel has role=\"tabpanel\" and aria-labelledby.",
+    "keyboard": ["Left/Right move focus between tabs and activate the focused tab", "Home/End jump to first/last"],
+    "focus":    "Roving tabindex: only the active tab is tabindex=0.",
+    "selection":"aria-selected='true' only on the active tab; inactive panels use hidden."
+  },
+  "do": [
+    "Use tabs to switch between peer sections of the same page.",
+    "Keep labels to one short word or two.",
+    "Place the most common tab first."
+  ],
+  "dont": [
+    "Don't use tabs as site navigation — that's Sidebar/Breadcrumb.",
+    "Don't nest tabs inside tabs.",
+    "Don't scroll tabs horizontally without an overflow affordance (not yet shipped)."
+  ],
+  "recommendedWith": ["input", "button", "card", "select"],
+  "discovery": {
+    "aliases": [
+      "tab bar",
+      "tab panel",
+      "tabbed interface",
+      "segmented views",
+      "tab strip",
+      "view switcher"
+    ],
+    "tasks": [
+      "switch between views showing one at a time",
+      "settings page sections as tabs",
+      "show one panel of several"
+    ],
+    "neighbors": [
+      {
+        "id": "accordion",
+        "choose": "Accordion stacks sections and several can be open; Tabs show one view at a time."
+      },
+      {
+        "id": "stepper",
+        "choose": "Stepper goes in order; Tabs can be visited in any order."
+      },
+      {
+        "id": "filter-chip",
+        "choose": "Filter Chips combine to narrow one list; Tabs switch the whole view."
+      }
+    ]
+  }
+}

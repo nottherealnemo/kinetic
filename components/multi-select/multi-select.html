@@ -1,0 +1,18 @@
+<!-- Kinetic — Multi-select. Load field, tag-input, combobox and multi-select CSS, plus field.js and multi-select.js. -->
+<div class="kx-field" data-validate data-error-required="Choose at least one topic.">
+  <label class="kx-field-label" for="topics">Topics</label>
+  <div class="kx-multi-select" data-kx-multi-select data-name="topics" data-max="3">
+    <div class="kx-tag-input">
+      <ul class="kx-tag-list" aria-label="Chosen topics"></ul>
+      <input class="kx-tag-input-field" id="topics" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="topics-menu" autocomplete="off" placeholder="Choose topics" required />
+    </div>
+    <ul class="kx-combobox-menu kx-multi-select-menu" id="topics-menu" role="listbox" aria-multiselectable="true" aria-label="Topics" hidden>
+      <li class="kx-combobox-option kx-multi-select-option" role="option" data-value="tokens" aria-selected="true">Design tokens</li>
+      <li class="kx-combobox-option kx-multi-select-option" role="option" data-value="a11y">Accessibility</li>
+      <li class="kx-combobox-option kx-multi-select-option" role="option" data-value="motion">Motion</li>
+      <li class="kx-combobox-option kx-multi-select-option" role="option" data-value="docs">Documentation</li>
+    </ul>
+  </div>
+  <span class="kx-field-hint">Up to 3.</span>
+  <span class="kx-field-error" hidden></span>
+</div>

@@ -1,0 +1,104 @@
+{
+  "id": "bar-chart",
+  "name": "Bar Chart",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "comparison",
+    "data visualization",
+    "chart"
+  ],
+  "summary": "Compare values across categories, with an optional vertical target marker for each bar.",
+  "stable": false,
+  "dependencies": {
+    "components": [
+      "chart-frame"
+    ],
+    "tokens": []
+  },
+  "files": [
+    {
+      "path": "components/bar-chart/bar-chart.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "kind": {
+      "type": "string",
+      "required": true,
+      "notes": "Set data-kind=\"bar\" on <kx-chart class=\"kx-chart\">."
+    },
+    "data": {
+      "type": "HTMLTableElement",
+      "required": true,
+      "notes": "Use a table with one header per series, a row header per category and a numeric data-value for every cell. Values must be nonnegative and finite. Use one to eight categories, start bars at zero, and show the optional target as a marker and a value. Change the table and call chart.render() to refresh."
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "notes": "Set data-description to a short summary of the visual; also write a visible takeaway and spell out units and time period."
+    },
+    "axisFormat": {
+      "type": "string",
+      "notes": "Use data-axis-prefix and data-axis-suffix for labels drawn from numeric table values (e.g. $ and k when each source value is in thousands). Use data-label on a row header to shorten the plot label while preserving full text in the table."
+    }
+  },
+  "selectors": {
+    "root": "kx-chart[data-kind=\"bar\"]",
+    "plot": "[data-chart-plot]",
+    "data": "details > table"
+  },
+  "examples": [
+    {
+      "title": "Team revenue vs target",
+      "snippet": "<kx-chart class=\"kx-chart\" data-kind=\"bar\" data-axis-prefix=\"$\" data-axis-suffix=\"k\" data-description=\"Revenue compared with target by team. Solid bars show actual values; thin vertical markers show targets.\">\n  <h3>Team revenue vs target</h3>\n  <p class=\"kx-chart-period\">Net revenue · USD · Apr–Jun 2026</p>\n  <p class=\"kx-chart-note\">Enterprise and Self-serve exceeded target; Partnerships was $6k short.</p>\n  <div data-chart-plot></div>\n  <details open><summary>View data table</summary>\n    <table>\n      <caption>Actual and target revenue by team in USD thousands</caption>\n      <thead><tr><th scope=\"col\">Team</th><th scope=\"col\">Actual</th><th scope=\"col\">Target</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">Enterprise</th><td data-value=\"108\">108</td><td data-value=\"100\">100</td></tr>\n        <tr><th scope=\"row\">Self-serve</th><td data-value=\"92\">92</td><td data-value=\"85\">85</td></tr>\n        <tr><th scope=\"row\">Partnerships</th><td data-value=\"56\">56</td><td data-value=\"62\">62</td></tr>\n      </tbody>\n    </table>\n  </details>\n</kx-chart>"
+    },
+    {
+      "title": "Event registrations",
+      "snippet": "<kx-chart class=\"kx-chart\" data-kind=\"bar\" data-description=\"Registrations compared across three cities.\">\n  <h3>Event registrations</h3>\n  <p class=\"kx-chart-period\">People · June community workshops</p>\n  <p class=\"kx-chart-note\">Hanoi has the most registrations.</p>\n  <div data-chart-plot></div>\n  <details open><summary>View data table</summary>\n    <table>\n      <caption>Event registrations by city</caption>\n      <thead><tr><th scope=\"col\">City</th><th scope=\"col\">Registrations</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">Hanoi</th><td data-value=\"160\">160</td></tr>\n        <tr><th scope=\"row\">Da Nang</th><td data-value=\"86\">86</td></tr>\n        <tr><th scope=\"row\">Ho Chi Minh City</th><td data-value=\"124\">124</td></tr>\n      </tbody>\n    </table>\n  </details>\n</kx-chart>"
+    }
+  ],
+  "accessibility": {
+    "role": "Named SVG image and equivalent HTML table, opened with a native disclosure",
+    "aria": [
+      "Use plain-language labels and a visible summary. The data table is initially available without JavaScript.",
+      "Use visible labels and marks that do not rely on color alone. Exact values remain in the table."
+    ]
+  },
+  "do": [
+    "Use one to eight categories, start bars at zero, and show the optional target as a marker and a value.",
+    "Include the exact source values so people can verify the visual and use it without sight."
+  ],
+  "dont": [
+    "Don't use a truncated baseline or bars to imply a continuous trend."
+  ],
+  "recommendedWith": [
+    "chart-frame",
+    "line-chart",
+    "donut-chart"
+  ],
+  "discovery": {
+    "aliases": [
+      "bar graph",
+      "horizontal bars",
+      "actual vs target chart",
+      "target comparison"
+    ],
+    "tasks": [
+      "compare actual revenue against targets by team",
+      "compare values across categories with horizontal bars",
+      "compare event registrations by city"
+    ],
+    "neighbors": [
+      {
+        "id": "line-chart",
+        "choose": "Use Line Chart for changes over time."
+      },
+      {
+        "id": "donut-chart",
+        "choose": "Use Donut Chart for share of one total."
+      }
+    ]
+  }
+}

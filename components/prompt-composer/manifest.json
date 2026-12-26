@@ -1,0 +1,143 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "prompt-composer",
+  "name": "Prompt Composer",
+  "version": "0.1.0",
+  "category": "chat",
+  "tags": [
+    "chat",
+    "ai",
+    "prompt",
+    "textarea",
+    "send"
+  ],
+  "summary": "A text box that grows with the question, with one button: Send, which becomes Stop while a reply is written.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button"
+    ],
+    "tokens": [
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.subtle",
+      "color.fg.disabled",
+      "color.border.focus",
+      "shadow.focus",
+      "color.bg.elevated",
+      "color.border.control",
+      "color.border.control.hover",
+      "prompt-composer.radius",
+      "prompt-composer.padding",
+      "prompt-composer.border.width",
+      "prompt-composer.font.size",
+      "prompt-composer.maxHeight"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/prompt-composer/prompt-composer.css",
+      "type": "css"
+    },
+    {
+      "path": "components/prompt-composer/prompt-composer.js",
+      "type": "script"
+    },
+    {
+      "path": "components/prompt-composer/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/prompt-composer/prompt-composer.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "busy": {
+      "type": "boolean",
+      "default": false,
+      "notes": "data-busy, set with setPromptBusy(form, busy). Send becomes Stop."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "A real <label>, hidden from sight."
+    },
+    "hint": {
+      "type": "string",
+      "notes": ".kx-prompt-composer-hint: one short line beside the button. Add data-keys when it is about keyboard keys, to hide it on touch screens."
+    }
+  },
+  "events": {
+    "kx-prompt-submit": "detail { text }. The box is emptied unless preventDefault() is called.",
+    "kx-prompt-stop": "Stop was pressed."
+  },
+  "api": {
+    "setPromptBusy(form, busy)": "Turn Send into Stop and back.",
+    "setPrompt(form, text)": "Fill the box.",
+    "initPromptComposers(root)": "Wire boxes added after load."
+  },
+  "selectors": {
+    "root": ".kx-prompt-composer",
+    "label": ".kx-prompt-composer-label",
+    "input": ".kx-prompt-composer-input",
+    "bar": ".kx-prompt-composer-bar",
+    "hint": ".kx-prompt-composer-hint"
+  },
+  "examples": [
+    {
+      "title": "Prompt Composer",
+      "snippet": "<form class=\"kx-prompt-composer\">\n  <label class=\"kx-prompt-composer-label\" for=\"prompt\">Ask the assistant</label>\n  <textarea class=\"kx-prompt-composer-input\" id=\"prompt\" rows=\"2\" maxlength=\"4000\" placeholder=\"Ask about your work\"></textarea>\n  <div class=\"kx-prompt-composer-bar\">\n    <span class=\"kx-prompt-composer-hint\" data-keys>Shift + Enter for a new line</span>\n    <button type=\"submit\" class=\"kx-btn\" data-intent=\"primary\" data-size=\"sm\" aria-label=\"Send\"><svg data-lucide=\"arrow-up\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/></svg></button>\n  </div>\n</form>"
+    }
+  ],
+  "accessibility": {
+    "role": "A form with a labelled textarea and a button named Send or Stop.",
+    "keyboard": [
+      "Enter sends, Shift+Enter starts a new line",
+      "On touch keyboards Enter starts a new line",
+      "Enter that accepts a word in an input method does not send"
+    ],
+    "focus": "Stays in the box after sending.",
+    "aria": [
+      "Send is disabled while the box is empty."
+    ]
+  },
+  "do": [
+    "Keep the box usable while a reply is written, so the next question can be prepared."
+  ],
+  "dont": [
+    "Don't use the placeholder as the only label.",
+    "Don't send on Enter while an input method is composing."
+  ],
+  "recommendedWith": [
+    "conversation",
+    "prompt-suggestions"
+  ],
+  "discovery": {
+    "aliases": [
+      "chat input",
+      "prompt input",
+      "message composer",
+      "ai prompt box",
+      "send box",
+      "ask box"
+    ],
+    "tasks": [
+      "type a question to an ai assistant and send it",
+      "stop a reply that is being generated",
+      "text box that grows and sends on enter"
+    ],
+    "neighbors": [
+      {
+        "id": "textarea",
+        "choose": "Textarea is a field in a form that is saved later; Prompt Composer sends at once and can stop the answer."
+      },
+      {
+        "id": "conversation",
+        "choose": "Conversation shows the messages; Prompt Composer is where the next one is written."
+      }
+    ]
+  }
+}

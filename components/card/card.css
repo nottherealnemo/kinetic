@@ -1,0 +1,52 @@
+/* Kinetic — Card */
+.kx-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kx-card-gap);
+  padding: var(--kx-card-paddingY) var(--kx-card-paddingX);
+  background: var(--kx-card-background);
+  color: var(--kx-color-fg-default);
+  border: var(--kx-card-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-card-radius);
+  box-shadow: var(--kx-card-shadow);
+}
+
+.kx-card[data-surface="subtle"]  { background: var(--kx-color-bg-subtle); }
+.kx-card[data-surface="inverse"] {
+  background: var(--kx-color-bg-inverse);
+  color: var(--kx-color-fg-inverse);
+  border-color: transparent;
+}
+
+.kx-card[data-padding="lg"] {
+  padding: var(--kx-space-8);
+  gap: var(--kx-space-5);
+}
+
+.kx-card-header { display: flex; justify-content: space-between; align-items: center; gap: var(--kx-space-3); }
+.kx-card-title  { margin: 0; font-family: var(--kx-card-heading-family); font-size: var(--kx-font-size-heading-sm); font-weight: var(--kx-font-weight-semibold); letter-spacing: var(--kx-font-tracking-tight); }
+.kx-card-body   { font-size: var(--kx-font-size-body); line-height: var(--kx-font-leading-normal); color: var(--kx-color-fg-muted); }
+/* When flipped to the inverse surface the muted foreground on the real background would fall short on contrast; use a stronger tone. */
+.kx-card[data-surface="inverse"] .kx-card-body { color: color-mix(in srgb, currentColor 75%, transparent); }
+.kx-card-footer { display: flex; gap: var(--kx-space-2); justify-content: flex-end; }
+
+/* Glass is progressive enhancement: the declared solid surface works everywhere. */
+.kx-card[data-surface="glass"] { background: var(--kx-card-background); color: var(--kx-color-fg-default); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .kx-card[data-surface="glass"] {
+    background: var(--kx-card-glass-background);
+    border-color: var(--kx-card-glass-border);
+    -webkit-backdrop-filter: blur(var(--kx-card-glass-blur));
+    backdrop-filter: blur(var(--kx-card-glass-blur));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .kx-card[data-surface="glass"] {
+    background: var(--kx-card-background); border-color: var(--kx-color-border-default);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .kx-card[data-surface="glass"] { background: Canvas; color: CanvasText; border-color: CanvasText; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .kx-card[data-surface="glass"] .kx-card-body { color: CanvasText; }
+}

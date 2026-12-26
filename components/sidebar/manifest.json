@@ -1,0 +1,93 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "sidebar",
+  "name": "Sidebar",
+  "version": "0.1.0",
+  "category": "navigation",
+  "tags": ["sidebar", "navigation", "nav", "menu", "app shell", "side nav", "drawer"],
+  "summary": "The main navigation for an app: grouped links down the left edge, collapsing behind a Menu button on phones.",
+  "stable": true,
+  "dependencies": {
+    "components": ["button"],
+    "tokens": [
+      "color.bg.default", "color.bg.subtle", "color.bg.muted",
+      "color.fg.default", "color.fg.muted", "color.fg.subtle",
+      "color.border.default", "shadow.focus",
+      "sidebar.width", "sidebar.paddingY", "sidebar.paddingX", "sidebar.gap",
+      "sidebar.item.height", "sidebar.item.paddingX", "sidebar.item.radius", "sidebar.item.font.size",
+      "sidebar.group.font.size", "sidebar.border.width"
+    ]
+  },
+  "files": [
+    { "path": "components/sidebar/sidebar.css",  "type": "css" },
+    { "path": "components/sidebar/sidebar.js",   "type": "script" },
+    { "path": "components/sidebar/sidebar.html", "type": "example" },
+    { "path": "components/sidebar/LICENSE-lucide.txt", "type": "license" }
+  ],
+  "variants": {},
+  "props": {
+    "label":       { "type": "string", "default": "Main", "notes": "aria-label on the <nav>." },
+    "groups":      { "type": "array", "required": true, "notes": "Each group: label, items[], optional collapsible." },
+    "collapsible": { "type": "boolean", "default": true, "notes": "Set data-collapsible on the nav to hide it behind .kx-sidebar-toggle below 768px." }
+  },
+  "selectors": {
+    "root":        ".kx-sidebar",
+    "toggle":      ".kx-sidebar-toggle",
+    "group":       ".kx-sidebar-group",
+    "groupLabel":  ".kx-sidebar-group-label",
+    "groupToggle": ".kx-sidebar-group-toggle",
+    "list":        ".kx-sidebar-list",
+    "item":        ".kx-sidebar-item",
+    "current":     ".kx-sidebar-item[aria-current='page']"
+  },
+  "examples": [
+    {
+      "title":   "App navigation",
+      "snippet": "<button class=\"kx-btn kx-sidebar-toggle\" data-intent=\"secondary\" aria-expanded=\"false\" aria-controls=\"app-nav\">Menu</button>\n\n<nav class=\"kx-sidebar\" id=\"app-nav\" aria-label=\"Main\" data-collapsible>\n  <div class=\"kx-sidebar-group\">\n    <p class=\"kx-sidebar-group-label\" id=\"nav-ws\">Workspace</p>\n    <ul class=\"kx-sidebar-list\" aria-labelledby=\"nav-ws\">\n      <li><a class=\"kx-sidebar-item\" href=\"/overview\" aria-current=\"page\">Overview</a></li>\n      <li><a class=\"kx-sidebar-item\" href=\"/projects\">Projects</a></li>\n    </ul>\n  </div>\n  <div class=\"kx-sidebar-group\">\n    <button class=\"kx-sidebar-group-toggle\" aria-expanded=\"true\" aria-controls=\"nav-settings\">Settings</button>\n    <ul class=\"kx-sidebar-list\" id=\"nav-settings\">\n      <li><a class=\"kx-sidebar-item\" href=\"/settings/profile\">Profile</a></li>\n      <li><a class=\"kx-sidebar-item\" href=\"/settings/billing\">Billing</a></li>\n    </ul>\n  </div>\n</nav>"
+    }
+  ],
+  "accessibility": {
+    "role":     "<nav aria-label='Main'> with plain lists of links. The current page uses aria-current='page'. Collapsible groups and the mobile Menu button are disclosure buttons with aria-expanded and aria-controls.",
+    "keyboard": ["Tab moves through links", "Enter / Space toggle a group or the mobile menu", "Escape closes the mobile menu and returns focus to the Menu button"],
+    "focus":    "Visible ring from shadow.focus on links and toggles.",
+    "aria":     ["Don't use role='menu' here — it's navigation, and screen reader users expect links."]
+  },
+  "do": [
+    "Mark exactly one link as the current page.",
+    "Keep group labels short; collapse groups people rarely use."
+  ],
+  "dont": [
+    "Don't nest groups more than one level deep.",
+    "Don't put actions (Create, Delete) in the sidebar; keep it for moving between pages."
+  ],
+  "recommendedWith": ["breadcrumb", "avatar", "tabs"],
+  "discovery": {
+    "aliases": [
+      "side nav",
+      "side navigation",
+      "navigation rail",
+      "app shell",
+      "left nav",
+      "nav menu"
+    ],
+    "tasks": [
+      "main app navigation between pages on the left",
+      "collapsible navigation menu on mobile",
+      "app layout with a side nav"
+    ],
+    "neighbors": [
+      {
+        "id": "tree-view",
+        "choose": "Tree View browses nested data and selects an item; Sidebar navigates between app pages."
+      },
+      {
+        "id": "tabs",
+        "choose": "Tabs switch views within one page; Sidebar moves between pages."
+      },
+      {
+        "id": "accordion",
+        "choose": "Accordion collapses content sections; Sidebar is navigation."
+      }
+    ]
+  }
+}

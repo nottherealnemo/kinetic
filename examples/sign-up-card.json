@@ -1,0 +1,19 @@
+{
+  "id": "sign-up-card",
+  "title": "Sign-up card",
+  "summary": "A compact sign-up surface composed from Card, Input, Button and Badge.",
+  "uses": ["card", "input", "button", "badge"],
+  "snippet": "<section class=\"kx-card\" data-padding=\"lg\" style=\"max-width:420px\">\n  <header class=\"kx-card-header\">\n    <h3 class=\"kx-card-title\">Create your account</h3>\n    <span class=\"kx-badge\" data-tone=\"accent\">free</span>\n  </header>\n  <label class=\"kx-field\">\n    <span class=\"kx-field-label\">Work email</span>\n    <input class=\"kx-input\" type=\"email\" required placeholder=\"you@company.com\" />\n  </label>\n  <label class=\"kx-field\">\n    <span class=\"kx-field-label\">Password</span>\n    <input class=\"kx-input\" type=\"password\" required />\n    <span class=\"kx-field-hint\">At least 10 characters.</span>\n  </label>\n  <footer class=\"kx-card-footer\">\n    <button class=\"kx-btn\" data-intent=\"ghost\">Sign in</button>\n    <button class=\"kx-btn\" data-intent=\"primary\" type=\"submit\">Create account</button>\n  </footer>\n</section>",
+  "discovery": {
+    "aliases": [
+      "signup form",
+      "registration card",
+      "join form",
+      "account creation card"
+    ],
+    "tasks": [
+      "sign-up form in a card with an email field",
+      "let people create an account"
+    ]
+  }
+}

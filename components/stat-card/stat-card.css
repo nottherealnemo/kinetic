@@ -1,0 +1,13 @@
+.kx-stat-card { min-inline-size: 0; gap: var(--kx-space-2); }
+.kx-stat-card .kx-card-title { font-family: var(--kx-font-family-sans); font-size: var(--kx-font-size-body); }
+.kx-stat-card .kx-stat-card-period,
+.kx-stat-card .kx-stat-card-comparison { color: var(--kx-color-fg-muted); font-size: var(--kx-font-size-caption); margin: 0; }
+.kx-stat-card .kx-stat-card-value { margin: var(--kx-space-2) 0; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: var(--kx-font-weight-semibold); letter-spacing: var(--kx-font-tracking-tight); line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kx-stat-card .kx-stat-card-comparison { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kx-space-2); }
+.kx-stat-card-delta { max-inline-size: 100%; min-block-size: var(--kx-badge-height); height: auto; white-space: normal; box-sizing: border-box; }
+
+.kx-stat-card .kx-stat-card-delta[data-tone="success"] {
+  background: var(--kx-color-bg-subtle);
+  color: var(--kx-color-fg-default);
+  box-shadow: inset 0 0 0 1px var(--kx-color-status-success-bg);
+}

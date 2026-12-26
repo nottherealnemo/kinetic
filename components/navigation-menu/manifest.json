@@ -1,0 +1,150 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "navigation-menu",
+  "name": "Navigation Menu",
+  "version": "0.1.0",
+  "category": "navigation",
+  "tags": [
+    "navigation",
+    "header",
+    "site",
+    "links",
+    "top"
+  ],
+  "summary": "Top-of-page site navigation: a row of links, some opening a panel of grouped links. Collapses behind a Menu button below 768px.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.border.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "shadow.focus",
+      "duration.fast",
+      "easing.standard",
+      "navigation-menu.gap",
+      "navigation-menu.trigger.height",
+      "navigation-menu.trigger.height.touch",
+      "navigation-menu.trigger.paddingX",
+      "navigation-menu.trigger.radius",
+      "navigation-menu.trigger.font.size",
+      "navigation-menu.panel.width",
+      "navigation-menu.panel.padding",
+      "navigation-menu.panel.radius",
+      "navigation-menu.panel.shadow",
+      "navigation-menu.panel.offset",
+      "navigation-menu.border.width",
+      "navigation-menu.link.padding",
+      "navigation-menu.viewport.inset"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/navigation-menu/navigation-menu.css",
+      "type": "css"
+    },
+    {
+      "path": "components/navigation-menu/navigation-menu.js",
+      "type": "script"
+    },
+    {
+      "path": "components/navigation-menu/navigation-menu.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "aria-label on the nav, e.g. 'Main'."
+    },
+    "items": {
+      "type": "array",
+      "required": true,
+      "notes": "Each is a link (a.kx-nav-menu-trigger) or a button with a panel of links (title and optional one-line description)."
+    },
+    "current": {
+      "type": "string",
+      "notes": "aria-current='page' on the link to the current page. A panel's button is marked too when it holds that link."
+    }
+  },
+  "selectors": {
+    "root": ".kx-nav-menu",
+    "toggle": ".kx-nav-menu-toggle",
+    "list": ".kx-nav-menu-list",
+    "item": ".kx-nav-menu-item",
+    "trigger": ".kx-nav-menu-trigger",
+    "panel": ".kx-nav-menu-panel",
+    "links": ".kx-nav-menu-links",
+    "link": ".kx-nav-menu-link",
+    "linkTitle": ".kx-nav-menu-link-title",
+    "linkText": ".kx-nav-menu-link-text"
+  },
+  "examples": [
+    {
+      "title": "Site header",
+      "snippet": "<nav class=\"kx-nav-menu\" data-kx-nav-menu aria-label=\"Main\">\n  <button type=\"button\" class=\"kx-btn kx-nav-menu-toggle\" data-intent=\"secondary\" aria-expanded=\"false\" aria-controls=\"main-nav\">Menu</button>\n  <ul class=\"kx-nav-menu-list\" id=\"main-nav\">\n    <li class=\"kx-nav-menu-item\">\n      <button type=\"button\" class=\"kx-nav-menu-trigger\" aria-expanded=\"false\" aria-controls=\"nav-product\">Product</button>\n      <div class=\"kx-nav-menu-panel\" id=\"nav-product\" hidden>\n        <ul class=\"kx-nav-menu-links\">\n          <li><a class=\"kx-nav-menu-link\" href=\"/boards\"><span class=\"kx-nav-menu-link-title\">Boards</span><span class=\"kx-nav-menu-link-text\">Plan work by stage</span></a></li>\n          <li><a class=\"kx-nav-menu-link\" href=\"/reports\"><span class=\"kx-nav-menu-link-title\">Reports</span><span class=\"kx-nav-menu-link-text\">See what shipped and what is late</span></a></li>\n        </ul>\n      </div>\n    </li>\n    <li class=\"kx-nav-menu-item\"><a class=\"kx-nav-menu-trigger\" href=\"/pricing\" aria-current=\"page\">Pricing</a></li>\n  </ul>\n</nav>"
+    }
+  ],
+  "accessibility": {
+    "role": "A <nav> of lists of links with disclosure buttons (aria-expanded, aria-controls). Deliberately not role='menu': these are links.",
+    "keyboard": [
+      "Tab moves through buttons and links; Enter / Space open or close a panel",
+      "Left / Right / Home / End move between top-level entries; Down goes into the panel; Up from its first link goes back",
+      "Escape closes the panel and returns focus to its button; on small screens a second Escape closes the whole list"
+    ],
+    "focus": "Tabbing out of a panel closes it. Choosing a link closes the panel and puts focus on its button.",
+    "aria": [
+      "Panels open on click, never on hover, so nothing appears by accident and touch works the same.",
+      "Panels stay inside the viewport; below 768px they open in place under their button."
+    ]
+  },
+  "do": [
+    "Keep to about five top-level entries.",
+    "Mark the current page with aria-current='page'.",
+    "Give panel links a one-line description only when the title isn't enough."
+  ],
+  "dont": [
+    "Don't use it for commands such as Rename or Export; use Menubar or Dropdown Menu.",
+    "Don't use it as the main navigation of an app with many sections; use Sidebar."
+  ],
+  "recommendedWith": [
+    "button",
+    "breadcrumb",
+    "command-palette"
+  ],
+  "discovery": {
+    "aliases": [
+      "mega menu",
+      "top navigation",
+      "navbar",
+      "nav bar",
+      "header navigation",
+      "site menu"
+    ],
+    "tasks": [
+      "website header with links and drop-down panels",
+      "top navigation bar for a marketing site",
+      "group site links under a few headings in the header"
+    ],
+    "neighbors": [
+      {
+        "id": "sidebar",
+        "choose": "Sidebar is an app's navigation down the side; Navigation Menu runs across the top of a site."
+      },
+      {
+        "id": "menubar",
+        "choose": "Menubar runs commands in an editor; Navigation Menu goes to pages."
+      },
+      {
+        "id": "tabs",
+        "choose": "Tabs switch views inside one page; Navigation Menu goes to other pages."
+      }
+    ]
+  }
+}

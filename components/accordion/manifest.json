@@ -1,0 +1,163 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "accordion",
+  "name": "Accordion",
+  "version": "0.1.0",
+  "category": "surfaces",
+  "tags": [
+    "accordion",
+    "collapsible",
+    "disclosure",
+    "expand",
+    "collapse",
+    "faq",
+    "sections"
+  ],
+  "summary": "A stack of headed sections that open and close in place, so a long page or filter panel shows only what someone needs. Several can be open at once, or one at a time with data-single.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.focus",
+      "accordion.radius",
+      "accordion.border.width",
+      "accordion.trigger.minHeight",
+      "accordion.trigger.paddingX",
+      "accordion.trigger.paddingY",
+      "accordion.trigger.font.size",
+      "accordion.trigger.font.weight",
+      "accordion.panel.paddingX",
+      "accordion.panel.paddingBottom",
+      "accordion.icon.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/accordion/accordion.css",
+      "type": "css"
+    },
+    {
+      "path": "components/accordion/accordion.js",
+      "type": "script"
+    },
+    {
+      "path": "components/accordion/accordion.html",
+      "type": "example"
+    },
+    {
+      "path": "components/accordion/LICENSE-lucide.txt",
+      "type": "license"
+    }
+  ],
+  "variants": {
+    "mode": {
+      "type": "enum",
+      "values": [
+        "multiple",
+        "single"
+      ],
+      "default": "multiple",
+      "notes": "data-single on the root closes the other sections when one opens."
+    }
+  },
+  "props": {
+    "items": {
+      "type": "array",
+      "required": true,
+      "notes": "Each: heading text, panel content, optional open (aria-expanded='true'), optional disabled (aria-disabled='true'), optional meta (e.g. a count) in .kx-accordion-meta."
+    },
+    "headingLevel": {
+      "type": "enum",
+      "values": [
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "default": "h3",
+      "notes": "Wrap each trigger in the heading level that fits the page outline."
+    }
+  },
+  "events": {
+    "kx-accordion-toggle": "On the root when a section opens or closes. detail { id: panel id, open }."
+  },
+  "selectors": {
+    "root": ".kx-accordion",
+    "item": ".kx-accordion-item",
+    "trigger": ".kx-accordion-trigger",
+    "panel": ".kx-accordion-panel",
+    "meta": ".kx-accordion-meta"
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "snippet": "<div class=\"kx-accordion\" data-kx-accordion>\n  <div class=\"kx-accordion-item\">\n    <h3 class=\"kx-accordion-heading\">\n      <button type=\"button\" class=\"kx-accordion-trigger\" id=\"faq-1-trigger\" aria-expanded=\"true\" aria-controls=\"faq-1-panel\"><span class=\"kx-accordion-label\">Who can see shared assets?</span></button>\n    </h3>\n    <div class=\"kx-accordion-panel\" id=\"faq-1-panel\" role=\"region\" aria-labelledby=\"faq-1-trigger\">\n      <p>Everyone in the workspace. Guests only see the folders you invite them to.</p>\n    </div>\n  </div>\n  <div class=\"kx-accordion-item\">\n    <h3 class=\"kx-accordion-heading\">\n      <button type=\"button\" class=\"kx-accordion-trigger\" id=\"faq-2-trigger\" aria-expanded=\"false\" aria-controls=\"faq-2-panel\"><span class=\"kx-accordion-label\">How long do deleted files stay in the trash?</span></button>\n    </h3>\n    <div class=\"kx-accordion-panel\" id=\"faq-2-panel\" role=\"region\" aria-labelledby=\"faq-2-trigger\" hidden>\n      <p>30 days. After that they are removed for good.</p>\n    </div>\n  </div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "WAI-ARIA accordion: each header is a <button> inside a heading, with aria-expanded and aria-controls; each panel is role='region' labelled by its button.",
+    "keyboard": [
+      "Enter / Space open or close the focused section",
+      "Down / Up Arrow move between section headers (wrapping)",
+      "Home / End jump to the first / last header",
+      "Tab moves into an open panel's content"
+    ],
+    "focus": "Focus stays on the header after toggling. Headers have a visible inset focus ring.",
+    "aria": [
+      "Closed panels are hidden, so their content is out of the Tab order and the accessibility tree.",
+      "A disabled section keeps aria-disabled='true' and stays focusable so it can be discovered."
+    ]
+  },
+  "do": [
+    "Use it to shorten long, scannable content: FAQs, filter groups, settings sections.",
+    "Write headers that say what is inside ('Billing address', 'File type').",
+    "Open the section people need most by default."
+  ],
+  "dont": [
+    "Don't use it to switch between views of the same thing — use Tabs.",
+    "Don't hide the only required field of a form in a closed section.",
+    "Don't nest accordions more than one level deep — use a Tree View for hierarchies."
+  ],
+  "recommendedWith": [
+    "filter-chip",
+    "slider",
+    "card"
+  ],
+  "discovery": {
+    "aliases": [
+      "collapsible",
+      "collapsible sections",
+      "expander",
+      "expandable panel",
+      "disclosure",
+      "faq list",
+      "show more sections",
+      "details summary"
+    ],
+    "tasks": [
+      "collapse filter groups in a side panel",
+      "frequently asked questions that expand",
+      "hide long sections until someone opens them",
+      "expand and collapse settings sections"
+    ],
+    "neighbors": [
+      {
+        "id": "tabs",
+        "choose": "Tabs when people switch between views and see one at a time; Accordion when sections stack and several can be open."
+      },
+      {
+        "id": "tree-view",
+        "choose": "Tree View for a nested hierarchy people navigate and select in; Accordion for a flat list of content sections."
+      },
+      {
+        "id": "sidebar",
+        "choose": "Sidebar for app navigation between pages; Accordion for collapsing content on one page."
+      }
+    ]
+  }
+}

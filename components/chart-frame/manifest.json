@@ -1,0 +1,115 @@
+{
+  "id": "chart-frame",
+  "name": "Chart Frame",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "figure",
+    "chart container",
+    "data equivalent"
+  ],
+  "summary": "Shared titled, themed container with a data table alternative for custom data visuals. Prefer a ready-made chart when possible.",
+  "stable": false,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.border.default",
+      "color.border.strong",
+      "color.border.focus",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.link",
+      "color.status.info.bg",
+      "color.status.success.bg",
+      "font.family.sans",
+      "font.size.caption",
+      "font.size.body-sm",
+      "font.size.heading-sm",
+      "radius.lg",
+      "radius.md",
+      "color.data.primary",
+      "color.bg.elevated",
+      "font.family.display"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/chart-frame/chart.css",
+      "type": "css"
+    },
+    {
+      "path": "components/chart-frame/chart.js",
+      "type": "script"
+    },
+    {
+      "path": "components/chart-frame/chart-frame.html",
+      "type": "example"
+    },
+    {
+      "path": "components/chart-frame/LICENSE-lucide.txt",
+      "type": "license"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "notes": "Visible heading, with the period/unit in a separate subtitle."
+    }
+  },
+  "selectors": {
+    "root": ".kx-chart",
+    "note": ".kx-chart-note",
+    "data": "details > table"
+  },
+  "examples": [
+    {
+      "title": "Custom illustration with a data table",
+      "snippet": "<figure class=\"kx-chart\">\n  <figcaption><h3>Manual chart frame</h3><p class=\"kx-chart-period\">Points · Session 1</p></figcaption>\n  <p class=\"kx-chart-note\">Use this frame only when the chart type you need is not already available.</p>\n  <p class=\"kx-chart-annotation\" role=\"img\" aria-label=\"Scoring illustration: 20 points\"><strong aria-hidden=\"true\">20 points</strong></p>\n  <details><summary>View data table</summary><table><caption>Points by session</caption><thead><tr><th scope=\"col\">Session</th><th scope=\"col\">Points</th></tr></thead><tbody><tr><th scope=\"row\">Session 1</th><td>20</td></tr></tbody></table></details>\n</figure>"
+    }
+  ],
+  "accessibility": {
+    "role": "Figure with a named image and an equivalent HTML table",
+    "aria": [
+      "Use a visible heading, name the plot, provide a short takeaway, and keep exact values reachable with the keyboard."
+    ]
+  },
+  "do": [
+    "Use the shared layout for a custom visual only when the available chart types cannot represent the data."
+  ],
+  "dont": [
+    "Don't use an unlabeled chart or remove the data table."
+  ],
+  "recommendedWith": [
+    "line-chart",
+    "bar-chart",
+    "donut-chart"
+  ],
+  "discovery": {
+    "aliases": [
+      "custom chart container",
+      "chart shell"
+    ],
+    "tasks": [
+      "wrap a custom visualization with a title and equivalent data table",
+      "give a custom data visual an accessible caption and underlying values"
+    ],
+    "neighbors": [
+      {
+        "id": "line-chart",
+        "choose": "Use this ready-to-use chart instead of designing a custom plot where its data model fits."
+      },
+      {
+        "id": "bar-chart",
+        "choose": "Use this ready-to-use chart instead of designing a custom plot where its data model fits."
+      },
+      {
+        "id": "donut-chart",
+        "choose": "Use this ready-to-use chart instead of designing a custom plot where its data model fits."
+      }
+    ]
+  }
+}

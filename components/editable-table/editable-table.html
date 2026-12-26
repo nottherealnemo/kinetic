@@ -1,0 +1,9 @@
+<div id="visits"></div>
+<script type="module">
+  import { createEditableTable } from "./editable-table.js";
+  createEditableTable(document.getElementById("visits"), {
+    label: "Visits",
+    columns: [{ id: "client", name: "Client", type: "text" }, { id: "hours", name: "Hours", type: "number" }],
+    rows: [{ id: "r1", cells: { client: "Example Studio", hours: "3" } }]
+  });
+</script>

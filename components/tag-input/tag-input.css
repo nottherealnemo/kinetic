@@ -1,0 +1,101 @@
+/* Kinetic — Tag Input (free-text values collected as removable tags) */
+.kx-tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kx-tag-input-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--kx-tag-input-minHeight);
+  padding: var(--kx-tag-input-paddingY) var(--kx-tag-input-paddingX);
+  background: var(--kx-color-bg-default);
+  color: var(--kx-color-fg-default);
+  border: var(--kx-tag-input-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-tag-input-radius);
+  font-family: var(--kx-font-family-sans);
+  font-size: var(--kx-tag-input-font-size);
+  cursor: text;
+  transition: border-color var(--kx-duration-fast) var(--kx-easing-standard),
+              box-shadow var(--kx-duration-fast) var(--kx-easing-standard);
+}
+.kx-tag-input:hover { border-color: var(--kx-color-border-strong); }
+.kx-tag-input:focus-within { border-color: var(--kx-color-border-focus); box-shadow: var(--kx-shadow-focus); }
+.kx-tag-input[data-state="error"] { border-color: var(--kx-color-status-danger-bg); }
+.kx-tag-input[data-disabled] { background: var(--kx-color-bg-muted); cursor: not-allowed; }
+
+.kx-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kx-tag-input-gap);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--kx-tag-input-tag-height);
+  padding-left: var(--kx-tag-input-tag-paddingX);
+  border-radius: var(--kx-tag-input-tag-radius);
+  background: var(--kx-color-bg-muted);
+  color: var(--kx-color-fg-default);
+}
+.kx-tag-label {
+  max-width: var(--kx-tag-input-tag-maxWidth);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kx-tag-remove {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--kx-tag-input-remove-size);
+  height: var(--kx-tag-input-remove-size);
+  margin-right: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kx-tag-input-tag-radius);
+  background: transparent;
+  color: var(--kx-color-fg-muted);
+  font: inherit;
+  font-size: 1.1em;
+  line-height: 1;
+  cursor: pointer;
+}
+.kx-tag-remove > svg { width: 1em; height: 1em; }
+.kx-tag-remove:hover { background: var(--kx-color-bg-subtle); color: var(--kx-color-fg-default); }
+.kx-tag-remove:focus-visible { outline: none; box-shadow: var(--kx-shadow-focus); }
+/* Larger remove target for fingers, without growing the tag. */
+@media (pointer: coarse) {
+  .kx-tag-remove { position: relative; }
+  .kx-tag-remove::after { content: ""; position: absolute; inset: -8px; }
+}
+
+.kx-tag-input-field {
+  flex: 1 1 8ch;
+  min-width: 8ch;
+  height: var(--kx-tag-input-tag-height);
+  padding: 0 var(--kx-space-1);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.kx-tag-input-field::placeholder { color: var(--kx-color-fg-subtle); }
+.kx-tag-input-field:disabled { cursor: not-allowed; }
+
+.kx-tag-input-status {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

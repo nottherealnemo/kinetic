@@ -1,0 +1,9 @@
+<!-- Kinetic — Code Input. Load field and code-input CSS, plus field.js and code-input.js. -->
+<div class="kx-field" data-validate data-error-required="Enter the 6-digit code." data-error-pattern="The code has 6 digits.">
+  <label class="kx-field-label" for="otp">Verification code</label>
+  <div class="kx-code-input" data-kx-code-input data-group="3">
+    <input class="kx-code-input-field" id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required />
+  </div>
+  <span class="kx-field-hint">We sent it to sam@company.com.</span>
+  <span class="kx-field-error" hidden></span>
+</div>

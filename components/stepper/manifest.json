@@ -1,0 +1,178 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "stepper",
+  "name": "Stepper",
+  "version": "0.1.1",
+  "category": "navigation",
+  "tags": [
+    "stepper",
+    "steps",
+    "wizard",
+    "multi-step",
+    "onboarding",
+    "checkout",
+    "progress",
+    "flow"
+  ],
+  "summary": "Shows where someone is in a short multi-step task — done, current, needs attention, not started — and, with stepper.js, drives the step panels: checks each step before moving on and sends focus to the new step's heading.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.border.default",
+      "color.border.strong",
+      "color.action.bg",
+      "color.action.fg",
+      "color.status.danger.bg",
+      "color.status.danger.fg",
+      "radius.pill",
+      "shadow.focus",
+      "stepper.gap",
+      "stepper.marker.size",
+      "stepper.marker.font.size",
+      "stepper.marker.font.weight",
+      "stepper.marker.border.width",
+      "stepper.connector.width",
+      "stepper.label.font.size",
+      "stepper.label.font.weight",
+      "stepper.description.font.size",
+      "stepper.panel.gap"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/stepper/stepper.css",
+      "type": "css"
+    },
+    {
+      "path": "components/stepper/stepper.js",
+      "type": "script"
+    },
+    {
+      "path": "components/stepper/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/stepper/stepper.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "orientation": {
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal",
+      "notes": "Horizontal steppers narrower than 520px show every marker but only the current step's label."
+    },
+    "status": {
+      "type": "enum",
+      "values": [
+        "complete",
+        "current",
+        "error",
+        "upcoming"
+      ],
+      "default": "upcoming",
+      "notes": "Per step, data-status on .kx-stepper-step. stepper.js sets it for you."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "aria-label on the <ol>, e.g. 'Onboarding progress'."
+    },
+    "steps": {
+      "type": "array",
+      "required": true,
+      "notes": "Each: label, optional short description. Keep to 2–6 steps."
+    },
+    "panels": {
+      "type": "array",
+      "notes": "With stepper.js: one .kx-steps-panel per step, each labelled by a heading with tabindex='-1', plus Back / Next (data-step-back / data-step-next) and data-step-finish on the last."
+    }
+  },
+  "events": {
+    "kx-step-change": "On .kx-steps after moving to another step. detail.index.",
+    "kx-steps-complete": "On .kx-steps after the last step passes its checks."
+  },
+  "api": {
+    "goToStep(root, index)": "Jump to a step already reached (e.g. from a Command Palette). Steps ahead of the furthest reached are refused."
+  },
+  "selectors": {
+    "root": ".kx-stepper",
+    "step": ".kx-stepper-step",
+    "current": ".kx-stepper-step[aria-current='step']",
+    "marker": ".kx-stepper-marker",
+    "flow": ".kx-steps",
+    "panel": ".kx-steps-panel",
+    "done": ".kx-steps-done"
+  },
+  "examples": [
+    {
+      "title": "Checkout, step 2 of 3",
+      "snippet": "<ol class=\"kx-stepper\" aria-label=\"Checkout progress\">\n  <li class=\"kx-stepper-step\" data-status=\"complete\">\n    <span class=\"kx-stepper-marker\" aria-hidden=\"true\"></span>\n    <span class=\"kx-stepper-text\"><span class=\"kx-stepper-label\">Cart</span><span class=\"kx-stepper-description\">3 items</span></span>\n    <span class=\"kx-stepper-sr\">, completed</span>\n  </li>\n  <li class=\"kx-stepper-step\" data-status=\"current\" aria-current=\"step\">\n    <span class=\"kx-stepper-marker\" aria-hidden=\"true\"></span>\n    <span class=\"kx-stepper-text\"><span class=\"kx-stepper-label\">Shipping</span><span class=\"kx-stepper-description\">Address and speed</span></span>\n    <span class=\"kx-stepper-sr\">, current step</span>\n  </li>\n  <li class=\"kx-stepper-step\" data-status=\"upcoming\">\n    <span class=\"kx-stepper-marker\" aria-hidden=\"true\"></span>\n    <span class=\"kx-stepper-text\"><span class=\"kx-stepper-label\">Payment</span><span class=\"kx-stepper-description\">Card or invoice</span></span>\n    <span class=\"kx-stepper-sr\">, not started</span>\n  </li>\n</ol>"
+    }
+  ],
+  "accessibility": {
+    "role": "An ordered list (<ol>) with an aria-label; the active step has aria-current='step'. Each step carries visually hidden status text (', completed', ', needs attention'), because the check and ! markers are decorative.",
+    "keyboard": [
+      "The indicator itself is not interactive — people move with the Back / Next buttons, which are normal buttons",
+      "Next checks the current step first; on failure focus moves to the first field that needs fixing"
+    ],
+    "focus": "After Next or Back, focus moves to the new step's heading (tabindex='-1') so screen readers announce where they are. After finishing, focus moves to the done message.",
+    "aria": [
+      "Field errors use the field's own .kx-field-error, linked with aria-describedby, and aria-invalid='true'.",
+      "A step that failed its checks shows 'needs attention' until it is fixed."
+    ]
+  },
+  "do": [
+    "Use it for 3–6 steps people complete once, in order: onboarding, checkout, a setup flow.",
+    "Name each step by what it collects ('Workspace', 'Brand files'), not 'Step 2'.",
+    "Let people go Back without losing what they entered."
+  ],
+  "dont": [
+    "Don't use it for sections people move between freely — use Tabs.",
+    "Don't use it for page loading or a single long task — use Progress.",
+    "Don't split a short form into steps just to make it look smaller."
+  ],
+  "recommendedWith": [
+    "button",
+    "card",
+    "date-picker",
+    "file-upload"
+  ],
+  "discovery": {
+    "aliases": [
+      "wizard",
+      "steps indicator",
+      "multi step form",
+      "step progress",
+      "progress steps"
+    ],
+    "tasks": [
+      "multi-step onboarding wizard",
+      "checkout in three steps",
+      "show which step of a setup flow you are on"
+    ],
+    "neighbors": [
+      {
+        "id": "tabs",
+        "choose": "Tabs let people move freely between sections; Stepper goes in order and checks each step."
+      },
+      {
+        "id": "progress",
+        "choose": "Progress is one bar for one task; Stepper shows named steps."
+      }
+    ]
+  }
+}

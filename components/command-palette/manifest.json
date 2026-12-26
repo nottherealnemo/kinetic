@@ -1,0 +1,173 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "command-palette",
+  "name": "Command Palette",
+  "version": "0.1.0",
+  "category": "overlays",
+  "tags": [
+    "command",
+    "palette",
+    "launcher",
+    "shortcut",
+    "quick",
+    "jump",
+    "spotlight",
+    "cmdk"
+  ],
+  "summary": "A keyboard-first modal for running commands and jumping anywhere: type to filter grouped commands, arrow to one, Enter to run. Opens with Ctrl/⌘+K or a button.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "dialog"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.bg.overlay",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.subtle",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.focus",
+      "font.family.mono",
+      "command-palette.width",
+      "command-palette.maxHeight",
+      "command-palette.radius",
+      "command-palette.shadow",
+      "command-palette.backdrop",
+      "command-palette.input.height",
+      "command-palette.input.paddingX",
+      "command-palette.input.font.size",
+      "command-palette.list.padding",
+      "command-palette.group.font.size",
+      "command-palette.item.paddingY",
+      "command-palette.item.paddingX",
+      "command-palette.item.radius",
+      "command-palette.item.font.size",
+      "command-palette.kbd.font.size",
+      "command-palette.kbd.radius",
+      "command-palette.border.width"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/command-palette/command-palette.css",
+      "type": "css"
+    },
+    {
+      "path": "components/command-palette/command-palette.js",
+      "type": "script"
+    },
+    {
+      "path": "components/command-palette/command-palette.html",
+      "type": "example"
+    },
+    {
+      "path": "components/command-palette/LICENSE-lucide.txt",
+      "type": "license"
+    }
+  ],
+  "variants": {
+    "state": {
+      "type": "enum",
+      "values": [
+        "ready",
+        "loading"
+      ],
+      "default": "ready",
+      "notes": "data-state='loading' on the dialog shows the Searching… row while results load. Also set aria-busy='true' on the listbox."
+    }
+  },
+  "props": {
+    "commands": {
+      "type": "array",
+      "required": true,
+      "notes": "Grouped options. Each: label, data-command id, optional data-keywords (extra search words), optional hint text, optional aria-disabled."
+    },
+    "shortcut": {
+      "type": "string",
+      "default": "k",
+      "notes": "data-shortcut letter for Ctrl/⌘ + letter. Bind it on one palette per page only."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Type a command or search…"
+    }
+  },
+  "events": {
+    "kx-command": "Fired on the dialog after a command runs. detail.command is the data-command id; dialog.returnValue matches it."
+  },
+  "selectors": {
+    "root": "dialog.kx-command-palette",
+    "input": ".kx-command-palette-input",
+    "list": ".kx-command-palette-list",
+    "group": ".kx-command-palette-group",
+    "item": ".kx-command-palette-item",
+    "active": ".kx-command-palette-item[data-active='true']",
+    "empty": ".kx-command-palette-empty",
+    "kbd": ".kx-kbd"
+  },
+  "examples": [
+    {
+      "title": "Navigation and actions",
+      "snippet": "<button class=\"kx-btn\" data-intent=\"secondary\" data-opens=\"#cmd-palette\">Search commands <kbd class=\"kx-kbd\">Ctrl K</kbd></button>\n\n<dialog id=\"cmd-palette\" class=\"kx-command-palette\" data-kx-command-palette data-shortcut=\"k\" aria-label=\"Command palette\">\n  <div class=\"kx-command-palette-panel\">\n    <input class=\"kx-command-palette-input\" type=\"text\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"cmd-palette-list\" aria-autocomplete=\"list\" aria-label=\"Search commands\" placeholder=\"Type a command or search…\" autocomplete=\"off\" autofocus />\n    <div id=\"cmd-palette-list\" class=\"kx-command-palette-list\" role=\"listbox\" aria-label=\"Commands\">\n      <div class=\"kx-command-palette-group\" role=\"group\" aria-labelledby=\"cmd-g-nav\">\n        <div class=\"kx-command-palette-group-label\" id=\"cmd-g-nav\">Go to</div>\n        <div class=\"kx-command-palette-item\" role=\"option\" data-command=\"go-projects\" data-keywords=\"navigate open\"><span class=\"kx-command-palette-item-label\">Projects</span><span class=\"kx-command-palette-item-hint\">G P</span></div>\n        <div class=\"kx-command-palette-item\" role=\"option\" data-command=\"go-settings\" data-keywords=\"navigate preferences\"><span class=\"kx-command-palette-item-label\">Settings</span><span class=\"kx-command-palette-item-hint\">G S</span></div>\n      </div>\n      <div class=\"kx-command-palette-group\" role=\"group\" aria-labelledby=\"cmd-g-actions\">\n        <div class=\"kx-command-palette-group-label\" id=\"cmd-g-actions\">Actions</div>\n        <div class=\"kx-command-palette-item\" role=\"option\" data-command=\"new-project\" data-keywords=\"create add\"><span class=\"kx-command-palette-item-label\">New project</span><span class=\"kx-command-palette-item-hint\">N</span></div>\n        <div class=\"kx-command-palette-item\" role=\"option\" data-command=\"invite\" data-keywords=\"team member people\"><span class=\"kx-command-palette-item-label\">Invite teammate</span></div>\n        <div class=\"kx-command-palette-item\" role=\"option\" data-command=\"export\" aria-disabled=\"true\"><span class=\"kx-command-palette-item-label\">Export data</span><span class=\"kx-command-palette-item-hint\">Admins only</span></div>\n      </div>\n    </div>\n    <p class=\"kx-command-palette-empty\" role=\"status\" hidden>No commands match “<span data-query></span>”.</p>\n    <p class=\"kx-command-palette-loading\" role=\"status\">Searching…</p>\n    <div class=\"kx-command-palette-footer\"><span><kbd class=\"kx-key-arrow\" data-direction=\"up\" aria-hidden=\"true\"><svg data-lucide=\"arrow-right\" xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></kbd> <kbd class=\"kx-key-arrow\" data-direction=\"down\" aria-hidden=\"true\"><svg data-lucide=\"arrow-right\" xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></kbd><span class=\"kx-command-palette-sr\"> Arrow keys to </span> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span></div>\n  </div>\n</dialog>"
+    }
+  ],
+  "accessibility": {
+    "role": "A modal <dialog> with an accessible name. Inside, the input is role='combobox' controlling a role='listbox'; groups are role='group' labelled by their heading and commands are role='option'. The active option is announced through aria-activedescendant, so focus never leaves the input.",
+    "keyboard": [
+      "Ctrl + K (⌘ + K on macOS) opens it from anywhere on the page and closes it again",
+      "Typing filters by label and keywords; every word must match",
+      "Up / Down move the active command and wrap; disabled commands are skipped",
+      "Enter runs the active command and closes the palette",
+      "Escape or a click on the backdrop closes without running anything"
+    ],
+    "focus": "Focus goes to the search input on open (native <dialog> traps focus) and returns to whatever had focus before — the opener button or the element where Ctrl + K was pressed.",
+    "aria": [
+      "The no-results message is role='status', so it is announced when it appears.",
+      "Keep the footer key hints aria-hidden; the same keys are already in the accessibility notes and screen readers announce the combobox pattern."
+    ]
+  },
+  "do": [
+    "Offer it as a shortcut on top of visible navigation and buttons, never instead of them.",
+    "Group commands (Go to, Actions, Recent) and show existing keyboard shortcuts as hints.",
+    "Add data-keywords for synonyms people actually type: 'create' for New project, 'people' for Invite."
+  ],
+  "dont": [
+    "Don't use it as the only way to reach a feature; people who don't know the shortcut will never find it.",
+    "Don't use it for picking a form value — use Combobox or Select.",
+    "Don't bind the shortcut on more than one palette per page."
+  ],
+  "recommendedWith": [
+    "dialog",
+    "button",
+    "sidebar"
+  ],
+  "discovery": {
+    "aliases": [
+      "command menu",
+      "cmd k",
+      "ctrl k",
+      "quick open",
+      "spotlight search",
+      "launcher"
+    ],
+    "tasks": [
+      "keyboard shortcut to jump anywhere in the app",
+      "search and run commands from one box",
+      "quick switcher for pages and actions"
+    ],
+    "neighbors": [
+      {
+        "id": "combobox",
+        "choose": "Combobox picks a value for a field; Command Palette runs commands and navigates."
+      },
+      {
+        "id": "dropdown-menu",
+        "choose": "Dropdown Menu shows a few actions for one thing; Command Palette searches every command."
+      }
+    ]
+  }
+}

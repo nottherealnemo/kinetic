@@ -1,0 +1,108 @@
+{
+  "id": "line-chart",
+  "name": "Line Chart",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "trend",
+    "data visualization",
+    "chart"
+  ],
+  "summary": "Show how a measure changes over time; compare up to two aligned periods with a solid and dashed line.",
+  "stable": false,
+  "dependencies": {
+    "components": [
+      "chart-frame"
+    ],
+    "tokens": []
+  },
+  "files": [
+    {
+      "path": "components/line-chart/line-chart.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "kind": {
+      "type": "string",
+      "required": true,
+      "notes": "Set data-kind=\"line\" on <kx-chart class=\"kx-chart\">."
+    },
+    "data": {
+      "type": "HTMLTableElement",
+      "required": true,
+      "notes": "Use a table with one header per series, a row header per category and a numeric data-value for every cell. Values must be nonnegative and finite. Use two to eight ordered observations. Keep the comparison interval and cadence aligned; a dashed line distinguishes the second series. Change the table and call chart.render() to refresh."
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "notes": "Set data-description to a short summary of the visual; also write a visible takeaway and spell out units and time period."
+    },
+    "axisFormat": {
+      "type": "string",
+      "notes": "Use data-axis-prefix and data-axis-suffix for labels drawn from numeric table values (e.g. $ and k when each source value is in thousands). Use data-label on a row header to shorten the plot label while preserving full text in the table."
+    },
+    "axisMinimum": {
+      "type": "number",
+      "notes": "Optional data-axis-min for a line chart whose values are all above it. The plotted baseline is always labeled; bars always start from zero."
+    }
+  },
+  "selectors": {
+    "root": "kx-chart[data-kind=\"line\"]",
+    "plot": "[data-chart-plot]",
+    "data": "details > table"
+  },
+  "examples": [
+    {
+      "title": "Revenue over time",
+      "snippet": "<kx-chart class=\"kx-chart\" data-kind=\"line\" data-axis-prefix=\"$\" data-axis-suffix=\"k\" data-axis-min=\"60\" data-description=\"Monthly revenue increased during both periods, with the current quarter ahead each month.\">\n  <h3>Revenue over time</h3>\n  <p class=\"kx-chart-period\">Monthly net revenue · USD</p>\n  <p class=\"kx-chart-note\">Revenue rose each month, finishing June at $92k.</p>\n  <div data-chart-plot></div>\n  <details open><summary>View data table</summary>\n    <table>\n      <caption>Monthly revenue in USD thousands, periods aligned by month of quarter</caption>\n      <thead><tr><th scope=\"col\">Month</th><th scope=\"col\">Apr–Jun 2026</th><th scope=\"col\">Jan–Mar 2026</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\" data-label=\"Apr\">Apr / Jan</th><td data-value=\"79\">79</td><td data-value=\"72\">72</td></tr>\n        <tr><th scope=\"row\" data-label=\"May\">May / Feb</th><td data-value=\"85\">85</td><td data-value=\"78\">78</td></tr>\n        <tr><th scope=\"row\" data-label=\"Jun\">Jun / Mar</th><td data-value=\"92\">92</td><td data-value=\"80\">80</td></tr>\n      </tbody>\n    </table>\n  </details>\n</kx-chart>"
+    },
+    {
+      "title": "Museum visits by week",
+      "snippet": "<kx-chart class=\"kx-chart\" data-kind=\"line\" data-description=\"A single series shows lower attendance in week two and increases in weeks three and four.\">\n  <h3>Museum visits by week</h3>\n  <p class=\"kx-chart-period\">Visits · Four weeks in May</p>\n  <p class=\"kx-chart-note\">Attendance recovered after a quiet second week.</p>\n  <div data-chart-plot></div>\n  <details open><summary>View data table</summary>\n    <table>\n      <caption>Visits by week</caption>\n      <thead><tr><th scope=\"col\">Week</th><th scope=\"col\">Visits</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">May 4</th><td data-value=\"280\">280</td></tr>\n        <tr><th scope=\"row\">May 11</th><td data-value=\"210\">210</td></tr>\n        <tr><th scope=\"row\">May 18</th><td data-value=\"320\">320</td></tr>\n        <tr><th scope=\"row\">May 25</th><td data-value=\"380\">380</td></tr>\n      </tbody>\n    </table>\n  </details>\n</kx-chart>"
+    }
+  ],
+  "accessibility": {
+    "role": "Named SVG image and equivalent HTML table, opened with a native disclosure",
+    "aria": [
+      "Use plain-language labels and a visible summary. The data table is initially available without JavaScript.",
+      "Use visible labels and marks that do not rely on color alone. Exact values remain in the table."
+    ]
+  },
+  "do": [
+    "Use two to eight ordered observations. Keep the comparison interval and cadence aligned; a dashed line distinguishes the second series.",
+    "Include the exact source values so people can verify the visual and use it without sight."
+  ],
+  "dont": [
+    "Don't use for unordered categories or fill missing observations with zero."
+  ],
+  "recommendedWith": [
+    "chart-frame",
+    "bar-chart",
+    "donut-chart"
+  ],
+  "discovery": {
+    "aliases": [
+      "trend chart",
+      "line graph",
+      "time series chart",
+      "revenue over time"
+    ],
+    "tasks": [
+      "show revenue changes over time with a comparison period",
+      "plot a time series trend across weeks",
+      "track temperature readings over time"
+    ],
+    "neighbors": [
+      {
+        "id": "bar-chart",
+        "choose": "Use Bar Chart for comparing categories or targets."
+      },
+      {
+        "id": "donut-chart",
+        "choose": "Use Donut Chart for share of one total."
+      }
+    ]
+  }
+}

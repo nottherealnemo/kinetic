@@ -1,0 +1,202 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "field",
+  "name": "Field",
+  "version": "0.1.1",
+  "category": "forms",
+  "tags": [
+    "form",
+    "label",
+    "help text",
+    "error message",
+    "validation",
+    "fieldset",
+    "layout"
+  ],
+  "summary": "The label, help text and error message around any form control, wired so each is announced with it. Optional validation on blur and submit, a side-by-side layout for settings rows, and fieldsets for related fields.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.fg.default",
+      "color.fg.muted",
+      "color.status.danger.text",
+      "field.gap",
+      "field.group.gap",
+      "field.label.font.size",
+      "field.label.font.weight",
+      "field.hint.font.size",
+      "field.error.font.size",
+      "field.legend.font.size",
+      "field.horizontal.labelWidth",
+      "field.horizontal.gap",
+      "field.row.minWidth"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/field/field.css",
+      "type": "css"
+    },
+    {
+      "path": "components/field/field.js",
+      "type": "script"
+    },
+    {
+      "path": "components/field/field.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "orientation": {
+      "type": "enum",
+      "values": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "notes": "data-orientation=\"horizontal\" puts the label beside the control; it stacks again under 480px."
+    },
+    "state": {
+      "type": "enum",
+      "values": [
+        "default",
+        "error"
+      ],
+      "default": "default",
+      "notes": "data-state=\"error\"; set by field.js when an error is shown."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "A visible <label for> (or a .kx-field-label span for a grouped control). Never a placeholder."
+    },
+    "hint": {
+      "type": "string",
+      "notes": ".kx-field-hint; linked with aria-describedby."
+    },
+    "error": {
+      "type": "string",
+      "notes": ".kx-field-error; linked while shown and sets aria-invalid on the control."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "notes": "Put required on the control; Field adds a decorative * to the label."
+    },
+    "optional": {
+      "type": "boolean",
+      "default": false,
+      "notes": "Add <span class=\"kx-field-optional\">(optional)</span> inside the label when most fields are required."
+    },
+    "validate": {
+      "type": "boolean",
+      "default": false,
+      "notes": "data-validate runs the browser's constraint checks after blur and on submit."
+    },
+    "messages": {
+      "type": "object",
+      "notes": "data-error-required / -type / -pattern / -range / -length replace the browser's wording."
+    }
+  },
+  "events": {
+    "kx-field-change": "On the field when its error is shown or cleared. detail { invalid, message }."
+  },
+  "selectors": {
+    "root": ".kx-field",
+    "label": ".kx-field-label",
+    "hint": ".kx-field-hint",
+    "error": ".kx-field-error",
+    "required": ".kx-field-required",
+    "optional": ".kx-field-optional",
+    "fieldset": ".kx-fieldset",
+    "legend": ".kx-fieldset-legend",
+    "row": ".kx-field-row"
+  },
+  "examples": [
+    {
+      "title": "Validated email",
+      "snippet": "<div class=\"kx-field\" data-validate data-error-required=\"Enter your work email.\" data-error-type=\"Enter an email address like name@company.com.\">\n  <label class=\"kx-field-label\" for=\"email\">Work email</label>\n  <input class=\"kx-input\" id=\"email\" type=\"email\" required autocomplete=\"email\" />\n  <span class=\"kx-field-hint\">We only use it to sign you in.</span>\n  <span class=\"kx-field-error\" hidden></span>\n</div>"
+    },
+    {
+      "title": "Error set by the app (server response)",
+      "snippet": "<div class=\"kx-field\" id=\"handle-field\">\n  <label class=\"kx-field-label\" for=\"handle\">Username</label>\n  <input class=\"kx-input\" id=\"handle\" />\n  <span class=\"kx-field-error\" hidden></span>\n</div>\n<script type=\"module\">\n  import { setFieldError } from \"/components/field/field.js\";\n  setFieldError(document.getElementById(\"handle-field\"), \"That username is taken.\");\n</script>"
+    },
+    {
+      "title": "Settings rows beside their labels",
+      "snippet": "<fieldset class=\"kx-fieldset\">\n  <legend class=\"kx-fieldset-legend\">Profile</legend>\n  <div class=\"kx-field\" data-orientation=\"horizontal\">\n    <label class=\"kx-field-label\" for=\"name\">Display name</label>\n    <input class=\"kx-input\" id=\"name\" />\n    <span class=\"kx-field-hint\">Shown on comments.</span>\n  </div>\n</fieldset>"
+    },
+    {
+      "title": "Two fields in a row (wraps on phones)",
+      "snippet": "<div class=\"kx-field-row\">\n  <div class=\"kx-field\"><label class=\"kx-field-label\" for=\"first\">First name</label><input class=\"kx-input\" id=\"first\" autocomplete=\"given-name\" /></div>\n  <div class=\"kx-field\"><label class=\"kx-field-label\" for=\"last\">Last name</label><input class=\"kx-input\" id=\"last\" autocomplete=\"family-name\" /></div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "label": "The label is a real <label for> pointing at the control; for a grouped control (Input Group with several inputs) the group gets role=\"group\" and aria-labelledby the label.",
+    "aria": [
+      "aria-describedby lists the hint and, only while it is shown, the error; ids already there are kept",
+      "aria-invalid=\"true\" is set while an error is shown and removed when it clears",
+      "The * required mark is aria-hidden; the control's required attribute is what screen readers announce"
+    ],
+    "keyboard": [
+      "Submitting a form with invalid fields moves focus to the first one"
+    ],
+    "focus": "Field draws no focus ring of its own; the control keeps its ring.",
+    "errors": "Errors are text under the control, never colour alone or a tooltip."
+  },
+  "do": [
+    "Wrap every form control that needs a visible label, help text or an error in a Field.",
+    "Write the hint before anything goes wrong, and say how to fix it in the error.",
+    "Use data-validate for checks the browser can make (required, email, pattern, length, range) and setFieldError for server answers.",
+    "Use a fieldset with a legend for related fields (an address) and kx-field-row to put short fields side by side."
+  ],
+  "dont": [
+    "Don't use Field as the text box: it has no input of its own. Put an Input, Select, Textarea, Combobox or Input Group inside it.",
+    "Don't validate on every keystroke before the first blur; Field waits until the person has left the field.",
+    "Don't use the horizontal layout for long forms people fill in once; it suits settings pages."
+  ],
+  "recommendedWith": [
+    "input",
+    "select",
+    "textarea",
+    "input-group",
+    "button"
+  ],
+  "discovery": {
+    "aliases": [
+      "form field",
+      "form group",
+      "form row",
+      "field wrapper",
+      "label and help text",
+      "help text",
+      "form validation messages",
+      "fieldset"
+    ],
+    "tasks": [
+      "add a label, help text and an error message to a form control",
+      "label and hint text for an input or select",
+      "show a validation error under a field when it is wrong",
+      "mark a field required or optional",
+      "group related fields under one heading",
+      "put the label beside the control on a settings page",
+      "validate a form on submit and focus the first invalid field"
+    ],
+    "neighbors": [
+      {
+        "id": "input",
+        "choose": "Field is the label, help and error around a control; Input is the single-line text box that goes inside it."
+      },
+      {
+        "id": "input-group",
+        "choose": "Input Group joins a text box with fixed text or inline buttons; Field labels and validates whatever control is inside it, including an Input Group."
+      },
+      {
+        "id": "alert",
+        "choose": "Alert reports the result of a whole action or form; Field shows the problem with one control, right under it."
+      }
+    ]
+  }
+}

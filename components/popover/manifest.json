@@ -1,0 +1,176 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "popover",
+  "name": "Popover",
+  "version": "0.2.0",
+  "category": "overlays",
+  "tags": [
+    "popover",
+    "popup",
+    "flyout",
+    "non-modal",
+    "anchored",
+    "panel",
+    "callout"
+  ],
+  "summary": "A small non-modal panel anchored to a button, for short interactive content — a quick form, details, or options — without leaving the page. The page stays usable behind it.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button",
+      "window-layers"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.border.default",
+      "shadow.focus",
+      "popover.width",
+      "popover.padding",
+      "popover.radius",
+      "popover.shadow",
+      "popover.border.width",
+      "popover.offset",
+      "popover.viewport.inset",
+      "popover.title.font.size",
+      "popover.title.font.weight"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/popover/popover.css",
+      "type": "css"
+    },
+    {
+      "path": "components/popover/popover.js",
+      "type": "script"
+    },
+    {
+      "path": "components/popover/popover.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "align": {
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "notes": "data-align='end' on .kx-popover-wrap lines the panel up with the trigger's right edge."
+    },
+    "side": {
+      "type": "enum",
+      "values": [
+        "bottom",
+        "top"
+      ],
+      "default": "bottom",
+      "notes": "Set by popover.js: it flips to top when there is no room below."
+    }
+  },
+  "props": {
+    "trigger": {
+      "type": "string",
+      "required": true,
+      "notes": "Button text. The button has aria-haspopup='dialog', aria-expanded and aria-controls."
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "notes": "Heading inside the panel, referenced by aria-labelledby."
+    },
+    "content": {
+      "type": "html",
+      "required": true,
+      "notes": "Short content: a few fields, text, or options. Buttons with data-popover-close close it."
+    }
+  },
+  "events": {
+    "kx-popover-toggle": "On the .kx-popover when it opens or closes. detail { open }."
+  },
+  "api": {
+    "closePopover(popoverElement)": "Close from app code, e.g. after a save succeeds; focus returns to the trigger."
+  },
+  "selectors": {
+    "root": ".kx-popover-wrap",
+    "trigger": ".kx-popover-trigger",
+    "panel": ".kx-popover",
+    "title": ".kx-popover-title",
+    "actions": ".kx-popover-actions"
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "snippet": "<div class=\"kx-popover-wrap\">\n  <button type=\"button\" class=\"kx-btn kx-popover-trigger\" data-intent=\"secondary\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"share-pop\">Share</button>\n  <div class=\"kx-popover\" id=\"share-pop\" role=\"dialog\" aria-labelledby=\"share-pop-title\" hidden>\n    <h2 class=\"kx-popover-title\" id=\"share-pop-title\">Share this folder</h2>\n    <label class=\"kx-field\"><span class=\"kx-field-label\">Invite by email</span><input class=\"kx-input\" type=\"email\" autocomplete=\"email\" /></label>\n    <div class=\"kx-popover-actions\">\n      <button type=\"button\" class=\"kx-btn\" data-intent=\"ghost\" data-popover-close>Cancel</button>\n      <button type=\"button\" class=\"kx-btn\" data-intent=\"primary\">Send invite</button>\n    </div>\n  </div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "Non-modal dialog (role='dialog' without aria-modal) labelled by its title. The trigger is a disclosure button with aria-expanded.",
+    "keyboard": [
+      "Enter / Space on the trigger open or close it",
+      "Escape closes it and returns focus to the trigger",
+      "Tab moves through its controls; tabbing past the end closes it and focus carries on"
+    ],
+    "focus": "Opening moves focus to [autofocus], else the first control, else the panel. Escape and close buttons return focus to the trigger; tapping outside closes without moving focus.",
+    "aria": [
+      "The rest of the page is not made inert — use Dialog when people must answer before continuing.",
+      "Stays inside the viewport: flips above the trigger and shifts sideways at 320px."
+    ]
+  },
+  "do": [
+    "Use it for short, optional tasks tied to one button: rename, share, quick settings, details.",
+    "Give it a visible title and a way out (Cancel or Escape).",
+    "Keep it under about five controls."
+  ],
+  "dont": [
+    "Don't use it for decisions that block the page (delete, unsaved changes) — use Dialog.",
+    "Don't use it for a list of actions — use Dropdown Menu.",
+    "Don't put it inside an element with overflow: hidden or a scrolling table; it will be cut off — use Sheet instead.",
+    "Don't use it for hover-only hints — use Tooltip."
+  ],
+  "recommendedWith": [
+    "button",
+    "input",
+    "filter-chip"
+  ],
+  "discovery": {
+    "aliases": [
+      "popup",
+      "pop-up",
+      "flyout",
+      "callout",
+      "non-modal dialog",
+      "anchored panel",
+      "inline dialog",
+      "quick edit panel"
+    ],
+    "tasks": [
+      "small panel next to a button with a form",
+      "quick settings that open from a button without blocking the page",
+      "show details when a button is pressed",
+      "save the current view with a name",
+      "small floating panel attached to a button while the rest of the page stays usable"
+    ],
+    "neighbors": [
+      {
+        "id": "dialog",
+        "choose": "Dialog when the page must wait for an answer (modal); Popover when the page stays usable."
+      },
+      {
+        "id": "dropdown-menu",
+        "choose": "Dropdown Menu for a list of commands; Popover for fields or richer content."
+      },
+      {
+        "id": "tooltip",
+        "choose": "Tooltip for a short read-only hint on hover or focus; Popover for content people interact with."
+      },
+      {
+        "id": "sheet",
+        "choose": "Sheet for longer panels or anything inside scrolling containers; Popover for a few controls next to their button."
+      }
+    ]
+  }
+}

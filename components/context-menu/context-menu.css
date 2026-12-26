@@ -1,0 +1,26 @@
+/* Kinetic — Context Menu
+   The list and items are Dropdown Menu's (.kx-menu-list, .kx-menu-item); this
+   file only places the list at the pointer and marks the item it belongs to. */
+.kx-menu-list.kx-context-menu-list {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  min-width: var(--kx-context-menu-minWidth);
+  max-width: calc(100vw - 2 * var(--kx-context-menu-viewport-inset));
+  max-height: calc(100vh - 2 * var(--kx-context-menu-viewport-inset));
+  overflow-y: auto;
+  animation: kx-context-menu-in var(--kx-duration-fast) var(--kx-easing-standard);
+}
+
+.kx-context-menu-target[data-context-open] { background: var(--kx-color-bg-muted); }
+
+@media (pointer: coarse) {
+  .kx-context-menu-list .kx-menu-item { min-height: var(--kx-context-menu-item-minHeight-touch); }
+  /* A long press opens the menu instead of selecting text or the iOS preview. */
+  .kx-context-menu-target { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+}
+
+@keyframes kx-context-menu-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kx-menu-list.kx-context-menu-list { animation: none; } }

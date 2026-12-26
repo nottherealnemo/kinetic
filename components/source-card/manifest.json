@@ -1,0 +1,140 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "source-card",
+  "name": "Source Card",
+  "version": "0.1.0",
+  "category": "chat",
+  "tags": [
+    "chat",
+    "ai",
+    "citation",
+    "source",
+    "task"
+  ],
+  "summary": "The tasks, projects and files a reply was based on, as links people can open to check it.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "chat-message"
+    ],
+    "tokens": [
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.subtle",
+      "color.border.default",
+      "color.border.focus",
+      "source-card.gap",
+      "source-card.paddingX",
+      "source-card.paddingY",
+      "source-card.radius",
+      "source-card.border.width",
+      "source-card.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/source-card/source-card.css",
+      "type": "css"
+    },
+    {
+      "path": "components/source-card/source-card.js",
+      "type": "script"
+    },
+    {
+      "path": "components/source-card/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/source-card/source-card.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "kind": {
+      "type": "enum",
+      "values": [
+        "task",
+        "project",
+        "file"
+      ],
+      "default": "task",
+      "notes": "Chooses the icon."
+    }
+  },
+  "props": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "notes": "http(s) or same-site. Without a safe one the card is shown but is not a link."
+    },
+    "meta": {
+      "type": "string",
+      "notes": "One line: department, date, state."
+    }
+  },
+  "events": {},
+  "api": {
+    "createSourceList(sources, { label })": "The list, from [{ title, href, meta, kind }]."
+  },
+  "selectors": {
+    "root": ".kx-source-list",
+    "card": ".kx-source-card",
+    "title": ".kx-source-card-title",
+    "meta": ".kx-source-card-meta"
+  },
+  "examples": [
+    {
+      "title": "Source Card",
+      "snippet": "<ul class=\"kx-source-list\" role=\"list\" aria-label=\"Sources\">\n  <li><a class=\"kx-source-card\" href=\"/tasks/12\"><svg data-lucide=\"square-check-big\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344\"/><path d=\"m9 11 3 3L22 4\"/></svg><span class=\"kx-source-card-text\"><span class=\"kx-source-card-title\">Launch email</span><span class=\"kx-source-card-meta\">Marketing, due 14 March</span></span></a></li>\n  <li><a class=\"kx-source-card\" href=\"/projects/spring\"><svg data-lucide=\"folder\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/></svg><span class=\"kx-source-card-text\"><span class=\"kx-source-card-title\">Spring launch</span><span class=\"kx-source-card-meta\">Project, 18 of 24 tasks done</span></span></a></li>\n</ul>"
+    }
+  ],
+  "accessibility": {
+    "role": "A named list of links.",
+    "keyboard": [
+      "Tab to a source, Enter opens it"
+    ],
+    "focus": "Nothing special.",
+    "aria": [
+      "The number of sources is announced with the reply."
+    ]
+  },
+  "do": [
+    "Show what the reply really used, five at most, and link to the full list for more."
+  ],
+  "dont": [
+    "Don't list something the person may not open: its title can already give it away.",
+    "Don't let the reply's text invent sources; build them from your data."
+  ],
+  "recommendedWith": [
+    "chat-message",
+    "conversation"
+  ],
+  "discovery": {
+    "aliases": [
+      "citation",
+      "citations",
+      "reference card",
+      "source link",
+      "task reference",
+      "grounding sources"
+    ],
+    "tasks": [
+      "show which tasks an ai answer came from",
+      "link an assistant reply to its sources"
+    ],
+    "neighbors": [
+      {
+        "id": "link-card",
+        "choose": "Link Card only knows a web address; Source Card has the title and state of something in your own app."
+      },
+      {
+        "id": "attachment",
+        "choose": "Attachment is a file sent with a message; Source Card points at what a reply was based on."
+      }
+    ]
+  }
+}

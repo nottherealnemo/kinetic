@@ -1,0 +1,123 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "access-notice",
+  "name": "Access Notice",
+  "version": "0.1.0",
+  "category": "chat",
+  "tags": [
+    "chat",
+    "ai",
+    "permission",
+    "role",
+    "locked"
+  ],
+  "summary": "Says plainly that the person's role does not allow something, who can see it, and how to ask for access.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "access-notice.gap",
+      "access-notice.padding",
+      "access-notice.radius",
+      "access-notice.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/access-notice/access-notice.css",
+      "type": "css"
+    },
+    {
+      "path": "components/access-notice/access-notice.js",
+      "type": "script"
+    },
+    {
+      "path": "components/access-notice/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/access-notice/access-notice.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "title": {
+      "type": "string",
+      "default": "You do not have access to this"
+    },
+    "body": {
+      "type": "string",
+      "notes": "Which area it is and who has access, not what is in it."
+    },
+    "actions": {
+      "type": "array",
+      "notes": "Elements, such as a small button that asks for access."
+    }
+  },
+  "events": {},
+  "api": {
+    "createAccessNotice({ title, body, actions })": "The notice as an element."
+  },
+  "selectors": {
+    "root": ".kx-access-notice",
+    "title": ".kx-access-notice-title",
+    "body": ".kx-access-notice-body",
+    "actions": ".kx-access-notice-actions"
+  },
+  "examples": [
+    {
+      "title": "Access Notice",
+      "snippet": "<div class=\"kx-access-notice\" role=\"note\">\n  <svg data-lucide=\"lock\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>\n  <div class=\"kx-access-notice-text\">\n    <p class=\"kx-access-notice-title\">You do not have access to this</p>\n    <p class=\"kx-access-notice-body\">Finance work is open to the Finance team and administrators.</p>\n    <div class=\"kx-access-notice-actions\"><button type=\"button\" class=\"kx-btn\" data-intent=\"secondary\" data-size=\"sm\">Ask for access</button></div>\n  </div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "note.",
+    "keyboard": [
+      "Tab to its button, if it has one"
+    ],
+    "focus": "Never taken.",
+    "aria": [
+      "Conversation announces it with the reply."
+    ]
+  },
+  "do": [
+    "Say it the same way whether or not the thing exists.",
+    "When part of an answer is missing, answer the rest and say which area was left out."
+  ],
+  "dont": [
+    "Don't name, count or describe what is hidden.",
+    "Don't use it for an error; use Alert."
+  ],
+  "recommendedWith": [
+    "chat-message",
+    "conversation"
+  ],
+  "discovery": {
+    "aliases": [
+      "no access",
+      "access denied",
+      "permission denied",
+      "no permission",
+      "forbidden state",
+      "locked content"
+    ],
+    "tasks": [
+      "tell someone their role does not let them see this",
+      "ask for access to a restricted area"
+    ],
+    "neighbors": [
+      {
+        "id": "alert",
+        "choose": "Alert reports a problem or a result; Access Notice says a role does not allow something, which is not an error."
+      },
+      {
+        "id": "empty-state",
+        "choose": "Empty State means there is nothing here yet; Access Notice means the person may not see it."
+      }
+    ]
+  }
+}

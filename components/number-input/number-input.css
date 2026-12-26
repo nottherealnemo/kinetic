@@ -1,0 +1,86 @@
+/* Kinetic — Number Input (an exact number with − and + buttons) */
+.kx-number-input {
+  --kx-ni-height: var(--kx-number-input-height);
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--kx-number-input-maxWidth);
+  height: var(--kx-ni-height);
+  background: var(--kx-color-bg-default);
+  color: var(--kx-color-fg-default);
+  border: var(--kx-number-input-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-number-input-radius);
+  font-family: var(--kx-font-family-sans);
+  overflow: hidden;
+  transition: border-color var(--kx-duration-fast) var(--kx-easing-standard),
+              box-shadow var(--kx-duration-fast) var(--kx-easing-standard);
+}
+@media (pointer: coarse) {
+  /* 44px inside the border, so − and + are full 44px targets. */
+  .kx-number-input { --kx-ni-height: calc(var(--kx-number-input-height-touch) + 2 * var(--kx-number-input-border-width)); }
+}
+.kx-number-input:hover { border-color: var(--kx-color-border-strong); }
+.kx-number-input:has(.kx-input:focus-visible) { border-color: var(--kx-color-border-focus); box-shadow: var(--kx-shadow-focus); }
+.kx-field[data-state="error"] .kx-number-input,
+.kx-number-input:has(.kx-input[aria-invalid="true"]) { border-color: var(--kx-color-status-danger-bg); }
+.kx-number-input:has(.kx-input[aria-invalid="true"]:focus-visible) {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kx-color-status-danger-bg) 35%, transparent);
+}
+
+/* The input loses its own box; the group draws it. */
+.kx-number-input > .kx-input {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  padding-inline: var(--kx-space-1);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.kx-number-input > .kx-input:focus-visible,
+.kx-number-input > .kx-input[aria-invalid="true"]:focus-visible { box-shadow: none; }
+/* The browser's own tiny arrows are replaced by the − and + buttons. */
+.kx-number-input > .kx-input::-webkit-inner-spin-button,
+.kx-number-input > .kx-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.kx-number-input-step {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--kx-number-input-step-width);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--kx-color-fg-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color var(--kx-duration-fast) var(--kx-easing-standard),
+              color var(--kx-duration-fast) var(--kx-easing-standard);
+}
+@media (pointer: coarse) { .kx-number-input-step { width: var(--kx-number-input-height-touch); } }
+.kx-number-input-step[data-step="down"] { border-inline-end: var(--kx-number-input-border-width) solid var(--kx-color-border-default); }
+.kx-number-input-step[data-step="up"] { border-inline-start: var(--kx-number-input-border-width) solid var(--kx-color-border-default); }
+.kx-number-input-step svg { width: var(--kx-number-input-icon-size); height: var(--kx-number-input-icon-size); }
+.kx-number-input-step:hover { background: var(--kx-color-bg-subtle); color: var(--kx-color-fg-default); }
+.kx-number-input-step:active { background: var(--kx-color-bg-muted); }
+.kx-number-input-step:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--kx-color-border-focus); }
+.kx-number-input-step[aria-disabled="true"] { background: transparent; color: var(--kx-color-fg-disabled); cursor: not-allowed; }
+
+.kx-number-input:has(.kx-input:disabled) { background: var(--kx-color-bg-muted); border-color: var(--kx-color-border-default); }
+
+/* Announces the new value after − or +; visually hidden. */
+.kx-number-input-status {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

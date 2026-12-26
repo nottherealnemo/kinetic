@@ -1,0 +1,80 @@
+/* Kinetic — Menubar (File / Edit / View across the top of an editor)
+   The lists and items are Dropdown Menu's (.kx-menu-list, .kx-menu-item); this
+   file adds the bar, shortcuts and checkable items. */
+.kx-menubar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kx-menubar-gap);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--kx-menubar-padding);
+  list-style: none;
+  background: var(--kx-color-bg-default);
+  border: var(--kx-menubar-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-menubar-radius);
+  font-family: var(--kx-font-family-sans);
+}
+.kx-menubar-menu { position: relative; }
+
+.kx-menubar-trigger {
+  height: var(--kx-menubar-trigger-height);
+  padding: 0 var(--kx-menubar-trigger-paddingX);
+  border: 0;
+  border-radius: var(--kx-menubar-trigger-radius);
+  background: transparent;
+  color: var(--kx-color-fg-default);
+  font: inherit;
+  font-size: var(--kx-menubar-font-size);
+  font-weight: var(--kx-font-weight-medium);
+  cursor: pointer;
+}
+.kx-menubar-trigger:hover,
+.kx-menubar-trigger[aria-expanded="true"] { background: var(--kx-color-bg-muted); }
+.kx-menubar-trigger:focus-visible { outline: none; box-shadow: var(--kx-shadow-focus); }
+
+.kx-menubar .kx-menu-list {
+  --kx-menubar-shift: 0px;
+  z-index: 30;
+  box-sizing: border-box;
+  min-width: var(--kx-menubar-list-minWidth);
+  max-width: calc(100vw - 2 * var(--kx-menubar-viewport-inset));
+  transform: translateX(var(--kx-menubar-shift));
+  animation: kx-menubar-in var(--kx-duration-fast) var(--kx-easing-standard);
+}
+
+.kx-menubar-shortcut {
+  margin-left: auto;
+  padding-left: var(--kx-space-6);
+  color: var(--kx-color-fg-muted);
+  font-family: inherit;
+  font-size: var(--kx-font-size-caption);
+}
+
+.kx-menubar .kx-menu-list [role="group"] { margin: 0; padding: 0; list-style: none; }
+
+/* Checkable items keep room for the tick, so labels don't jump. */
+.kx-menubar .kx-menu-item[aria-checked]::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 11px;
+  height: 6px;
+  margin: -4px 1px 0;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  visibility: hidden;
+}
+.kx-menubar .kx-menu-item[aria-checked="true"]::before { visibility: visible; }
+
+@media (pointer: coarse) {
+  .kx-menubar-trigger { height: var(--kx-menubar-trigger-height-touch); }
+  .kx-menubar .kx-menu-item { min-height: var(--kx-menubar-trigger-height-touch); }
+  /* No keyboard, no shortcuts to teach. */
+  .kx-menubar-shortcut { display: none; }
+}
+
+@keyframes kx-menubar-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kx-menubar .kx-menu-list { animation: none; } }

@@ -1,0 +1,207 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "event-calendar",
+  "name": "Event Calendar",
+  "version": "0.2.0",
+  "category": "data",
+  "tags": [
+    "calendar",
+    "month",
+    "events",
+    "schedule",
+    "agenda",
+    "planner"
+  ],
+  "summary": "A month view of events with the chosen day's events beside it, or below it when narrow. Starts as a plain list, so it reads without JavaScript. Arrow keys, month buttons, multi-day events and data from code.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.border.default",
+      "color.border.focus",
+      "color.action.bg",
+      "color.action.fg",
+      "color.accent.bg",
+      "color.status.success.bg",
+      "color.status.warning.bg",
+      "color.status.danger.bg",
+      "color.status.info.bg",
+      "shadow.focus",
+      "event-calendar.radius",
+      "event-calendar.border.width",
+      "event-calendar.control.size",
+      "event-calendar.control.touch",
+      "event-calendar.title.font.size",
+      "event-calendar.weekday.font.size",
+      "event-calendar.day.font.size",
+      "event-calendar.num.size",
+      "event-calendar.dot.size",
+      "event-calendar.cell.height",
+      "event-calendar.cell.height.narrow",
+      "event-calendar.agenda.width",
+      "color.fg.subtle",
+      "color.bg.elevated",
+      "event-calendar.font.size",
+      "event-calendar.event.font.size",
+      "event-calendar.event.radius",
+      "event-calendar.hour.height"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/event-calendar/event-calendar.css",
+      "type": "css"
+    },
+    {
+      "path": "components/event-calendar/event-calendar.js",
+      "type": "script"
+    },
+    {
+      "path": "components/event-calendar/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/event-calendar/event-calendar.html",
+      "type": "example"
+    },
+    {
+      "path": "components/event-calendar/event-calendar-views.js",
+      "type": "script"
+    }
+  ],
+  "variants": {
+    "tone": {
+      "type": "enum",
+      "values": [
+        "neutral",
+        "accent",
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ],
+      "default": "neutral",
+      "notes": "data-tone on an event's <li> (or tone in code) colours its dot."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "data-label on the root, e.g. 'Launch calendar'."
+    },
+    "value": {
+      "type": "string",
+      "notes": "data-value (YYYY-MM-DD): the day chosen first. Default today. Kept up to date."
+    },
+    "end": {
+      "type": "string",
+      "notes": "data-end (YYYY-MM-DD) on an event that runs over several days."
+    },
+    "today": {
+      "type": "string",
+      "notes": "data-today pins what counts as today. For demos and tests only."
+    }
+  },
+  "events": {
+    "kx-calendar-change": "On the .kx-calendar root when the chosen day changes. detail { value, month, count }.",
+    "kx-event-calendar-open": "detail { id }: an event was chosen.",
+    "kx-event-calendar-slot": "detail { date, start }: an empty place was chosen; start is \"\" for a whole day. Never one that is over or outside min and max.",
+    "kx-event-calendar-view": "detail { view, date }: another view or period is shown."
+  },
+  "api": {
+    "setCalendarEvents(calendar, events)": "Replace the events: [{ date, end?, time?, title, meta?, tone? }]. The chosen day stays.",
+    "createEventCalendar(el, options)": "{ el, view, date, set(options), focusEvent(id) }. set() takes any of the options, such as new events; focusEvent() answers whether that event is in view."
+  },
+  "selectors": {
+    "root": ".kx-calendar",
+    "source": ".kx-calendar-source",
+    "title": ".kx-calendar-title",
+    "grid": ".kx-calendar-grid",
+    "day": ".kx-calendar-day",
+    "selected": "td[aria-selected='true']",
+    "agenda": ".kx-calendar-agenda",
+    "event": ".kx-calendar-event"
+  },
+  "examples": [
+    {
+      "title": "Launch month",
+      "snippet": "<div class=\"kx-calendar\" data-kx-calendar data-label=\"Launch calendar\" data-value=\"2027-01-12\">\n  <ul class=\"kx-calendar-source\" aria-label=\"Launch events\">\n    <li data-tone=\"info\"><time datetime=\"2027-01-12T09:30\">12 Jan, 09:30</time> <span class=\"kx-calendar-event-title\">Design review</span> <span class=\"kx-calendar-event-meta\">Room 2</span></li>\n    <li data-tone=\"accent\" data-end=\"2027-01-20\"><time datetime=\"2027-01-18\">18 to 20 Jan</time> <span class=\"kx-calendar-event-title\">Beta week</span></li>\n    <li data-tone=\"success\"><time datetime=\"2027-01-28T10:00\">28 Jan, 10:00</time> <span class=\"kx-calendar-event-title\">Launch</span></li>\n  </ul>\n</div>"
+    },
+    {
+      "title": "Event Calendar",
+      "snippet": "<div id=\"team-calendar\"></div>\n<script type=\"module\">\n  import { createEventCalendar } from \"/kinetic/components/event-calendar/event-calendar.js\";\n  const el = document.getElementById(\"team-calendar\");\n  createEventCalendar(el, {\n    label: \"Team calendar\",\n    events: [{ id: \"a1\", title: \"Weekly review\", date: \"2026-10-15\", start: \"10:00\", minutes: 30 }],\n    view: \"week\", date: \"2026-10-15\"\n  });\n  el.addEventListener(\"kx-event-calendar-open\", (e) => console.log(\"open\", e.detail.id));\n  el.addEventListener(\"kx-event-calendar-slot\", (e) => console.log(\"add\", e.detail.date, e.detail.start));\n</script>"
+    }
+  ],
+  "accessibility": {
+    "role": "A role='grid' table named by the month, with weekday column headers. Each day is a button named with its full date and its events, so nothing depends on the dots.",
+    "keyboard": [
+      "Tab reaches Today, Previous month, Next month, then one day",
+      "Arrow keys move the chosen day by day and by week; Home / End go to the start / end of the week",
+      "Page Up / Page Down change month; with Shift, year",
+      "Tab from the grid goes on to links in the day's events"
+    ],
+    "focus": "Roving tabindex: only the chosen day is a Tab stop. Focus stays on the day when the month changes by key, and on the button when it changes by button.",
+    "aria": [
+      "aria-selected on the chosen day, aria-current='date' on today",
+      "The month heading is aria-live='polite'",
+      "Event names are cut short in the grid but complete in the day's name and in the agenda"
+    ]
+  },
+  "do": [
+    "Choose a first day that has something on it.",
+    "Give each tone one meaning and say it in words too.",
+    "Link an event's title when it has its own page."
+  ],
+  "dont": [
+    "Don't use it to pick a date for a form — use Date Picker.",
+    "Don't use it for a day planned by the hour; it shows one month at a time.",
+    "Don't put more than a few words in an event's title."
+  ],
+  "recommendedWith": [
+    "filter-chip",
+    "tabs",
+    "card"
+  ],
+  "discovery": {
+    "aliases": [
+      "month view",
+      "month calendar",
+      "calendar view",
+      "schedule view",
+      "agenda view",
+      "team calendar",
+      "events calendar",
+      "week view",
+      "agenda",
+      "meeting calendar",
+      "scheduler",
+      "booking calendar"
+    ],
+    "tasks": [
+      "calendar month view of events",
+      "which events are on which day of the month",
+      "team schedule with the chosen day's agenda",
+      "show a calendar month view of events",
+      "see meetings by week or day",
+      "book a meeting by choosing a free time in a week"
+    ],
+    "neighbors": [
+      {
+        "id": "date-picker",
+        "choose": "Date Picker to enter one date in a form; Event Calendar to see what is on which day."
+      },
+      {
+        "id": "timeline",
+        "choose": "Timeline to read events in order; Event Calendar to find them by day."
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+/* Kinetic — Description List */
+.kx-dl {
+  container-type: inline-size;
+  margin: 0;
+  font-family: var(--kx-font-family-sans);
+  font-size: var(--kx-description-list-font-size);
+  line-height: var(--kx-font-leading-normal);
+  color: var(--kx-color-fg-default);
+}
+
+.kx-dl-item {
+  display: grid;
+  grid-template-columns: var(--kx-description-list-term-width) minmax(0, 1fr);
+  gap: var(--kx-space-1) var(--kx-description-list-column-gap);
+  padding-block: var(--kx-description-list-item-paddingY);
+}
+.kx-dl-item + .kx-dl-item { border-top: var(--kx-description-list-border-width) solid var(--kx-color-border-default); }
+.kx-dl[data-density="compact"] .kx-dl-item { padding-block: var(--kx-space-2); }
+
+.kx-dl-term { margin: 0; color: var(--kx-color-fg-muted); }
+.kx-dl-value {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: var(--kx-description-list-value-font-weight);
+}
+/* A second value for the same term sits under the first, not under the term. */
+.kx-dl-value + .kx-dl-value { grid-column: 2; }
+.kx-dl-value a { color: var(--kx-color-link); border-radius: var(--kx-radius-sm); }
+.kx-dl-value a:hover { color: var(--kx-color-link-hover); }
+.kx-dl-value a:focus-visible { outline: none; box-shadow: var(--kx-shadow-focus); }
+.kx-dl-empty { color: var(--kx-color-fg-muted); font-weight: var(--kx-font-weight-regular); }
+
+/* Numbers in a summary (order total, invoice) line up on the right. */
+.kx-dl[data-align="end"] .kx-dl-item { grid-template-columns: minmax(0, 1fr) auto; }
+.kx-dl[data-align="end"] .kx-dl-value { text-align: end; font-variant-numeric: tabular-nums; }
+.kx-dl-item[data-total] .kx-dl-term { color: var(--kx-color-fg-default); }
+.kx-dl-item[data-total] :is(.kx-dl-term, .kx-dl-value) { font-weight: var(--kx-font-weight-semibold); }
+
+/* Columns: as many as fit, term above value. */
+.kx-dl[data-layout="grid"] {
+  display: grid;
+  container-type: normal;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--kx-description-list-grid-min)), 1fr));
+  gap: var(--kx-description-list-grid-gap) var(--kx-description-list-column-gap);
+}
+.kx-dl[data-layout="grid"] .kx-dl-item { display: block; padding: 0; border: 0; }
+
+/* Narrow panel or phone: term above its value. Amount summaries stay side by side. */
+@container (max-width: 420px) {
+  .kx-dl:not([data-align="end"]) .kx-dl-item { grid-template-columns: minmax(0, 1fr); }
+  .kx-dl:not([data-align="end"]) .kx-dl-value + .kx-dl-value { grid-column: 1; }
+}

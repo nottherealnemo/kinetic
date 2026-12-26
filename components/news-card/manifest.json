@@ -1,0 +1,128 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "news-card",
+  "name": "News Card",
+  "version": "0.1.0",
+  "category": "surfaces",
+  "tags": [
+    "dashboard",
+    "news",
+    "announcement",
+    "article",
+    "feed",
+    "editorial",
+    "updates"
+  ],
+  "summary": "An article preview for editorial feeds, announcements, and app updates, with a headline, category, date, summary, and link.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "card"
+    ],
+    "tokens": [
+      "space.2",
+      "font.size.caption",
+      "color.fg.muted",
+      "card.radius",
+      "color.link",
+      "color.link.hover",
+      "color.border.focus",
+      "font.weight.semibold"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/news-card/news-card.css",
+      "type": "css"
+    },
+    {
+      "path": "components/news-card/news-card.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "media": {
+      "type": "enum",
+      "values": [
+        "none",
+        "image"
+      ],
+      "default": "none"
+    }
+  },
+  "props": {
+    "headline": {
+      "type": "string",
+      "required": true
+    },
+    "category": {
+      "type": "string",
+      "required": true
+    },
+    "published": {
+      "type": "string",
+      "required": true,
+      "notes": "Set a machine-readable datetime on the visible time element."
+    },
+    "summary": {
+      "type": "string",
+      "required": true
+    },
+    "destination": {
+      "type": "string",
+      "required": true,
+      "notes": "A real destination with a self-explanatory link label."
+    }
+  },
+  "selectors": {
+    "root": ".kx-news-card",
+    "meta": ".kx-news-card-meta",
+    "media": ".kx-news-card-media",
+    "link": ".kx-news-card-link"
+  },
+  "examples": [
+    {
+      "title": "Dashboard news card",
+      "snippet": "<article class=\"kx-card kx-news-card\">\n  <p class=\"kx-news-card-meta\"><span>Operations</span><time datetime=\"2026-10-28\">Oct 28, 2026</time></p>\n  <h3 class=\"kx-card-title\">Weekend delivery expands to three cities</h3>\n  <p class=\"kx-card-body\">The new delivery windows cover Hanoi, Da Nang, and Ho Chi Minh City starting next month.</p>\n  <a class=\"kx-news-card-link\" href=\"#weekend-delivery-story\">Read the weekend delivery update</a>\n</article>"
+    }
+  ],
+  "accessibility": {
+    "semantics": "An article with a heading and a date in a time element.",
+    "media": "Use alt text for informative images and empty alt for redundant ones.",
+    "focus": "Tab to the explicit article link; don't make the entire card a second tab stop."
+  },
+  "do": [
+    "Show the date and category as readable text.",
+    "Keep the headline and real destination in sync."
+  ],
+  "dont": [
+    "Don't use a generic 'Read more' link without a unique name.",
+    "Don't require a thumbnail or truncate the only headline.",
+    "Don't use a News Card for messages that demand immediate acknowledgment; use the appropriate feedback or alert component."
+  ],
+  "recommendedWith": [
+    "card",
+    "empty-state"
+  ],
+  "discovery": {
+    "aliases": [
+      "news tile",
+      "article card",
+      "announcement card",
+      "update feed card",
+      "release note preview"
+    ],
+    "tasks": [
+      "show recent company updates on a dashboard",
+      "preview an article with a headline timestamp and summary",
+      "display latest news with a read more link",
+      "show an editorial article preview with publication date and thumbnail"
+    ],
+    "neighbors": [
+      {
+        "id": "card",
+        "choose": "Choose News Card for its documented dashboard content model; choose Card for unstructured content."
+      }
+    ]
+  }
+}

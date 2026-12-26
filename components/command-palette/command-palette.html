@@ -1,0 +1,23 @@
+<button class="kx-btn" data-intent="secondary" data-opens="#cmd-palette">Search commands <kbd class="kx-kbd">Ctrl K</kbd></button>
+
+<dialog id="cmd-palette" class="kx-command-palette" data-kx-command-palette data-shortcut="k" aria-label="Command palette">
+  <div class="kx-command-palette-panel">
+    <input class="kx-command-palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="cmd-palette-list" aria-autocomplete="list" aria-label="Search commands" placeholder="Type a command or search…" autocomplete="off" autofocus />
+    <div id="cmd-palette-list" class="kx-command-palette-list" role="listbox" aria-label="Commands">
+      <div class="kx-command-palette-group" role="group" aria-labelledby="cmd-g-nav">
+        <div class="kx-command-palette-group-label" id="cmd-g-nav">Go to</div>
+        <div class="kx-command-palette-item" role="option" data-command="go-projects" data-keywords="navigate open"><span class="kx-command-palette-item-label">Projects</span><span class="kx-command-palette-item-hint">G P</span></div>
+        <div class="kx-command-palette-item" role="option" data-command="go-settings" data-keywords="navigate preferences"><span class="kx-command-palette-item-label">Settings</span><span class="kx-command-palette-item-hint">G S</span></div>
+      </div>
+      <div class="kx-command-palette-group" role="group" aria-labelledby="cmd-g-actions">
+        <div class="kx-command-palette-group-label" id="cmd-g-actions">Actions</div>
+        <div class="kx-command-palette-item" role="option" data-command="new-project" data-keywords="create add"><span class="kx-command-palette-item-label">New project</span><span class="kx-command-palette-item-hint">N</span></div>
+        <div class="kx-command-palette-item" role="option" data-command="invite" data-keywords="team member people"><span class="kx-command-palette-item-label">Invite teammate</span></div>
+        <div class="kx-command-palette-item" role="option" data-command="export" aria-disabled="true"><span class="kx-command-palette-item-label">Export data</span><span class="kx-command-palette-item-hint">Admins only</span></div>
+      </div>
+    </div>
+    <p class="kx-command-palette-empty" role="status" hidden>No commands match “<span data-query></span>”.</p>
+    <p class="kx-command-palette-loading" role="status">Searching…</p>
+    <div class="kx-command-palette-footer"><span><kbd class="kx-key-arrow" data-direction="up" aria-hidden="true"><svg data-lucide="arrow-right" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></kbd> <kbd class="kx-key-arrow" data-direction="down" aria-hidden="true"><svg data-lucide="arrow-right" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></kbd><span class="kx-command-palette-sr"> Arrow keys to </span> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</dialog>

@@ -1,0 +1,158 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "dialog",
+  "name": "Dialog",
+  "version": "0.2.0",
+  "category": "overlays",
+  "tags": [
+    "modal",
+    "overlay",
+    "sheet",
+    "confirm",
+    "confirmation",
+    "delete",
+    "destructive"
+  ],
+  "summary": "A modal overlay for focused tasks or confirmations. Blocks background interaction.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button",
+      "window-layers"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.bg.overlay",
+      "color.border.default",
+      "dialog.radius",
+      "dialog.paddingY",
+      "dialog.paddingX",
+      "dialog.gap",
+      "dialog.maxWidth",
+      "dialog.shadow",
+      "dialog.backdrop",
+      "dialog.transition"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/dialog/dialog.css",
+      "type": "css"
+    },
+    {
+      "path": "components/dialog/dialog.html",
+      "type": "example"
+    },
+    {
+      "path": "components/dialog/dialog.js",
+      "type": "script"
+    }
+  ],
+  "variants": {
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    }
+  },
+  "props": {
+    "open": {
+      "type": "boolean",
+      "default": false
+    },
+    "closeOnOverlay": {
+      "type": "boolean",
+      "default": true
+    },
+    "closeOnEscape": {
+      "type": "boolean",
+      "default": true
+    },
+    "labelledBy": {
+      "type": "string",
+      "notes": "ID of the dialog title; mirrored as aria-labelledby."
+    },
+    "describedBy": {
+      "type": "string",
+      "notes": "ID of the dialog body; mirrored as aria-describedby."
+    }
+  },
+  "selectors": {
+    "root": ".kx-dialog",
+    "panel": ".kx-dialog-panel",
+    "title": ".kx-dialog-title",
+    "body": ".kx-dialog-body",
+    "footer": ".kx-dialog-footer"
+  },
+  "examples": [
+    {
+      "title": "Confirmation",
+      "snippet": "<dialog class=\"kx-dialog\" data-size=\"sm\" aria-labelledby=\"d1-t\" aria-describedby=\"d1-b\">\n  <div class=\"kx-dialog-panel\">\n    <h2 id=\"d1-t\" class=\"kx-dialog-title\">Delete project?</h2>\n    <p id=\"d1-b\" class=\"kx-dialog-body\">This removes every environment and cannot be undone.</p>\n    <footer class=\"kx-dialog-footer\">\n      <button class=\"kx-btn\" data-intent=\"ghost\"  value=\"cancel\" formmethod=\"dialog\">Cancel</button>\n      <button class=\"kx-btn\" data-intent=\"danger\" value=\"confirm\" formmethod=\"dialog\">Delete</button>\n    </footer>\n  </div>\n</dialog>"
+    }
+  ],
+  "accessibility": {
+    "role": "Uses native <dialog>, which the browser announces as role=dialog.",
+    "focus": "Initial focus goes to the first focusable control in the panel; focus is trapped while open; focus returns to the trigger on close.",
+    "keyboard": [
+      "Escape closes when closeOnEscape is true",
+      "Tab and Shift+Tab wrap between the first and last control, so focus never leaves the open dialog (dialog.js; also when the page is inside an iframe)"
+    ],
+    "backdrop": "The overlay has pointer events so clicks outside close the dialog by default."
+  },
+  "do": [
+    "Use dialogs for short, focused tasks or destructive confirmations.",
+    "Return focus to the trigger on close.",
+    "Give every dialog a visible title."
+  ],
+  "dont": [
+    "Don't nest dialogs.",
+    "Don't use a dialog where a non-blocking inline form would do.",
+    "Don't disable the Escape key."
+  ],
+  "recommendedWith": [
+    "button",
+    "input"
+  ],
+  "discovery": {
+    "aliases": [
+      "modal",
+      "modal dialog",
+      "popup window",
+      "lightbox",
+      "confirm box",
+      "confirmation modal",
+      "are you sure",
+      "modal form"
+    ],
+    "tasks": [
+      "ask people to confirm before deleting",
+      "blocking popup that needs an answer",
+      "modal form over the page",
+      "edit details in a modal form and save the changes"
+    ],
+    "neighbors": [
+      {
+        "id": "popover",
+        "choose": "Popover is non-modal and anchored to a button; Dialog blocks the page until answered."
+      },
+      {
+        "id": "sheet",
+        "choose": "Sheet slides from an edge for longer content; Dialog is centred for a short decision."
+      },
+      {
+        "id": "alert",
+        "choose": "Alert is an inline message; Dialog interrupts."
+      },
+      {
+        "id": "alert-dialog",
+        "choose": "Alert Dialog interrupts for a destructive or irreversible confirm/cancel decision (ignores backdrop clicks, defaults focus safely to Cancel); Dialog is for general modal forms or dismissible tasks."
+      }
+    ]
+  }
+}

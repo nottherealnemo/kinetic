@@ -1,0 +1,104 @@
+{
+  "id": "donut-chart",
+  "name": "Donut Chart",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "breakdown",
+    "data visualization",
+    "chart"
+  ],
+  "summary": "Show up to four parts of one total with a labeled ring, visible category names and percentages.",
+  "stable": false,
+  "dependencies": {
+    "components": [
+      "chart-frame"
+    ],
+    "tokens": []
+  },
+  "files": [
+    {
+      "path": "components/donut-chart/donut-chart.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "kind": {
+      "type": "string",
+      "required": true,
+      "notes": "Set data-kind=\"donut\" on <kx-chart class=\"kx-chart\">."
+    },
+    "data": {
+      "type": "HTMLTableElement",
+      "required": true,
+      "notes": "Use a table with one header per series, a row header per category and a numeric data-value for every cell. Values must be nonnegative and finite. Use one to four mutually exclusive categories measured in the same unit. Keep source order stable so its numbers remain meaningful. Change the table and call chart.render() to refresh."
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "notes": "Set data-description to a short summary of the visual; also write a visible takeaway and spell out units and time period."
+    },
+    "totalLabel": {
+      "type": "string",
+      "notes": "Set data-total-label to the unit shown under the total, e.g. Sessions or Responses."
+    }
+  },
+  "selectors": {
+    "root": "kx-chart[data-kind=\"donut\"]",
+    "plot": "[data-chart-plot]",
+    "data": "details > table"
+  },
+  "examples": [
+    {
+      "title": "Traffic sources",
+      "snippet": "<kx-chart class=\"kx-chart\" data-kind=\"donut\" data-total-label=\"Sessions\" data-description=\"Share of sessions by source; Organic search is the largest source at 42 percent.\">\n  <h3>Traffic sources</h3>\n  <p class=\"kx-chart-period\">Site sessions · Apr–Jun 2026</p>\n  <p class=\"kx-chart-note\">Organic search accounted for 42% of sessions.</p>\n  <div data-chart-plot></div>\n  <details open><summary>View data table</summary>\n    <table>\n      <caption>Sessions by acquisition source</caption>\n      <thead><tr><th scope=\"col\">Source</th><th scope=\"col\">Sessions</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">Organic search</th><td data-value=\"5208\">5,208</td></tr>\n        <tr><th scope=\"row\">Direct</th><td data-value=\"3472\">3,472</td></tr>\n        <tr><th scope=\"row\">Referral</th><td data-value=\"2232\">2,232</td></tr>\n        <tr><th scope=\"row\">Paid</th><td data-value=\"1488\">1,488</td></tr>\n      </tbody>\n    </table>\n  </details>\n</kx-chart>"
+    },
+    {
+      "title": "Workshop budget",
+      "snippet": "<kx-chart class=\"kx-chart\" data-kind=\"donut\" data-description=\"Share of total workshop budget divided among venue, materials and catering.\">\n  <h3>Workshop budget</h3>\n  <p class=\"kx-chart-period\">USD · June 2026</p>\n  <p class=\"kx-chart-note\">Venue is the largest budget item.</p>\n  <div data-chart-plot></div>\n  <details open><summary>View data table</summary>\n    <table>\n      <caption>Workshop budget in USD</caption>\n      <thead><tr><th scope=\"col\">Category</th><th scope=\"col\">Budget</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">Venue</th><td data-value=\"4500\">4,500</td></tr>\n        <tr><th scope=\"row\">Materials</th><td data-value=\"2500\">2,500</td></tr>\n        <tr><th scope=\"row\">Catering</th><td data-value=\"3000\">3,000</td></tr>\n      </tbody>\n    </table>\n  </details>\n</kx-chart>"
+    }
+  ],
+  "accessibility": {
+    "role": "Named SVG image and equivalent HTML table, opened with a native disclosure",
+    "aria": [
+      "Use plain-language labels and a visible summary. The data table is initially available without JavaScript.",
+      "Use visible labels and marks that do not rely on color alone. Exact values remain in the table."
+    ]
+  },
+  "do": [
+    "Use one to four mutually exclusive categories measured in the same unit. Keep source order stable so its numbers remain meaningful.",
+    "Include the exact source values so people can verify the visual and use it without sight."
+  ],
+  "dont": [
+    "Don't use for precise comparison, overlapping groups or values that can be negative."
+  ],
+  "recommendedWith": [
+    "chart-frame",
+    "line-chart",
+    "bar-chart"
+  ],
+  "discovery": {
+    "aliases": [
+      "doughnut chart",
+      "pie chart",
+      "part to whole chart",
+      "traffic sources breakdown"
+    ],
+    "tasks": [
+      "show percentage share of traffic by source",
+      "break one total into four named proportions",
+      "show how a budget is divided among categories"
+    ],
+    "neighbors": [
+      {
+        "id": "line-chart",
+        "choose": "Use Line Chart for changes over time."
+      },
+      {
+        "id": "bar-chart",
+        "choose": "Use Bar Chart for comparing categories or targets."
+      }
+    ]
+  }
+}

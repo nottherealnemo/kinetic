@@ -1,0 +1,142 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "card",
+  "name": "Card",
+  "version": "0.1.0",
+  "category": "surfaces",
+  "tags": [
+    "container",
+    "panel",
+    "surface",
+    "section"
+  ],
+  "summary": "A bounded surface for grouping related content. Not interactive by itself.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.fg.default",
+      "color.border.default",
+      "card.radius",
+      "card.paddingX",
+      "card.paddingY",
+      "card.gap",
+      "card.border.width",
+      "card.shadow",
+      "card.background",
+      "card.heading.family",
+      "color.bg.elevated",
+      "font.family.display",
+      "color.bg.glass",
+      "color.border.glass",
+      "effect.glass.blur",
+      "card.glass.background",
+      "card.glass.border",
+      "card.glass.blur"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/card/card.css",
+      "type": "css"
+    },
+    {
+      "path": "components/card/card.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "surface": {
+      "type": "enum",
+      "values": [
+        "default",
+        "subtle",
+        "inverse",
+        "glass"
+      ],
+      "default": "default",
+      "notes": "Glass is optional for decorative editorial surfaces and uses a solid fallback without blur. Keep dense or critical data on default."
+    },
+    "padding": {
+      "type": "enum",
+      "values": [
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    }
+  },
+  "props": {
+    "clickable": {
+      "type": "boolean",
+      "default": false,
+      "notes": "When true, wrap in <a> or add role=button and tabindex."
+    }
+  },
+  "selectors": {
+    "root": ".kx-card",
+    "header": ".kx-card-header",
+    "title": ".kx-card-title",
+    "body": ".kx-card-body",
+    "footer": ".kx-card-footer"
+  },
+  "examples": [
+    {
+      "title": "Simple content card",
+      "snippet": "<section class=\"kx-card\">\n  <header class=\"kx-card-header\"><h3 class=\"kx-card-title\">Deployments</h3></header>\n  <div class=\"kx-card-body\">12 builds this week.</div>\n</section>"
+    },
+    {
+      "title": "Frosted glass surface",
+      "snippet": "<section class=\"kx-card\" data-surface=\"glass\">\n  <h3 class=\"kx-card-title\">A quieter overlay</h3>\n  <div class=\"kx-card-body\">Glass lets a decorative background show through. A solid surface takes over when blurring is unavailable.</div>\n</section>"
+    }
+  ],
+  "accessibility": {
+    "role": "A static card has no role. A clickable card must expose a single interactive element.",
+    "headings": "Use the correct heading level for the page outline; card-title is a style, not a level.",
+    "focus": "If the whole card is clickable, place focus on the nested link/button, not the card itself."
+  },
+  "do": [
+    "Use cards to group genuinely related content.",
+    "Keep all cards in a row to the same visual density.",
+    "Choose glass for one short, decorative overlay over a calm backdrop, and verify contrast in both modes."
+  ],
+  "dont": [
+    "Don't nest cards more than one level deep.",
+    "Don't attach click handlers to the card without a focusable child.",
+    "Do not put dense data, critical forms or layered glass in a translucent surface."
+  ],
+  "recommendedWith": [
+    "button",
+    "badge",
+    "input"
+  ],
+  "discovery": {
+    "aliases": [
+      "panel",
+      "tile",
+      "surface",
+      "container box",
+      "content card",
+      "frosted glass card",
+      "glassmorphism panel"
+    ],
+    "tasks": [
+      "group related content in a box",
+      "a tile in a grid of items",
+      "container for a sign-up form",
+      "put readable content on a frosted glass surface over a decorative background"
+    ],
+    "neighbors": [
+      {
+        "id": "accordion",
+        "choose": "Accordion when sections should collapse; Card for an always-visible group."
+      },
+      {
+        "id": "sheet",
+        "choose": "Sheet slides over the page; Card sits in the layout."
+      }
+    ]
+  }
+}

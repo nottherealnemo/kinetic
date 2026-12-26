@@ -1,0 +1,188 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "editable-table",
+  "name": "Editable Table",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "table",
+    "spreadsheet",
+    "edit",
+    "input",
+    "data"
+  ],
+  "summary": "A small spreadsheet people make their own: type in any cell, and add, rename, reorder and delete rows and columns, with an optional status column of yours.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button",
+      "checkbox",
+      "dropdown-menu"
+    ],
+    "tokens": [
+      "color.fg.default",
+      "color.fg.muted",
+      "color.bg.elevated",
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.border.default",
+      "color.border.focus",
+      "editable-table.radius",
+      "editable-table.border.width",
+      "editable-table.font.size",
+      "editable-table.row.minHeight",
+      "editable-table.cell.paddingX",
+      "editable-table.cell.paddingY"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/editable-table/editable-table.css",
+      "type": "css"
+    },
+    {
+      "path": "components/editable-table/editable-table.js",
+      "type": "script"
+    },
+    {
+      "path": "components/editable-table/editable-table.html",
+      "type": "example"
+    },
+    {
+      "path": "components/editable-table/LICENSE-lucide.txt",
+      "type": "license"
+    }
+  ],
+  "variants": {
+    "columnType": {
+      "type": "enum",
+      "values": [
+        "text",
+        "number",
+        "date"
+      ],
+      "default": "text",
+      "notes": "Per column. Text grows with what is typed. Values are always kept as typed, also when the type changes."
+    },
+    "columnSize": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "notes": "How wide a column starts: 112, 168 or 280px."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "Names the table."
+    },
+    "columns": {
+      "type": "array",
+      "required": true,
+      "notes": "[{ id, name, type, size }]"
+    },
+    "rows": {
+      "type": "array",
+      "required": true,
+      "notes": "[{ id, cells: { [columnId]: text } }]"
+    },
+    "lead": {
+      "type": "object",
+      "notes": "{ label, render(row) }: a read-only first column that you draw, such as a status. render returns a node."
+    },
+    "maxRows": {
+      "type": "number",
+      "default": 200
+    },
+    "maxColumns": {
+      "type": "number",
+      "default": 12
+    },
+    "maxLength": {
+      "type": "number",
+      "default": 2000,
+      "notes": "Characters in a cell."
+    }
+  },
+  "events": {
+    "kx-editable-table-change": "detail { kind, data, before }: cell, row-add, row-move, row-delete, column-add, column-rename, column-type, column-move or column-delete. before is the data as it was, for undo.",
+    "kx-editable-table-select": "detail { ids }: the ticked rows."
+  },
+  "api": {
+    "createEditableTable(el, { label, columns, rows, lead, maxRows, maxColumns, maxLength })": "{ el, data, set(data), refresh(), selected, select(ids), focusRow(id) }. Save on the change event; refresh() draws the lead column again."
+  },
+  "selectors": {
+    "root": ".kx-editable-table",
+    "field": ".kx-editable-table-field",
+    "head": ".kx-editable-table-head",
+    "handle": ".kx-editable-table-handle",
+    "lead": ".kx-editable-table-lead"
+  },
+  "examples": [
+    {
+      "title": "Editable Table",
+      "snippet": "<div id=\"visits\"></div>\n<script type=\"module\">\n  import { createEditableTable } from \"/kinetic/components/editable-table/editable-table.js\";\n  const el = document.getElementById(\"visits\");\n  createEditableTable(el, {\n    label: \"Visits\",\n    columns: [{ id: \"client\", name: \"Client\", type: \"text\" }, { id: \"hours\", name: \"Hours\", type: \"number\" }],\n    rows: [{ id: \"r1\", cells: { client: \"Example Studio\", hours: \"3\" } }]\n  });\n  el.addEventListener(\"kx-editable-table-change\", (e) => localStorage.setItem(\"visits\", JSON.stringify(e.detail.data)));\n</script>"
+    }
+  ],
+  "accessibility": {
+    "role": "A native table. Each cell holds a real text box or date field named by its column and row.",
+    "keyboard": [
+      "Tab goes from cell to cell",
+      "Enter goes to the cell below, and adds a row after the last one; Shift+Enter starts a new line",
+      "Alt+Up / Alt+Down moves the row, in any of its cells",
+      "Alt+Left / Alt+Right on a column's name moves the column",
+      "Everything else is in the row's and the column's menu, also what dragging does"
+    ],
+    "focus": "A new row takes the focus in its first cell, a new column in its name. After deleting, the focus goes to the next row or column.",
+    "aria": [
+      "Rows and columns that are added, moved or deleted are announced.",
+      "Moves that are not possible are aria-disabled in the menu."
+    ]
+  },
+  "do": [
+    "Offer Undo when a row or column is deleted; the change event brings the data from before.",
+    "Save on every change event; there is no save button.",
+    "Check values when you use them: a number column can hold any text."
+  ],
+  "dont": [
+    "Don't put it where records are only read, sorted or picked; use Data Table.",
+    "Don't put typed values into HTML.",
+    "Don't use it for thousands of rows; it draws all of them."
+  ],
+  "recommendedWith": [
+    "table",
+    "action-confirmation",
+    "badge",
+    "toast"
+  ],
+  "discovery": {
+    "aliases": [
+      "spreadsheet",
+      "editable grid",
+      "inline editing table",
+      "user defined columns",
+      "custom columns table",
+      "log sheet"
+    ],
+    "tasks": [
+      "let people type into the cells of a table",
+      "let people add rename reorder and delete their own rows and columns",
+      "keep a free form work log in a grid"
+    ],
+    "neighbors": [
+      {
+        "id": "table",
+        "choose": "Data Table shows records to read, sort, select and act on; Editable Table is for typing them in, with columns people change."
+      },
+      {
+        "id": "field",
+        "choose": "Field and a form suit one record with fixed questions; Editable Table suits many short entries that differ per person."
+      }
+    ]
+  }
+}

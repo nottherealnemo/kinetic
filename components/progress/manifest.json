@@ -1,0 +1,88 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "progress",
+  "name": "Progress",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": ["progress", "loading", "upload", "percent", "meter", "bar", "completion"],
+  "summary": "A bar showing how far a task has got. Determinate when the percentage is known, indeterminate when it isn't.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.muted", "color.fg.default", "color.fg.muted",
+      "color.action.bg", "color.accent.bg",
+      "color.status.success.bg", "color.status.warning.bg", "color.status.danger.bg",
+      "progress.height.sm", "progress.height.md", "progress.radius", "progress.gap",
+      "progress.label.font.size", "progress.transition"
+    ]
+  },
+  "files": [
+    { "path": "components/progress/progress.css",  "type": "css" },
+    { "path": "components/progress/progress.html", "type": "example" }
+  ],
+  "variants": {
+    "size": { "type": "enum", "values": ["sm", "md"], "default": "md" },
+    "tone": { "type": "enum", "values": ["neutral", "accent", "success", "warning", "danger"], "default": "neutral" }
+  },
+  "props": {
+    "value":         { "type": "number", "notes": "0–100. Set both --kx-progress-value and aria-valuenow. Omit for indeterminate." },
+    "label":         { "type": "string", "required": true, "notes": "Visible label (aria-labelledby) or aria-label." },
+    "indeterminate": { "type": "boolean", "default": false }
+  },
+  "selectors": {
+    "root":  ".kx-progress",
+    "label": ".kx-progress-label",
+    "track": ".kx-progress-track",
+    "bar":   ".kx-progress-bar"
+  },
+  "examples": [
+    {
+      "title":   "Upload at 64%",
+      "snippet": "<div class=\"kx-progress\">\n  <div class=\"kx-progress-label\" id=\"upload-label\"><span>Uploading report.pdf</span><span>64%</span></div>\n  <div class=\"kx-progress-track\" role=\"progressbar\" aria-labelledby=\"upload-label\"\n       aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"64\" style=\"--kx-progress-value: 64\">\n    <div class=\"kx-progress-bar\"></div>\n  </div>\n</div>"
+    },
+    {
+      "title":   "Indeterminate",
+      "snippet": "<div class=\"kx-progress\">\n  <div class=\"kx-progress-track\" role=\"progressbar\" aria-label=\"Syncing\" data-indeterminate>\n    <div class=\"kx-progress-bar\"></div>\n  </div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role":   "role='progressbar' on the track with aria-valuemin, aria-valuemax and aria-valuenow. Indeterminate bars omit aria-valuenow.",
+    "aria":   ["Every bar needs a name: aria-labelledby pointing at the visible label, or aria-label."],
+    "motion": "Fill transitions and the indeterminate slide stop under prefers-reduced-motion: reduce."
+  },
+  "do": [
+    "Show the percentage as text next to the bar for anything longer than a few seconds.",
+    "Use the danger tone only when the task has failed."
+  ],
+  "dont": [
+    "Don't use a progress bar for content loading — use Skeleton.",
+    "Don't animate the bar backwards; progress only goes up."
+  ],
+  "recommendedWith": ["card", "alert", "button"],
+  "discovery": {
+    "aliases": [
+      "progress bar",
+      "loading bar",
+      "meter",
+      "percent complete",
+      "upload progress",
+      "usage bar"
+    ],
+    "tasks": [
+      "show how far an upload has got",
+      "show storage quota used",
+      "percentage of a task completed"
+    ],
+    "neighbors": [
+      {
+        "id": "skeleton",
+        "choose": "Skeleton is a placeholder while content loads with no known amount; Progress shows a measurable amount done."
+      },
+      {
+        "id": "slider",
+        "choose": "Slider is a control people set; Progress only shows a value."
+      }
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "date-picker",
+  "name": "Date Picker",
+  "version": "0.2.0",
+  "category": "forms",
+  "tags": [
+    "date",
+    "calendar",
+    "picker",
+    "day",
+    "deadline",
+    "schedule",
+    "due"
+  ],
+  "summary": "A text field that accepts a typed ISO date plus a calendar popover for picking one. Enforces an optional min/max range and explains invalid entries inline.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "input",
+      "button",
+      "window-layers"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.strong",
+      "color.action.bg",
+      "color.action.fg",
+      "color.status.danger.bg",
+      "shadow.focus",
+      "date-picker.popover.width",
+      "date-picker.popover.padding",
+      "date-picker.popover.radius",
+      "date-picker.popover.shadow",
+      "date-picker.border.width",
+      "date-picker.offset",
+      "date-picker.header.gap",
+      "date-picker.title.font.size",
+      "date-picker.title.font.weight",
+      "date-picker.weekday.font.size",
+      "date-picker.day.size",
+      "date-picker.day.radius",
+      "date-picker.day.font.size",
+      "date-picker.trigger.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/date-picker/date-picker.css",
+      "type": "css"
+    },
+    {
+      "path": "components/date-picker/date-picker.js",
+      "type": "script"
+    },
+    {
+      "path": "components/date-picker/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/date-picker/date-picker.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "align": {
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "notes": "Which edge of the field the calendar lines up with. Use end for fields near the right edge."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "Visible <label for> text. The trigger needs its own aria-label, e.g. 'Choose launch date'."
+    },
+    "value": {
+      "type": "string",
+      "notes": "Initial ISO date (YYYY-MM-DD) in the input's value attribute."
+    },
+    "min": {
+      "type": "string",
+      "notes": "data-min on the root. Earlier days are crossed out and can't be chosen; typed values before it show an error."
+    },
+    "max": {
+      "type": "string",
+      "notes": "data-max on the root. Same rules as min."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "notes": "Native required on the input. Clearing it then shows 'Enter a date.'"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "notes": "Disable both the input and the trigger button."
+    },
+    "today": {
+      "type": "string",
+      "notes": "data-today pins what counts as today. For demos and tests only; omit in products."
+    }
+  },
+  "events": {
+    "kx-date-change": "Fired on the .kx-date-picker root when a valid date is chosen or typed. detail.value is the ISO date; the root's data-value mirrors it."
+  },
+  "selectors": {
+    "root": ".kx-date-picker",
+    "input": ".kx-date-picker-input",
+    "trigger": ".kx-date-picker-trigger",
+    "popover": ".kx-date-picker-popover",
+    "day": ".kx-date-picker-day",
+    "selected": ".kx-date-picker-day[aria-selected='true']",
+    "error": ".kx-field[data-state='error'] .kx-field-error"
+  },
+  "examples": [
+    {
+      "title": "Launch date with a range",
+      "snippet": "<div class=\"kx-field\">\n  <label class=\"kx-field-label\" for=\"launch-date\">Launch date</label>\n  <div class=\"kx-date-picker\" data-kx-date-picker data-min=\"2027-01-04\" data-max=\"2027-06-30\">\n    <input id=\"launch-date\" class=\"kx-input kx-date-picker-input\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" placeholder=\"YYYY-MM-DD\" aria-describedby=\"launch-date-hint\" />\n    <button type=\"button\" class=\"kx-date-picker-trigger\" aria-label=\"Choose launch date\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"launch-date-calendar\">\n      <svg data-lucide=\"calendar\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/></svg>\n    </button>\n    <div id=\"launch-date-calendar\" class=\"kx-date-picker-popover\" hidden></div>\n  </div>\n  <span id=\"launch-date-hint\" class=\"kx-field-hint\">YYYY-MM-DD, between 4 Jan and 30 Jun 2027.</span>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "The trigger opens a non-modal role='dialog' labelled by the month heading. Days live in a role='grid' table with weekday column headers; each day button has a full-date aria-label, today has aria-current='date' and the chosen day aria-selected='true'.",
+    "keyboard": [
+      "Typing in the field always works; the value is checked when the field loses focus or on Enter",
+      "Alt + Down Arrow in the field, or Enter / Space on the calendar button, opens the calendar on the chosen day (or today)",
+      "Arrow keys move by day and week; Home / End go to the start / end of the week",
+      "Page Up / Page Down change month; Shift + Page Up / Down change year",
+      "Enter / Space choose the focused day; Escape closes and returns focus to the calendar button"
+    ],
+    "focus": "Opening moves focus to one day button (roving tabindex); Tab moves between month buttons and the grid. Closing returns focus to the trigger. Out-of-range days stay focusable so the grid is navigable, but can't be chosen.",
+    "aria": [
+      "The month heading is aria-live='polite' so month changes are announced.",
+      "Errors set aria-invalid='true' and are linked to the input with aria-describedby."
+    ]
+  },
+  "do": [
+    "Keep the text field: people often know the date and typing is faster than paging through months.",
+    "Show the format and any range in the hint, before the person gets it wrong.",
+    "Set min / max to the real business rule (e.g. no launch dates in the past)."
+  ],
+  "dont": [
+    "Don't use it for dates far in the past, like a birth date — a plain Input with the format hint is faster than paging back decades.",
+    "Don't use it for date ranges or times; it picks a single day.",
+    "Don't hide the text field and force calendar-only input."
+  ],
+  "recommendedWith": [
+    "input",
+    "stepper",
+    "button"
+  ],
+  "discovery": {
+    "aliases": [
+      "datepicker",
+      "calendar picker",
+      "date field",
+      "date input",
+      "calendar",
+      "day picker"
+    ],
+    "tasks": [
+      "pick a launch date from a calendar",
+      "choose a due date with min and max limits",
+      "type or pick a date"
+    ],
+    "neighbors": [
+      {
+        "id": "input",
+        "choose": "Input type='date' for the browser's own picker with no calendar styling; Date Picker for a consistent calendar with range limits."
+      },
+      {
+        "id": "event-calendar",
+        "choose": "Event Calendar to see what is on which day; Date Picker to enter one date in a form."
+      }
+    ]
+  }
+}

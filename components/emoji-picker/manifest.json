@@ -1,0 +1,137 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "emoji-picker",
+  "name": "Emoji Picker",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": [
+    "emoji",
+    "smiley",
+    "emoticon"
+  ],
+  "summary": "About 300 common emoji in categories, with search by everyday words and full keyboard use. Goes inside a Popover or another panel and says which emoji was chosen.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "input"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.subtle",
+      "color.border.focus",
+      "emoji-picker.width",
+      "emoji-picker.height",
+      "emoji-picker.gap",
+      "emoji-picker.cell",
+      "emoji-picker.emoji.size",
+      "emoji-picker.radius"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/emoji-picker/emoji-picker.css",
+      "type": "css"
+    },
+    {
+      "path": "components/emoji-picker/emoji-picker.js",
+      "type": "script"
+    },
+    {
+      "path": "components/emoji-picker/emoji-data.js",
+      "type": "script"
+    },
+    {
+      "path": "components/emoji-picker/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/emoji-picker/emoji-picker.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "common": {
+      "type": "string",
+      "notes": "data-common: the emoji offered first, separated by spaces. Left out: eight usual reactions."
+    },
+    "label": {
+      "type": "string",
+      "default": "Emoji",
+      "notes": "aria-label or aria-labelledby on the root."
+    }
+  },
+  "events": {
+    "kx-emoji-select": "An emoji was chosen. detail { emoji, name }. Close the panel and use it."
+  },
+  "api": {
+    "initEmojiPickers(root)": "Wire pickers added after load.",
+    "openEmojiPicker(picker)": "Call when its panel opens: clears the search and moves the focus in.",
+    "emojiName(emoji)": "The name of an emoji in the set, or undefined. Use it to label reactions and to check stored text before showing it."
+  },
+  "selectors": {
+    "root": ".kx-emoji-picker",
+    "search": ".kx-emoji-picker-search",
+    "groups": ".kx-emoji-picker-groups",
+    "list": ".kx-emoji-picker-list",
+    "emoji": ".kx-emoji-picker-emoji"
+  },
+  "examples": [
+    {
+      "title": "Emoji Picker",
+      "snippet": "<div class=\"kx-emoji-picker\" data-kx-emoji-picker aria-label=\"Choose an emoji\"></div>"
+    }
+  ],
+  "accessibility": {
+    "role": "A labelled group. Every emoji is a button named in words; each category is a labelled group.",
+    "keyboard": [
+      "Type to search; Enter takes the first match, Arrow Down moves into the emoji",
+      "Arrow keys move through the grid, also across categories; Home and End go to the first and last",
+      "Tab reaches the search, the categories and the emoji, which are one Tab stop"
+    ],
+    "focus": "openEmojiPicker() moves the focus to the search field, or to the first emoji on a touch screen, so the keyboard does not cover them. The host returns the focus when it closes.",
+    "aria": [
+      "How many were found is announced politely."
+    ]
+  },
+  "do": [
+    "Put it in a Popover and close that on kx-emoji-select.",
+    "Offer the few emoji people use most first, with data-common.",
+    "Name the emoji in words wherever it is shown on its own."
+  ],
+  "dont": [
+    "Don't use it to choose icons for an interface; those are Lucide icons.",
+    "Don't show it all the time; a button opens it."
+  ],
+  "recommendedWith": [
+    "popover",
+    "reactions",
+    "textarea"
+  ],
+  "discovery": {
+    "aliases": [
+      "emoji selector",
+      "emoji keyboard",
+      "emoticon picker",
+      "smiley picker",
+      "emoji menu"
+    ],
+    "tasks": [
+      "choose an emoji to react to a comment",
+      "insert an emoji into a message",
+      "search emoji by name"
+    ],
+    "neighbors": [
+      {
+        "id": "reactions",
+        "choose": "Reactions shows who answered with which emoji; Emoji Picker is where a new emoji is chosen."
+      },
+      {
+        "id": "combobox",
+        "choose": "Combobox picks one value from a text list; Emoji Picker is a searchable grid of emoji."
+      }
+    ]
+  }
+}

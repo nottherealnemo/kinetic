@@ -1,0 +1,147 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "description-list",
+  "name": "Description List",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "details",
+    "metadata",
+    "summary",
+    "facts",
+    "record"
+  ],
+  "summary": "The labelled facts of one record: owner, status, dates, totals. Term beside value, stacking when its container is narrow; columns and right-aligned amounts as variants. CSS only.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "badge"
+    ],
+    "tokens": [
+      "color.fg.default",
+      "color.fg.muted",
+      "color.border.default",
+      "color.link",
+      "color.link.hover",
+      "shadow.focus",
+      "description-list.font.size",
+      "description-list.value.font.weight",
+      "description-list.term.width",
+      "description-list.column.gap",
+      "description-list.item.paddingY",
+      "description-list.border.width",
+      "description-list.grid.min",
+      "description-list.grid.gap"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/description-list/description-list.css",
+      "type": "css"
+    },
+    {
+      "path": "components/description-list/description-list.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "layout": {
+      "type": "enum",
+      "values": [
+        "rows",
+        "grid"
+      ],
+      "default": "rows",
+      "notes": "data-layout=\"grid\": term above value, in as many columns as fit."
+    },
+    "align": {
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start",
+      "notes": "data-align=\"end\" for amounts; add data-total to the last .kx-dl-item."
+    },
+    "density": {
+      "type": "enum",
+      "values": [
+        "comfortable",
+        "compact"
+      ],
+      "default": "comfortable"
+    }
+  },
+  "props": {
+    "empty": {
+      "type": "boolean",
+      "default": false,
+      "notes": ".kx-dl-empty on a value with nothing in it, with words such as 'Not set'."
+    }
+  },
+  "selectors": {
+    "root": ".kx-dl",
+    "item": ".kx-dl-item",
+    "term": ".kx-dl-term",
+    "value": ".kx-dl-value",
+    "empty": ".kx-dl-empty",
+    "total": ".kx-dl-item[data-total]"
+  },
+  "examples": [
+    {
+      "title": "Project details",
+      "snippet": "<dl class=\"kx-dl\">\n  <div class=\"kx-dl-item\">\n    <dt class=\"kx-dl-term\">Owner</dt>\n    <dd class=\"kx-dl-value\">Lan Vu</dd>\n  </div>\n  <div class=\"kx-dl-item\">\n    <dt class=\"kx-dl-term\">Status</dt>\n    <dd class=\"kx-dl-value\"><span class=\"kx-badge\" data-tone=\"success\">Live</span></dd>\n  </div>\n  <div class=\"kx-dl-item\">\n    <dt class=\"kx-dl-term\">Domains</dt>\n    <dd class=\"kx-dl-value\">docs.example.com</dd>\n    <dd class=\"kx-dl-value\">help.example.com</dd>\n  </div>\n  <div class=\"kx-dl-item\">\n    <dt class=\"kx-dl-term\">Budget code</dt>\n    <dd class=\"kx-dl-value kx-dl-empty\">Not set</dd>\n  </div>\n</dl>"
+    }
+  ],
+  "accessibility": {
+    "role": "Native <dl> with one <div> per <dt> and its <dd> values, so screen readers read each value with its term.",
+    "keyboard": [
+      "Nothing to operate; links inside values are ordinary Tab stops"
+    ],
+    "focus": "Links in values show the Kinetic focus ring.",
+    "aria": [
+      "Say 'Not set' in words; an empty cell or a dash is read as nothing"
+    ]
+  },
+  "do": [
+    "Keep terms to one to three words.",
+    "Group long records under headings, one list per group.",
+    "Repeat .kx-dl-value for several values of one term."
+  ],
+  "dont": [
+    "Don't use it for many records — use Data Table or List.",
+    "Don't leave a value blank; say 'Not set'.",
+    "Don't use it to lay out form fields — use Field."
+  ],
+  "recommendedWith": [
+    "card",
+    "badge",
+    "tabs"
+  ],
+  "discovery": {
+    "aliases": [
+      "definition list",
+      "key value list",
+      "key value pairs",
+      "property list",
+      "metadata list",
+      "details list",
+      "dl"
+    ],
+    "tasks": [
+      "the details of one record as label and value pairs",
+      "order summary with subtotal, tax and total",
+      "owner, status and dates of a project on its detail view"
+    ],
+    "neighbors": [
+      {
+        "id": "table",
+        "choose": "Data Table for many records with the same columns; Description List for the facts of one record."
+      },
+      {
+        "id": "list",
+        "choose": "List for many similar items; Description List for labelled facts about one."
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "button",
+  "name": "Button",
+  "version": "0.1.1",
+  "category": "actions",
+  "tags": ["action", "cta", "submit", "trigger", "primary", "secondary"],
+  "summary": "Trigger a one-step action: submit a form, open a dialog, run a command.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.action.bg", "color.action.bg.hover", "color.action.bg.pressed", "color.action.fg",
+      "color.accent.bg", "color.accent.bg.hover", "color.accent.bg.pressed", "color.accent.fg",
+      "color.border.default", "color.border.strong", "color.border.focus",
+      "color.fg.default", "color.fg.muted", "color.fg.disabled",
+      "shadow.focus",
+      "button.radius", "button.height.sm", "button.height.md", "button.height.lg",
+      "button.paddingX.sm", "button.paddingX.md", "button.paddingX.lg",
+      "button.font.size", "button.font.weight", "button.gap", "button.transition"
+    ]
+  },
+  "files": [
+    { "path": "components/button/button.css",  "type": "css" },
+    { "path": "components/button/button.html", "type": "example" }
+  ],
+  "variants": {
+    "intent": {
+      "type": "enum",
+      "values": ["primary", "accent", "secondary", "ghost", "danger"],
+      "default": "primary",
+      "notes": "primary is black/white for maximum legibility; accent uses brand orange with contrast-tested foreground."
+    },
+    "size":   { "type": "enum", "values": ["sm", "md", "lg"], "default": "md" }
+  },
+  "props": {
+    "disabled":  { "type": "boolean", "default": false },
+    "loading":   { "type": "boolean", "default": false, "notes": "Shows a spinner, keeps width, sets aria-busy." },
+    "iconStart": { "type": "slot",    "notes": "24×24 at lg, 20×20 at md, 16×16 at sm." },
+    "iconEnd":   { "type": "slot" },
+    "type":      { "type": "enum", "values": ["button", "submit", "reset"], "default": "button" }
+  },
+  "selectors": {
+    "root":    ".kx-btn",
+    "modifier": ".kx-btn[data-intent][data-size]",
+    "states":  ["hover", "focus-visible", "active", "disabled", "aria-busy"]
+  },
+  "examples": [
+    {
+      "title":   "Primary submit",
+      "snippet": "<button class=\"kx-btn\" data-intent=\"primary\" data-size=\"md\" type=\"submit\">Save changes</button>"
+    },
+    {
+      "title":   "Accent with trailing icon",
+      "snippet": "<button class=\"kx-btn\" data-intent=\"accent\" data-size=\"md\">Continue <svg data-lucide=\"arrow-right\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>"
+    },
+    {
+      "title":   "Ghost in a toolbar",
+      "snippet": "<button class=\"kx-btn\" data-intent=\"ghost\" data-size=\"sm\">Cancel</button>"
+    }
+  ],
+  "accessibility": {
+    "role":         "button (native <button>)",
+    "keyboard":     ["Enter/Space activate", "Tab receives focus in document order"],
+    "focus":        "Uses shadow.focus ring, visible in both themes. Never remove the ring.",
+    "contrast":     "primary + accent intents meet WCAG AA at normal text; danger uses status.danger.bg (white text).",
+    "aria": [
+      "aria-busy=true while loading",
+      "Icon-only buttons require aria-label",
+      "aria-disabled instead of disabled when the control must stay focusable"
+    ]
+  },
+  "do": [
+    "Use a single primary action per view.",
+    "Use accent for marketing or onboarding CTAs, not for destructive actions.",
+    "Pair ghost with filled buttons to show hierarchy."
+  ],
+  "dont": [
+    "Don't stack two primary buttons side by side.",
+    "Don't paint text white directly on brand orange — use the accent token pair.",
+    "Don't disable buttons without explaining why; prefer inline validation."
+  ],
+  "recommendedWith": ["input", "card", "dialog", "badge"],
+  "discovery": {
+    "aliases": [
+      "btn",
+      "call to action",
+      "cta",
+      "action button",
+      "submit button",
+      "icon button"
+    ],
+    "tasks": [
+      "let people submit a form",
+      "main call to action on a page",
+      "trigger an action like save or delete"
+    ],
+    "neighbors": [
+      {
+        "id": "dropdown-menu",
+        "choose": "Dropdown Menu when one button should reveal several actions; Button for a single action."
+      }
+    ]
+  }
+}

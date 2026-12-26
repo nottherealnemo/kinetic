@@ -1,0 +1,33 @@
+<section id="chat" style="display:flex; flex-direction:column; height:560px">
+  <div class="kx-conversation">
+    <div class="kx-conversation-log" role="log" aria-live="off" aria-label="Conversation with the assistant" tabindex="0">
+      <div class="kx-conversation-empty">
+        <p class="kx-conversation-title">What would you like to know?</p>
+        <p>I can read the work your role lets you see.</p>
+        <ul class="kx-prompt-suggestions" role="list" aria-label="Suggested questions">
+          <li><button type="button" class="kx-prompt-suggestion" data-prompt="What is late in Marketing?">What is late in Marketing?</button></li>
+          <li><button type="button" class="kx-prompt-suggestion" data-prompt="Summarise my week">Summarise my week</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <form class="kx-prompt-composer">
+    <label class="kx-prompt-composer-label" for="chat-prompt">Ask the assistant</label>
+    <textarea class="kx-prompt-composer-input" id="chat-prompt" rows="2" maxlength="4000" placeholder="Ask about your work"></textarea>
+    <div class="kx-prompt-composer-bar">
+      <span class="kx-prompt-composer-hint" data-keys>Shift + Enter for a new line</span>
+      <button type="submit" class="kx-btn" data-intent="primary" data-size="sm" aria-label="Send"><svg data-lucide="arrow-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+    </div>
+  </form>
+</section>
+<script type="module">
+  import { connectConversation } from "/kinetic/components/conversation/conversation.js";
+  import { createSourceList } from "/kinetic/components/source-card/source-card.js";
+  connectConversation(document.getElementById("chat"), {
+    async respond(prompt, reply, { signal, history }) {
+      reply.thinking("Reading Marketing tasks");
+      for await (const words of answerTo(prompt, history, signal)) reply.append(words); // your script, or later a model
+      reply.attach(createSourceList([{ title: "Launch email", meta: "Marketing, due 14 March", href: "/tasks/12" }]));
+    }
+  });
+</script>

@@ -1,0 +1,161 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "combobox",
+  "name": "Combobox",
+  "version": "0.2.0",
+  "category": "forms",
+  "tags": [
+    "form",
+    "autocomplete",
+    "search",
+    "picker",
+    "typeahead"
+  ],
+  "summary": "Text input that filters a listbox as the user types. Use when the option set is large or free text is also valid.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "field",
+      "window-layers"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.subtle",
+      "color.border.default",
+      "color.border.strong",
+      "color.border.focus",
+      "shadow.focus",
+      "shadow.md",
+      "combobox.radius",
+      "combobox.height",
+      "combobox.paddingX",
+      "combobox.paddingRight",
+      "combobox.font.size",
+      "combobox.border.width",
+      "combobox.menu.maxHeight",
+      "combobox.menu.radius",
+      "combobox.menu.shadow",
+      "combobox.option.paddingY",
+      "combobox.option.paddingX",
+      "color.bg.elevated",
+      "color.border.control"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/combobox/combobox.css",
+      "type": "css"
+    },
+    {
+      "path": "components/combobox/combobox.js",
+      "type": "script"
+    },
+    {
+      "path": "components/combobox/combobox.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "state": {
+      "type": "enum",
+      "values": [
+        "default",
+        "error"
+      ],
+      "default": "default"
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "hint": {
+      "type": "string"
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "allowFreeText": {
+      "type": "boolean",
+      "default": false,
+      "notes": "When false, only listbox values count as valid."
+    }
+  },
+  "selectors": {
+    "root": ".kx-combobox",
+    "input": ".kx-combobox-input",
+    "menu": ".kx-combobox-menu",
+    "option": ".kx-combobox-option",
+    "empty": ".kx-combobox-empty"
+  },
+  "examples": [
+    {
+      "title": "Country picker",
+      "snippet": "<label class=\"kx-field\">\n  <span class=\"kx-field-label\">Country</span>\n  <div class=\"kx-combobox\" data-kx-combobox>\n    <input class=\"kx-combobox-input\" role=\"combobox\" aria-autocomplete=\"list\" aria-expanded=\"false\" aria-controls=\"cb-menu\" placeholder=\"Start typing…\" />\n    <ul id=\"cb-menu\" class=\"kx-combobox-menu\" role=\"listbox\" hidden>\n      <li class=\"kx-combobox-option\" role=\"option\">Vietnam</li>\n      <li class=\"kx-combobox-option\" role=\"option\">Japan</li>\n      <li class=\"kx-combobox-option\" role=\"option\">Germany</li>\n    </ul>\n  </div>\n</label>"
+    }
+  ],
+  "accessibility": {
+    "role": "role=combobox on the input; role=listbox on the menu; role=option on each row. aria-expanded reflects open state; aria-activedescendant points to the highlighted option.",
+    "keyboard": [
+      "Down opens menu and moves highlight down",
+      "Up moves highlight up",
+      "Enter selects the highlighted option",
+      "Escape closes menu and keeps typed text",
+      "Printable characters filter the list"
+    ],
+    "focus": "Focus stays on the input while the menu is open — menu rows are not tab stops."
+  },
+  "do": [
+    "Use for long or unbounded option sets (countries, users, tags).",
+    "Show a clear empty state when nothing matches.",
+    "Persist the typed query after selection so the user sees what matched."
+  ],
+  "dont": [
+    "Don't use for short bounded sets — Select or Radio Group is faster.",
+    "Don't block free text unless the field truly requires a known option."
+  ],
+  "recommendedWith": [
+    "input",
+    "button",
+    "badge"
+  ],
+  "discovery": {
+    "aliases": [
+      "autocomplete",
+      "typeahead",
+      "searchable select",
+      "autosuggest",
+      "search select",
+      "lookup field"
+    ],
+    "tasks": [
+      "type to search a long list and pick one value",
+      "choose an assignee from many people",
+      "searchable dropdown of countries",
+      "find one person or item among hundreds by typing a few letters"
+    ],
+    "neighbors": [
+      {
+        "id": "select",
+        "choose": "Select for a short list of fixed values without typing; Combobox when people need to search a long list."
+      },
+      {
+        "id": "dropdown-menu",
+        "choose": "Dropdown Menu runs actions; Combobox picks a value."
+      },
+      {
+        "id": "tag-input",
+        "choose": "Tag Input keeps several typed values; Combobox picks one from a list."
+      }
+    ]
+  }
+}

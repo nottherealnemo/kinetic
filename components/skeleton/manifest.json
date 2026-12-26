@@ -1,0 +1,76 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "skeleton",
+  "name": "Skeleton",
+  "version": "0.1.0",
+  "category": "feedback",
+  "tags": ["skeleton", "loading", "placeholder", "shimmer", "pending"],
+  "summary": "A grey placeholder in the shape of content that is still loading, so the layout doesn't jump when it arrives.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.muted",
+      "skeleton.radius", "skeleton.text.height", "skeleton.gap", "skeleton.duration"
+    ]
+  },
+  "files": [
+    { "path": "components/skeleton/skeleton.css",  "type": "css" },
+    { "path": "components/skeleton/skeleton.html", "type": "example" }
+  ],
+  "variants": {
+    "shape": { "type": "enum", "values": ["text", "circle", "block"], "default": "text" }
+  },
+  "props": {
+    "width":  { "type": "string", "notes": "Any CSS length. Text skeletons default to 100% of the container." },
+    "height": { "type": "string", "notes": "Any CSS length. Text skeletons default to skeleton.text.height." }
+  },
+  "selectors": {
+    "root":  ".kx-skeleton",
+    "group": ".kx-skeleton-group"
+  },
+  "examples": [
+    {
+      "title":   "Profile row loading",
+      "snippet": "<div aria-busy=\"true\" aria-label=\"Loading profile\">\n  <div style=\"display:flex;gap:12px;align-items:center\">\n    <span class=\"kx-skeleton\" data-shape=\"circle\" style=\"width:40px;height:40px\"></span>\n    <div class=\"kx-skeleton-group\" style=\"flex:1\">\n      <span class=\"kx-skeleton\" style=\"width:40%\"></span>\n      <span class=\"kx-skeleton\"></span>\n    </div>\n  </div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role":   "Skeletons are decorative. Put aria-busy='true' and an aria-label such as 'Loading profile' on the region that is loading, and remove aria-busy when content arrives.",
+    "aria":   ["Don't give individual skeleton shapes a role or label."],
+    "motion": "The pulse stops under prefers-reduced-motion: reduce."
+  },
+  "do": [
+    "Match the shape and size of the real content.",
+    "Swap skeletons for content in one step, not piece by piece."
+  ],
+  "dont": [
+    "Don't show skeletons for loads under ~300ms; they flash.",
+    "Don't use skeletons for actions in progress — use Progress or a button loading state."
+  ],
+  "recommendedWith": ["card", "table", "avatar"],
+  "discovery": {
+    "aliases": [
+      "loading placeholder",
+      "shimmer",
+      "ghost content",
+      "placeholder blocks",
+      "content loader"
+    ],
+    "tasks": [
+      "placeholder shapes while content loads",
+      "grey boxes where text will appear",
+      "loading state for a card"
+    ],
+    "neighbors": [
+      {
+        "id": "progress",
+        "choose": "Progress shows a measurable amount done; Skeleton stands in for content that is loading."
+      },
+      {
+        "id": "empty-state",
+        "choose": "Empty State when loading finished and there is nothing."
+      }
+    ]
+  }
+}

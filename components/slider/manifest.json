@@ -1,0 +1,177 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "slider",
+  "name": "Slider",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": [
+    "slider",
+    "range",
+    "range slider",
+    "min max",
+    "scale",
+    "volume",
+    "price range"
+  ],
+  "summary": "Picks a number, or a min–max range, by dragging along a scale. Built on native range inputs, so arrow keys, touch drag and screen readers work; shows the value as text and stops range thumbs crossing.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.action.bg",
+      "shadow.sm",
+      "shadow.focus",
+      "slider.track.height",
+      "slider.thumb.size",
+      "slider.thumb.size.touch",
+      "slider.hit.height",
+      "slider.thumb.border.width",
+      "slider.radius",
+      "slider.value.font.size",
+      "slider.scale.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/slider/slider.css",
+      "type": "css"
+    },
+    {
+      "path": "components/slider/slider.js",
+      "type": "script"
+    },
+    {
+      "path": "components/slider/slider.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "mode": {
+      "type": "enum",
+      "values": [
+        "single",
+        "range"
+      ],
+      "default": "single",
+      "notes": "data-range with two inputs (data-thumb='min' / 'max') for a min–max range."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "Visible label. Single: <label for>. Range: a group label (aria-labelledby) plus aria-label on each thumb ('Minimum size', 'Maximum size')."
+    },
+    "min": {
+      "type": "number",
+      "default": 0
+    },
+    "max": {
+      "type": "number",
+      "default": 100
+    },
+    "step": {
+      "type": "number",
+      "default": 1
+    },
+    "value": {
+      "type": "number",
+      "notes": "Single value, or value on each of the two inputs for a range."
+    },
+    "prefix": {
+      "type": "string",
+      "notes": "data-prefix, e.g. '$'. Used in the visible and spoken value."
+    },
+    "unit": {
+      "type": "string",
+      "notes": "data-unit, e.g. ' MB' or '%'."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "events": {
+    "kx-slider-change": "On the root after a change is committed (release or key press). detail { value } or { min, max }. Native input events fire while dragging."
+  },
+  "selectors": {
+    "root": ".kx-slider",
+    "control": ".kx-slider-control",
+    "input": ".kx-slider-input",
+    "value": ".kx-slider-value",
+    "scale": ".kx-slider-scale"
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "snippet": "<div class=\"kx-slider\" data-kx-slider data-unit=\" MB\">\n  <div class=\"kx-slider-head\">\n    <label class=\"kx-slider-label\" for=\"max-size\">Largest file</label>\n    <output class=\"kx-slider-value\" for=\"max-size\">50 MB</output>\n  </div>\n  <div class=\"kx-slider-control\">\n    <input class=\"kx-slider-input\" id=\"max-size\" type=\"range\" min=\"0\" max=\"200\" step=\"10\" value=\"50\" />\n  </div>\n  <div class=\"kx-slider-scale\" aria-hidden=\"true\"><span>0 MB</span><span>200 MB</span></div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "Native <input type='range'> (role slider) for each thumb, with aria-valuetext carrying the unit (e.g. '50 MB').",
+    "keyboard": [
+      "Left / Down Arrow and Right / Up Arrow move one step",
+      "Page Up / Page Down move a larger step",
+      "Home / End jump to the minimum / maximum",
+      "In a range, Tab moves from the min thumb to the max thumb"
+    ],
+    "focus": "Each thumb shows the focus ring. The value text updates as you move; it is an <output> so it is read on change.",
+    "aria": [
+      "A range is a role='group' labelled by its visible label; each thumb has its own aria-label.",
+      "Range thumbs keep at least one step apart; the thumb being moved gives way."
+    ]
+  },
+  "do": [
+    "Use it when an approximate value is fine and the range is small and known: size, price, percentage, distance.",
+    "Show the current value as text next to the label.",
+    "Pair it with an Input when people need exact numbers."
+  ],
+  "dont": [
+    "Don't use it for exact entry like a quantity or amount — use Input type='number'.",
+    "Don't use it for more than ~200 steps; it gets fiddly on touch.",
+    "Don't use it for on/off — use Switch."
+  ],
+  "recommendedWith": [
+    "filter-chip",
+    "input",
+    "accordion"
+  ],
+  "discovery": {
+    "aliases": [
+      "range slider",
+      "range input",
+      "price slider",
+      "min max slider",
+      "dual slider",
+      "two-thumb slider",
+      "volume control",
+      "fader"
+    ],
+    "tasks": [
+      "choose a price range",
+      "set a maximum file size by dragging",
+      "pick a percentage",
+      "limit results by distance or size"
+    ],
+    "neighbors": [
+      {
+        "id": "input",
+        "choose": "Input (type='number') for exact values; Slider for an approximate value or range on a known scale."
+      },
+      {
+        "id": "progress",
+        "choose": "Progress only shows how far something has got; Slider is a control people set."
+      },
+      {
+        "id": "select",
+        "choose": "Select for a few named options; Slider for a continuous number."
+      }
+    ]
+  }
+}

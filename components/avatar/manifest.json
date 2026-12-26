@@ -1,0 +1,135 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "avatar",
+  "name": "Avatar",
+  "version": "0.2.0",
+  "category": "data",
+  "tags": [
+    "avatar",
+    "user",
+    "profile",
+    "person",
+    "initials",
+    "member",
+    "people"
+  ],
+  "summary": "A person's photo, or their initials when there is no photo. Groups overlap to show many members compactly.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "avatar.size.sm",
+      "avatar.size.md",
+      "avatar.size.lg",
+      "avatar.font.size.sm",
+      "avatar.font.size.md",
+      "avatar.font.size.lg",
+      "avatar.font.weight",
+      "avatar.radius",
+      "avatar.ring.width",
+      "avatar.group.overlap"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/avatar/avatar.css",
+      "type": "css"
+    },
+    {
+      "path": "components/avatar/avatar.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "shape": {
+      "type": "enum",
+      "values": [
+        "circle",
+        "square"
+      ],
+      "default": "circle"
+    }
+  },
+  "props": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "notes": "Used for alt text / aria-label and to derive initials."
+    },
+    "src": {
+      "type": "string",
+      "notes": "Photo URL. Omit to show initials."
+    },
+    "initials": {
+      "type": "string",
+      "notes": "One letter, normally the first letter of the display name. Supply the full accessible name separately."
+    }
+  },
+  "selectors": {
+    "root": ".kx-avatar",
+    "image": ".kx-avatar img",
+    "group": ".kx-avatar-group"
+  },
+  "examples": [
+    {
+      "title": "Photo and initials",
+      "snippet": "<span class=\"kx-avatar\"><img src=\"/ada.jpg\" alt=\"Ada Lovelace\" /></span>\n<span class=\"kx-avatar\" role=\"img\" aria-label=\"Grace Hopper\">G</span>"
+    },
+    {
+      "title": "Member stack",
+      "snippet": "<div class=\"kx-avatar-group\" role=\"group\" aria-label=\"Project members\">\n  <span class=\"kx-avatar\" data-size=\"sm\" role=\"img\" aria-label=\"Ada Lovelace\">A</span>\n  <span class=\"kx-avatar\" data-size=\"sm\" role=\"img\" aria-label=\"Grace Hopper\">G</span>\n  <span class=\"kx-avatar\" data-size=\"sm\" role=\"img\" aria-label=\"4 more members\">+4</span>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "Photo avatars use <img alt='Full name'>. Initials avatars use role='img' with aria-label='Full name' so the initials aren't read letter by letter.",
+    "aria": [
+      "If the person's name is already visible next to the avatar, make the avatar decorative (alt='' or aria-hidden='true').",
+      "Label the overflow chip with the real count, e.g. '4 more members'."
+    ]
+  },
+  "do": [
+    "Show the person's name nearby, or give the avatar an accessible name.",
+    "Cap a group at three to five avatars and summarise the rest with a +N chip."
+  ],
+  "dont": [
+    "Don't use an avatar as the only way to identify someone in a list.",
+    "Don't mix sizes inside one group."
+  ],
+  "recommendedWith": [
+    "table",
+    "card",
+    "badge"
+  ],
+  "discovery": {
+    "aliases": [
+      "profile picture",
+      "user photo",
+      "initials",
+      "avatar group",
+      "user icon"
+    ],
+    "tasks": [
+      "show who owns a project",
+      "show a person's picture or initials",
+      "stack of team member faces"
+    ],
+    "neighbors": [
+      {
+        "id": "badge",
+        "choose": "Badge labels a status or count; Avatar represents a person."
+      }
+    ]
+  }
+}

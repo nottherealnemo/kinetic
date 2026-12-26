@@ -1,0 +1,129 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "image-viewer",
+  "name": "Image Viewer",
+  "version": "0.1.0",
+  "category": "overlays",
+  "tags": [
+    "image",
+    "photo",
+    "gallery",
+    "zoom",
+    "fullscreen"
+  ],
+  "summary": "Opens images over the whole window, one at a time, with previous and next, actual size and download.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "attachment",
+      "window-layers"
+    ],
+    "tokens": [
+      "image-viewer.background",
+      "image-viewer.color",
+      "image-viewer.padding",
+      "image-viewer.control",
+      "image-viewer.radius",
+      "image-viewer.control.background",
+      "image-viewer.control.hover"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/image-viewer/image-viewer.css",
+      "type": "css"
+    },
+    {
+      "path": "components/image-viewer/image-viewer.js",
+      "type": "script"
+    },
+    {
+      "path": "components/image-viewer/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/image-viewer/image-viewer.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "href": {
+      "type": "string",
+      "required": true,
+      "notes": "On the link around the thumbnail: the full-size image. Works without JavaScript."
+    },
+    "alt": {
+      "type": "string",
+      "required": true,
+      "notes": "On the thumbnail; the large image gets it too."
+    },
+    "name": {
+      "type": "string",
+      "notes": "data-name on the link: the file name, for the caption and the download."
+    }
+  },
+  "api": {
+    "initImageViewers(root)": "Wire groups added after load.",
+    "openImageViewer(images, index, opener)": "Open from code. images = [{ src, alt, name }]; the opener gets the focus back."
+  },
+  "selectors": {
+    "group": "[data-kx-image-viewer]",
+    "dialog": ".kx-image-viewer"
+  },
+  "examples": [
+    {
+      "title": "Two images",
+      "snippet": "<ul class=\"kx-attachments\" data-kx-image-viewer aria-label=\"Images\">\n  <li class=\"kx-attachment\" data-kind=\"image\"><a class=\"kx-attachment-image\" href=\"lamp.webp\" data-name=\"lamp.webp\"><img src=\"lamp.webp\" alt=\"Desk lamp\" width=\"240\" height=\"180\" /></a></li>\n  <li class=\"kx-attachment\" data-kind=\"image\"><a class=\"kx-attachment-image\" href=\"tray.webp\" data-name=\"tray.webp\"><img src=\"tray.webp\" alt=\"Contour tray\" width=\"240\" height=\"180\" /></a></li>\n</ul>"
+    }
+  ],
+  "accessibility": {
+    "role": "A modal dialog named “Image”. The caption, with its place in the row, is announced when the image changes.",
+    "keyboard": [
+      "Left and Right Arrow show the previous and next image, Home and End the first and last",
+      "At actual size the arrow keys scroll instead",
+      "Escape closes it",
+      "Tab stays inside"
+    ],
+    "focus": "Opens on Close; closing gives the focus back to the image it was opened from.",
+    "aria": [
+      "Actual size is a toggle button (aria-pressed), and disabled when the image already shows at full size."
+    ]
+  },
+  "do": [
+    "Wrap each thumbnail in a link to the large image.",
+    "Write alt text that says what the image shows."
+  ],
+  "dont": [
+    "Don't use it for a message or a form; that is Dialog.",
+    "Don't pass it SVG files people uploaded."
+  ],
+  "recommendedWith": [
+    "attachment"
+  ],
+  "discovery": {
+    "aliases": [
+      "photo viewer",
+      "image lightbox",
+      "picture viewer",
+      "gallery viewer",
+      "fullscreen image",
+      "image zoom"
+    ],
+    "tasks": [
+      "open a photo large when its thumbnail is clicked",
+      "step through screenshots full screen",
+      "zoom into a picture"
+    ],
+    "neighbors": [
+      {
+        "id": "dialog",
+        "choose": "Dialog holds a message or a form that needs an answer; Image Viewer only shows pictures large."
+      },
+      {
+        "id": "attachment",
+        "choose": "Attachment is the thumbnail in the message; Image Viewer is what opens when it is pressed."
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "number-input",
+  "name": "Number Input",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": [
+    "form",
+    "number",
+    "quantity",
+    "increment",
+    "decrement",
+    "spinner",
+    "plus minus"
+  ],
+  "summary": "An exact number with minus and plus buttons around a native number input. Hold a button to repeat; buttons stop at the minimum and maximum, and Field explains a number typed out of range.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "field",
+      "input"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.strong",
+      "color.border.focus",
+      "color.status.danger.bg",
+      "shadow.focus",
+      "color.bg.subtle",
+      "color.fg.muted",
+      "number-input.height",
+      "number-input.height.touch",
+      "number-input.maxWidth",
+      "number-input.radius",
+      "number-input.border.width",
+      "number-input.step.width",
+      "number-input.icon.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/number-input/number-input.css",
+      "type": "css"
+    },
+    {
+      "path": "components/number-input/number-input.js",
+      "type": "script"
+    },
+    {
+      "path": "components/number-input/number-input.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "min": {
+      "type": "number",
+      "notes": "On the input. The − button stops there."
+    },
+    "max": {
+      "type": "number",
+      "notes": "On the input. The + button stops there."
+    },
+    "step": {
+      "type": "number",
+      "default": 1,
+      "notes": "On the input. A number, not 'any'."
+    },
+    "stepLabels": {
+      "type": "string",
+      "required": true,
+      "notes": "aria-label on each button, naming the thing: 'Fewer seats' / 'More seats'."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "notes": "On the input; the buttons follow."
+    }
+  },
+  "events": {
+    "input / change": "The input's own events. Each step fires input; change fires when a press or hold ends."
+  },
+  "selectors": {
+    "root": ".kx-number-input",
+    "input": ".kx-number-input > .kx-input",
+    "step": ".kx-number-input-step",
+    "status": ".kx-number-input-status"
+  },
+  "examples": [
+    {
+      "title": "Seats with limits",
+      "snippet": "<div class=\"kx-field\" data-validate data-error-required=\"Enter how many seats.\" data-error-range=\"Choose 1 to 8 seats.\">\n  <label class=\"kx-field-label\" for=\"seats\">Seats</label>\n  <div class=\"kx-number-input\" data-kx-number-input>\n    <button type=\"button\" class=\"kx-number-input-step\" data-step=\"down\" aria-label=\"Fewer seats\"><svg data-lucide=\"minus\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14\"/></svg></button>\n    <input class=\"kx-input\" id=\"seats\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"8\" step=\"1\" value=\"2\" required />\n    <button type=\"button\" class=\"kx-number-input-step\" data-step=\"up\" aria-label=\"More seats\"><svg data-lucide=\"plus\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></button>\n  </div>\n  <span class=\"kx-field-hint\">Up to 8 per booking.</span>\n  <span class=\"kx-field-error\" hidden></span>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "Native <input type='number'> (role spinbutton) with its Field label.",
+    "keyboard": [
+      "Up / Down Arrow change the value by one step",
+      "Type a number directly",
+      "Tab goes straight to the input; the buttons are for pointer and touch, as the arrow keys do the same"
+    ],
+    "aria": [
+      "Each button has its own aria-label",
+      "At a limit the button is aria-disabled, not disabled, so focus is never lost",
+      "The new value is announced in a polite status after a button press"
+    ],
+    "focus": "The whole box shows the ring while the input has focus.",
+    "touch": "On coarse pointers the buttons are 44 x 44px."
+  },
+  "do": [
+    "Use it for small exact counts: seats, copies, rooms.",
+    "Set min and max, and say the limit in the hint.",
+    "Give data-error-range a sentence that names both limits."
+  ],
+  "dont": [
+    "Don't use it for codes, phone numbers or years; use Input with inputmode='numeric'.",
+    "Don't use it for large or approximate numbers; use Input or Slider.",
+    "Don't use icon-only buttons without an aria-label."
+  ],
+  "recommendedWith": [
+    "field",
+    "select"
+  ],
+  "discovery": {
+    "aliases": [
+      "quantity input",
+      "quantity stepper",
+      "number stepper",
+      "numeric stepper",
+      "spin button",
+      "spinbutton",
+      "increment decrement input",
+      "plus minus input"
+    ],
+    "tasks": [
+      "pick how many seats or tickets to book with plus and minus buttons",
+      "change the quantity of an item in a cart",
+      "increase or decrease a small number",
+      "number of guests or rooms"
+    ],
+    "neighbors": [
+      {
+        "id": "slider",
+        "choose": "Slider picks an approximate value by dragging along a scale; Number Input sets an exact small count."
+      },
+      {
+        "id": "input",
+        "choose": "Input takes any one line of text; Number Input adds plus and minus buttons and limits for a count."
+      },
+      {
+        "id": "stepper",
+        "choose": "Stepper shows progress through the steps of a flow; Number Input changes a quantity."
+      }
+    ]
+  }
+}

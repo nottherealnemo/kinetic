@@ -1,0 +1,184 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "file-upload",
+  "name": "File Upload",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": [
+    "file",
+    "upload",
+    "attachment",
+    "dropzone",
+    "drag",
+    "drop",
+    "import",
+    "logo",
+    "image"
+  ],
+  "summary": "A drop zone around a native file input that checks type, size and count before anything is sent, then lists each file with its own progress, success or error and a Retry.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "progress",
+      "button"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.strong",
+      "color.border.focus",
+      "color.link",
+      "color.status.danger.bg",
+      "color.status.success.bg",
+      "shadow.focus",
+      "file-upload.dropzone.paddingY",
+      "file-upload.dropzone.paddingX",
+      "file-upload.dropzone.radius",
+      "file-upload.dropzone.border.width",
+      "file-upload.gap",
+      "file-upload.title.font.size",
+      "file-upload.title.font.weight",
+      "file-upload.hint.font.size",
+      "file-upload.item.paddingY",
+      "file-upload.item.paddingX",
+      "file-upload.item.radius",
+      "file-upload.item.gap",
+      "file-upload.item.font.size",
+      "file-upload.border.width"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/file-upload/file-upload.css",
+      "type": "css"
+    },
+    {
+      "path": "components/file-upload/file-upload.js",
+      "type": "script"
+    },
+    {
+      "path": "components/file-upload/file-upload.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "multiple": {
+      "type": "enum",
+      "values": [
+        "single",
+        "multiple"
+      ],
+      "default": "multiple",
+      "notes": "Add the multiple attribute to the input for several files. A single-file upload replaces its file when a new one is chosen."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "Visible label (kx-field-label) referenced by the input's aria-labelledby."
+    },
+    "accept": {
+      "type": "string",
+      "notes": "Native accept attribute: extensions (.pdf) or MIME types (image/*). Also enforced on drop, where browsers don't."
+    },
+    "maxSize": {
+      "type": "number",
+      "notes": "data-max-size on the root, in bytes. Larger files are refused with a message."
+    },
+    "maxFiles": {
+      "type": "number",
+      "notes": "data-max-files on the root. Extra files are refused with a message."
+    },
+    "hint": {
+      "type": "string",
+      "required": true,
+      "notes": "State the accepted types, size and count up front."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "notes": "Native disabled on the input; the zone dims and ignores drops."
+    }
+  },
+  "events": {
+    "kx-files-added": "Accepted files were added. detail.entries = [{ file, item }]. Upload each file and call setFileProgress(item, percent) then setFileStatus(item, 'done' | 'error', message).",
+    "kx-file-removed": "A file was removed from the list. detail.file. Cancel its upload if one is running.",
+    "kx-file-retry": "Retry was pressed on a failed file. detail = { file, item }. Upload it again."
+  },
+  "api": {
+    "setFileProgress(item, percent)": "Show upload progress (0–100) for one list item.",
+    "setFileStatus(item, status, message?)": "Mark one item 'done' or 'error'. Errors show the message and a Retry button.",
+    "getFiles(root)": "The File objects currently listed."
+  },
+  "selectors": {
+    "root": ".kx-file-upload",
+    "dropzone": ".kx-file-upload-dropzone",
+    "input": ".kx-file-upload-input",
+    "error": ".kx-file-upload-error",
+    "list": ".kx-file-upload-list",
+    "item": ".kx-file-upload-item",
+    "status": ".kx-file-upload-item[data-status]"
+  },
+  "examples": [
+    {
+      "title": "Brand assets, three files max",
+      "snippet": "<div class=\"kx-file-upload\" data-kx-file-upload data-max-size=\"5242880\" data-max-files=\"3\">\n  <span class=\"kx-field-label\" id=\"brand-files-label\">Brand assets</span>\n  <label class=\"kx-file-upload-dropzone\">\n    <input id=\"brand-files\" class=\"kx-file-upload-input\" type=\"file\" multiple accept=\".png,.jpg,.jpeg,.svg,.pdf\" aria-labelledby=\"brand-files-label brand-files-title\" aria-describedby=\"brand-files-hint\" />\n    <span class=\"kx-file-upload-icon\" aria-hidden=\"true\">\n      <svg data-lucide=\"upload\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/></svg>\n    </span>\n    <span class=\"kx-file-upload-title\" id=\"brand-files-title\">Drop files here or <span class=\"kx-file-upload-browse\">browse</span></span>\n    <span class=\"kx-file-upload-hint\" id=\"brand-files-hint\">PNG, JPG, SVG or PDF · up to 5 MB each · 3 files max</span>\n  </label>\n  <p class=\"kx-file-upload-error\" role=\"alert\" hidden></p>\n  <ul class=\"kx-file-upload-list\" aria-label=\"Selected files\"></ul>\n  <p class=\"kx-file-upload-status\" aria-live=\"polite\"></p>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "A real <input type='file'> fills the drop zone, so clicking, keyboard activation and screen-reader file pickers all work without custom code. The list is a labelled <ul>; each progress bar is a role='progressbar' named by its file name.",
+    "keyboard": [
+      "Tab to the drop zone and press Enter or Space to open the file picker",
+      "Each file's Remove (and Retry, after a failure) is a normal button in tab order",
+      "After Remove, focus moves to the next file's Remove button, or back to the drop zone when the list is empty"
+    ],
+    "focus": "The whole drop zone shows the focus ring while its input has focus.",
+    "aria": [
+      "Refused files are explained in a role='alert' message right under the zone.",
+      "Added, uploaded, failed and removed files are announced through a polite live region.",
+      "Remove and Retry buttons include the file name in their aria-label."
+    ]
+  },
+  "do": [
+    "Say the accepted types, size and count in the hint before anyone picks a file.",
+    "Upload each file as soon as it's added and show its own progress; let people keep working.",
+    "Offer Retry on a failed file instead of making people pick it again."
+  ],
+  "dont": [
+    "Don't rely on the check here alone — validate type and size on the server too.",
+    "Don't use it for one short piece of text people could paste; use Textarea.",
+    "Don't hide the browse option; drag and drop isn't available to everyone."
+  ],
+  "recommendedWith": [
+    "progress",
+    "button",
+    "stepper"
+  ],
+  "discovery": {
+    "aliases": [
+      "file input",
+      "dropzone",
+      "drag and drop upload",
+      "attachment field",
+      "uploader",
+      "file picker"
+    ],
+    "tasks": [
+      "upload a company logo with progress",
+      "attach files to a form",
+      "drag files to upload them"
+    ],
+    "neighbors": [
+      {
+        "id": "progress",
+        "choose": "Progress only shows how far something got; File Upload picks files and shows progress per file."
+      }
+    ]
+  }
+}

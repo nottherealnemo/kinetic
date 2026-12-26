@@ -1,0 +1,204 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "input-group",
+  "name": "Input Group",
+  "version": "0.1.1",
+  "category": "forms",
+  "tags": [
+    "form",
+    "input",
+    "addon",
+    "prefix",
+    "suffix",
+    "inline button",
+    "password",
+    "copy",
+    "search"
+  ],
+  "summary": "One bordered box that joins a text input with fixed text (https://, $, kg) and inline buttons (Show, Copy, Clear, Search), or several inputs that make one value (a price range).",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "field",
+      "input",
+      "button"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.border.default",
+      "color.border.strong",
+      "color.border.focus",
+      "color.status.danger.bg",
+      "shadow.focus",
+      "input-group.radius",
+      "input-group.border.width",
+      "input-group.font.size",
+      "input-group.height.sm",
+      "input-group.height.md",
+      "input-group.height.lg",
+      "input-group.height.touch",
+      "input-group.addon.paddingX",
+      "input-group.addon.maxWidth",
+      "input-group.action.minWidth",
+      "input-group.action.inset"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/input-group/input-group.css",
+      "type": "css"
+    },
+    {
+      "path": "components/input-group/input-group.js",
+      "type": "script"
+    },
+    {
+      "path": "components/input-group/input-group.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "notes": "data-size on .kx-input-group. On touch screens every size is at least 44px tall."
+    },
+    "addon": {
+      "type": "enum",
+      "values": [
+        "panel",
+        "inline"
+      ],
+      "default": "panel",
+      "notes": "data-inline on an addon drops its tinted panel (\"$ 0.00\")."
+    }
+  },
+  "props": {
+    "addons": {
+      "type": "array",
+      "notes": ".kx-input-group-addon before or after an input. Text is announced with the input (aria-describedby); aria-hidden addons are skipped. Long text is cut with an ellipsis at 35% of the width."
+    },
+    "actions": {
+      "type": "array",
+      "notes": "button.kx-btn.kx-input-group-action. data-kx-action=\"clear\" | \"reveal\" | \"copy\" are built in; any other button is yours (submit a search)."
+    },
+    "inputs": {
+      "type": "array",
+      "required": true,
+      "notes": "One input.kx-input, or several for one value. Several inputs make role=\"group\"; give each its own aria-label (\"Minimum price\")."
+    }
+  },
+  "events": {
+    "kx-input-group-action": "On the group after a built-in action. detail { action: 'clear' | 'reveal' | 'copy', input, ok? }."
+  },
+  "selectors": {
+    "root": ".kx-input-group",
+    "addon": ".kx-input-group-addon",
+    "input": ".kx-input-group > .kx-input",
+    "separator": ".kx-input-group-separator",
+    "action": ".kx-input-group-action",
+    "status": ".kx-input-group-status"
+  },
+  "examples": [
+    {
+      "title": "Prefix and suffix text",
+      "snippet": "<div class=\"kx-field\">\n  <label class=\"kx-field-label\" for=\"domain\">Workspace address</label>\n  <div class=\"kx-input-group\" data-kx-input-group>\n    <span class=\"kx-input-group-addon\">https://</span>\n    <input class=\"kx-input\" id=\"domain\" />\n    <span class=\"kx-input-group-addon\">.kinetic.app</span>\n  </div>\n</div>"
+    },
+    {
+      "title": "Password with Show / Hide",
+      "snippet": "<div class=\"kx-field\">\n  <label class=\"kx-field-label\" for=\"pw\">Password</label>\n  <div class=\"kx-input-group\" data-kx-input-group>\n    <input class=\"kx-input\" id=\"pw\" type=\"password\" autocomplete=\"current-password\" />\n    <button class=\"kx-btn kx-input-group-action\" data-intent=\"ghost\" data-size=\"sm\" data-kx-action=\"reveal\">Show</button>\n  </div>\n</div>"
+    },
+    {
+      "title": "Search with Clear and a submit button",
+      "snippet": "<form role=\"search\" class=\"kx-field\">\n  <label class=\"kx-field-label\" for=\"q\">Search files</label>\n  <div class=\"kx-input-group\" data-kx-input-group>\n    <input class=\"kx-input\" id=\"q\" type=\"text\" />\n    <button class=\"kx-btn kx-input-group-action\" data-intent=\"ghost\" data-size=\"sm\" data-kx-action=\"clear\" aria-label=\"Clear search\"><svg data-lucide=\"x\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button>\n    <button class=\"kx-btn kx-input-group-action\" data-intent=\"primary\" data-size=\"sm\" type=\"submit\">Search</button>\n  </div>\n</form>"
+    },
+    {
+      "title": "Read-only link with Copy",
+      "snippet": "<div class=\"kx-field\">\n  <label class=\"kx-field-label\" for=\"invite\">Invite link</label>\n  <div class=\"kx-input-group\" data-kx-input-group>\n    <input class=\"kx-input\" id=\"invite\" readonly value=\"https://kinetic.app/join/7Hq2\" />\n    <button class=\"kx-btn kx-input-group-action\" data-intent=\"secondary\" data-size=\"sm\" data-kx-action=\"copy\">Copy</button>\n  </div>\n</div>"
+    },
+    {
+      "title": "Two inputs, one value (price range)",
+      "snippet": "<div class=\"kx-field\">\n  <span class=\"kx-field-label\">Price range</span>\n  <div class=\"kx-input-group\" data-kx-input-group>\n    <span class=\"kx-input-group-addon\" data-inline>$</span>\n    <input class=\"kx-input\" inputmode=\"numeric\" aria-label=\"Minimum price\" />\n    <span class=\"kx-input-group-separator\" aria-hidden=\"true\">to</span>\n    <input class=\"kx-input\" inputmode=\"numeric\" aria-label=\"Maximum price\" />\n  </div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "A plain wrapper for one input; role=\"group\" labelled by the Field label when it holds several inputs.",
+    "aria": [
+      "Addon text joins the input's aria-describedby, so \"https://\" or \"USD\" is heard with the field",
+      "Built-in buttons get aria-controls pointing at their input; an icon-only Clear gets aria-label=\"Clear\" unless you set a better one",
+      "Copy, Show / Hide and Clear are announced in a polite status region"
+    ],
+    "keyboard": [
+      "Tab moves from the input to each inline button in order",
+      "Escape clears the input when it has a Clear button and text",
+      "Enter / Space activate an inline button; focus stays where the person expects (Clear returns it to the input)"
+    ],
+    "focus": "The group's ring follows the text box; inline buttons draw their own inset ring.",
+    "touch": "On coarse pointers inline buttons fill the box: at least 44px tall (icon buttons 44 x 44px). Each addon is capped at 35% of the box, padding included, so long fixed text is cut with an ellipsis (still announced in full) and the input keeps room to type."
+  },
+  "do": [
+    "Use addons for text that is always part of the value's format (https://, @, $, kg) so people don't type it.",
+    "Use an inline action when it only acts on this input (Show, Copy, Clear, Apply).",
+    "Give each input in a grouped value its own aria-label."
+  ],
+  "dont": [
+    "Don't put the field's label or help text in an addon; use Field for those.",
+    "Don't use Input Group to collect several separate values as tags; that's Tag Input.",
+    "Don't add more than two inline buttons; move other actions next to the field."
+  ],
+  "recommendedWith": [
+    "field",
+    "input",
+    "button"
+  ],
+  "discovery": {
+    "aliases": [
+      "input addon",
+      "input adornment",
+      "input with prefix",
+      "input with suffix",
+      "input with button",
+      "prepend append input",
+      "password reveal",
+      "copy field",
+      "affix input"
+    ],
+    "tasks": [
+      "text input with fixed text before it like https:// or a currency sign",
+      "password field with a show and hide button",
+      "read-only link with a copy button",
+      "search box with a clear button and a search button inside it",
+      "two inputs joined into one control like a minimum and maximum price",
+      "unit after a number like kg or px",
+      "min and max inputs for a price range",
+      "amount with a currency or dollar sign"
+    ],
+    "neighbors": [
+      {
+        "id": "input",
+        "choose": "Input is a plain text box; Input Group adds fixed text or inline buttons to it."
+      },
+      {
+        "id": "field",
+        "choose": "Field gives the label, help and error; Input Group is the control inside it when the input needs addons or buttons."
+      },
+      {
+        "id": "tag-input",
+        "choose": "Tag Input collects several values as removable tags; Input Group holds one value (or one range) with addons."
+      },
+      {
+        "id": "slider",
+        "choose": "Slider picks a number or range by dragging; Input Group lets people type exact minimum and maximum values."
+      }
+    ]
+  }
+}

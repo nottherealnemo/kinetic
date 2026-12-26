@@ -1,0 +1,156 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "code-input",
+  "name": "Code Input",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": [
+    "form",
+    "otp",
+    "verification code",
+    "one-time code",
+    "2fa",
+    "pin",
+    "passcode"
+  ],
+  "summary": "A short fixed-length code (one-time code, PIN, invite code) shown as one cell per character. It is a single input underneath, so paste, SMS autofill, labels and validation work.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "field"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.strong",
+      "color.border.focus",
+      "color.status.danger.bg",
+      "shadow.focus",
+      "code-input.cell.size",
+      "code-input.cell.size.touch",
+      "code-input.gap",
+      "code-input.group.gap",
+      "code-input.radius",
+      "code-input.border.width",
+      "code-input.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/code-input/code-input.css",
+      "type": "css"
+    },
+    {
+      "path": "components/code-input/code-input.js",
+      "type": "script"
+    },
+    {
+      "path": "components/code-input/code-input.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "kind": {
+      "type": "enum",
+      "values": [
+        "numeric",
+        "alphanumeric"
+      ],
+      "default": "numeric",
+      "notes": "data-kind on the root. alphanumeric also takes A–Z and upper-cases them."
+    }
+  },
+  "props": {
+    "length": {
+      "type": "number",
+      "required": true,
+      "notes": "maxlength on the input; one cell per character. Add a matching pattern ([0-9]{6}) so Field can check it."
+    },
+    "group": {
+      "type": "number",
+      "notes": "data-group='3' puts a wider space after every third cell."
+    },
+    "autocomplete": {
+      "type": "string",
+      "notes": "'one-time-code' for a texted or emailed code, so phones offer to fill it."
+    }
+  },
+  "events": {
+    "kx-code-complete": "On the root when the last cell is filled. detail { value }. Nothing is submitted for you."
+  },
+  "selectors": {
+    "root": ".kx-code-input",
+    "input": ".kx-code-input-field",
+    "cells": ".kx-code-input-cells",
+    "cell": ".kx-code-input-cell"
+  },
+  "examples": [
+    {
+      "title": "Six-digit verification code",
+      "snippet": "<div class=\"kx-field\" data-validate data-error-required=\"Enter the 6-digit code.\" data-error-pattern=\"The code has 6 digits.\">\n  <label class=\"kx-field-label\" for=\"otp\">Verification code</label>\n  <div class=\"kx-code-input\" data-kx-code-input data-group=\"3\">\n    <input class=\"kx-code-input-field\" id=\"otp\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" pattern=\"[0-9]{6}\" required />\n  </div>\n  <span class=\"kx-field-hint\">We sent it to sam@company.com.</span>\n  <span class=\"kx-field-error\" hidden></span>\n</div>"
+    },
+    {
+      "title": "Invite code with letters",
+      "snippet": "<div class=\"kx-field\">\n  <label class=\"kx-field-label\" for=\"invite\">Invite code</label>\n  <div class=\"kx-code-input\" data-kx-code-input data-kind=\"alphanumeric\">\n    <input class=\"kx-code-input-field\" id=\"invite\" type=\"text\" autocapitalize=\"characters\" autocomplete=\"off\" maxlength=\"5\" pattern=\"[A-Z0-9]{5}\" />\n  </div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "One native text input with its Field label; the cells are aria-hidden drawings of its value.",
+    "keyboard": [
+      "Type to fill the cells in order; Backspace deletes",
+      "Left / Right Arrow, Home and End move between cells; typing on a filled cell replaces it",
+      "Paste fills every cell; spaces and dashes are dropped"
+    ],
+    "aria": [
+      "Hint and error are linked by Field with aria-describedby"
+    ],
+    "focus": "The current cell shows the ring and a caret.",
+    "touch": "Cells are 44px tall on coarse pointers and share the width on narrow phones."
+  },
+  "do": [
+    "Say where the code was sent in the hint, and offer a way to send it again.",
+    "Use inputmode='numeric' for digit-only codes.",
+    "Set pattern and data-error-pattern so a short code is explained."
+  ],
+  "dont": [
+    "Don't build it from one input per character; paste, autofill and screen readers break.",
+    "Don't use it for passwords or codes of unknown length; use Input.",
+    "Don't clear a wrong code for the person; show the error and let them edit it."
+  ],
+  "recommendedWith": [
+    "field",
+    "button",
+    "alert"
+  ],
+  "discovery": {
+    "aliases": [
+      "otp input",
+      "otp",
+      "one-time code input",
+      "pin input",
+      "verification code input",
+      "passcode input",
+      "2fa code",
+      "authenticator code"
+    ],
+    "tasks": [
+      "enter a 6-digit code sent by SMS",
+      "type a verification code sent by email",
+      "confirm a sign-in with a code from an authenticator",
+      "enter a PIN with one box per digit"
+    ],
+    "neighbors": [
+      {
+        "id": "input",
+        "choose": "Input takes text of any length; Code Input is for a code with a known, short number of characters."
+      },
+      {
+        "id": "input-group",
+        "choose": "Input Group adds fixed text or buttons to a text box; Code Input splits one short code into cells."
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+<button class="kx-btn" data-intent="primary"
+        data-toast-title="Changes saved"
+        data-toast-body="Your profile is up to date."
+        data-toast-tone="success">Save</button>
+
+<script type="module">
+  import { showToast } from "/components/toast/toast.js";
+  showToast({ title: "Export ready", body: "report.csv has finished downloading.", tone: "info" });
+</script>

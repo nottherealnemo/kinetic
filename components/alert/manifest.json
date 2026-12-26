@@ -1,0 +1,92 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "alert",
+  "name": "Alert",
+  "version": "0.1.1",
+  "category": "feedback",
+  "tags": ["feedback", "notice", "banner", "notification", "inline"],
+  "summary": "Inline, non-blocking message that explains the result of an action or a system state.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default", "color.bg.subtle", "color.bg.muted", "color.fg.default", "color.fg.muted",
+      "color.border.default",
+      "color.status.success.bg", "color.status.success.fg",
+      "color.status.warning.bg", "color.status.warning.fg", "color.status.warning.text",
+      "color.status.danger.bg",  "color.status.danger.fg",  "color.status.danger.text",
+      "color.status.info.bg",    "color.status.info.fg",    "color.status.info.text",
+      "alert.radius", "alert.paddingY", "alert.paddingX", "alert.gap", "alert.border.width"
+    ]
+  },
+  "files": [
+    { "path": "components/alert/alert.css",  "type": "css" },
+    { "path": "components/alert/alert.html", "type": "example" }
+  ],
+  "variants": {
+    "tone": { "type": "enum", "values": ["info", "success", "warning", "danger"], "default": "info" }
+  },
+  "props": {
+    "title":       { "type": "string" },
+    "dismissible": { "type": "boolean", "default": false }
+  },
+  "selectors": {
+    "root":    ".kx-alert",
+    "title":   ".kx-alert-title",
+    "body":    ".kx-alert-body",
+    "close":   ".kx-alert-close"
+  },
+  "examples": [
+    {
+      "title":   "Saved confirmation",
+      "snippet": "<div class=\"kx-alert\" data-tone=\"success\" role=\"status\" aria-live=\"polite\">\n  <div><h3 class=\"kx-alert-title\">Saved</h3>\n  <p class=\"kx-alert-body\">Your settings have been updated.</p></div>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role":     "Use role=\"status\" + aria-live=\"polite\" for passive confirmations; role=\"alert\" for errors that interrupt.",
+    "focus":    "Alerts are not interactive by default. A dismiss button, when present, has an aria-label."
+  },
+  "do": [
+    "Keep the message to one line of context + one line of action.",
+    "Use tone to mirror the status word (success, warning, danger, info).",
+    "Dismiss alerts the user has acknowledged."
+  ],
+  "dont": [
+    "Don't use alerts for blocking tasks — use Dialog.",
+    "Don't rely on color alone; always include the tone's word.",
+    "Don't fire a toast for persistent state — use an inline Alert."
+  ],
+  "recommendedWith": ["button", "card"],
+  "discovery": {
+    "aliases": [
+      "banner",
+      "callout",
+      "notice",
+      "inline message",
+      "message box",
+      "status message",
+      "inline warning"
+    ],
+    "tasks": [
+      "show an error message above a form",
+      "tell people something went wrong and stays visible",
+      "success message after saving that stays on the page",
+      "warning notice on a page",
+      "persistent inline warning that stays on the page"
+    ],
+    "neighbors": [
+      {
+        "id": "toast",
+        "choose": "Toast for a short message that disappears on its own; Alert for a message that stays until the situation changes."
+      },
+      {
+        "id": "dialog",
+        "choose": "Dialog when people must respond before continuing; Alert when they can carry on."
+      },
+      {
+        "id": "alert-dialog",
+        "choose": "Alert Dialog when a destructive or irreversible decision requires modal Cancel/Confirm; Alert for a non-blocking inline notice on the page."
+      }
+    ]
+  }
+}

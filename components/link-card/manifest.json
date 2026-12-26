@@ -1,0 +1,135 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "link-card",
+  "name": "Link Card",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "link",
+    "url",
+    "embed",
+    "video",
+    "iframe"
+  ],
+  "summary": "A web address as a card. YouTube, Vimeo, Loom and Figma links can also be shown in place, loaded only when someone asks, in a sandboxed frame.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button"
+    ],
+    "tokens": [
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.subtle",
+      "color.border.default",
+      "color.border.focus",
+      "color.bg.elevated",
+      "link-card.width",
+      "link-card.padding",
+      "link-card.radius",
+      "link-card.border.width",
+      "link-card.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/link-card/link-card.css",
+      "type": "css"
+    },
+    {
+      "path": "components/link-card/link-card.js",
+      "type": "script"
+    },
+    {
+      "path": "components/link-card/LICENSE-lucide.txt",
+      "type": "license"
+    },
+    {
+      "path": "components/link-card/link-card.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "url": {
+      "type": "string",
+      "required": true,
+      "notes": "data-url: an http or https address. Anything else is not turned into a card."
+    }
+  },
+  "events": {
+    "kx-link-card-embed": "The person asked to show it in place. detail { service, src }."
+  },
+  "api": {
+    "createLinkCard(address)": "A card, or null when the address is not http(s).",
+    "initLinkCards(root)": "Fill cards added after load.",
+    "linkOf(address)": "A URL for a safe address, else null.",
+    "embedOf(url)": "What can be shown in place, else null."
+  },
+  "selectors": {
+    "root": ".kx-link-card",
+    "link": ".kx-link-card-link",
+    "frame": ".kx-link-card-frame"
+  },
+  "examples": [
+    {
+      "title": "Link Card",
+      "snippet": "<div class=\"kx-link-card\" data-kx-link-card data-url=\"https://example.com/research/checkout?page=2\"></div>"
+    },
+    {
+      "title": "A video that can play in place",
+      "snippet": "<div class=\"kx-link-card\" data-kx-link-card data-url=\"https://www.youtube.com/watch?v=aqz-KE-bpKQ\"></div>"
+    }
+  ],
+  "accessibility": {
+    "role": "A link to the address, and for a known service a button that shows it in place.",
+    "keyboard": [
+      "Tab moves to the link, then to Play here or Show here",
+      "Enter opens the link in a new tab; Enter or Space on the button loads or closes the frame"
+    ],
+    "focus": "Stays on the button, which becomes Close.",
+    "aria": [
+      "aria-expanded says whether it is shown in place.",
+      "The frame is titled with what it is."
+    ]
+  },
+  "do": [
+    "Keep the address itself in the text too.",
+    "If your site has a Content-Security-Policy, allow the services' addresses in frame-src."
+  ],
+  "dont": [
+    "Don't invent a title or picture for a page you have not read.",
+    "Don't load the frame before someone asks for it.",
+    "Don't use it for navigation inside your own app."
+  ],
+  "recommendedWith": [
+    "attachment",
+    "button"
+  ],
+  "discovery": {
+    "aliases": [
+      "link preview",
+      "url preview",
+      "embed",
+      "video embed",
+      "link unfurl",
+      "bookmark card",
+      "rich link"
+    ],
+    "tasks": [
+      "show a link in a comment as a card",
+      "embed a youtube video that loads only on click",
+      "show a figma file inside a comment"
+    ],
+    "neighbors": [
+      {
+        "id": "attachment",
+        "choose": "Attachment is for a file that belongs to the message; Link Card is for an address somewhere else."
+      },
+      {
+        "id": "news-card",
+        "choose": "News Card is an article you have the headline and summary of; Link Card only knows the address."
+      }
+    ]
+  }
+}

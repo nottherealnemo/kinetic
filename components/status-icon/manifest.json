@@ -1,0 +1,127 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "status-icon",
+  "name": "Status Icon",
+  "version": "0.1.0",
+  "category": "status",
+  "tags": [
+    "status",
+    "state",
+    "workflow",
+    "progress",
+    "task"
+  ],
+  "summary": "Where a piece of work is (to do, in progress, in review, completed), as an icon with its own shape and colour next to the status in words.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.workflow.todo",
+      "color.workflow.progress",
+      "color.workflow.review",
+      "color.workflow.done",
+      "status-icon.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/status-icon/status-icon.css",
+      "type": "css"
+    },
+    {
+      "path": "components/status-icon/status-icon.js",
+      "type": "script"
+    },
+    {
+      "path": "components/status-icon/status-icon.html",
+      "type": "example"
+    },
+    {
+      "path": "components/status-icon/LICENSE-lucide.txt",
+      "type": "license"
+    }
+  ],
+  "variants": {
+    "status": {
+      "type": "enum",
+      "values": [
+        "todo",
+        "progress",
+        "review",
+        "done"
+      ],
+      "default": "todo",
+      "notes": "data-status. Empty circle, half-full circle, eye, circle with a tick. statusIcon(status) in status-icon.js returns the markup."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "The status in words, next to the icon or in the name of the control it is in."
+    }
+  },
+  "selectors": {
+    "root": ".kx-status-icon"
+  },
+  "examples": [
+    {
+      "title": "In progress",
+      "snippet": "<span><svg class=\"kx-status-icon\" data-status=\"progress\" data-lucide=\"contrast\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 18a6 6 0 0 0 0-12v12z\"/></svg> In progress</span>"
+    },
+    {
+      "title": "Completed",
+      "snippet": "<span><svg class=\"kx-status-icon\" data-status=\"done\" data-lucide=\"circle-check\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/></svg> Completed</span>"
+    }
+  ],
+  "accessibility": {
+    "role": "None: the icon is decorative (aria-hidden) and the words next to it carry the status.",
+    "keyboard": [
+      "Not focusable; put it inside the button, menu item or chip that has the name"
+    ],
+    "aria": [
+      "Shape and colour both differ per status, so it reads without colour (WCAG 1.4.1).",
+      "Each colour is at least 3:1 on the page, card and muted surfaces in both themes (WCAG 1.4.11). Use it for icons and chart parts, not for text."
+    ]
+  },
+  "do": [
+    "Write the status next to it, in the text colour.",
+    "Use the same four everywhere: rows, menus, filters, headings and chart legends.",
+    "Colour a chart of statuses with the color.workflow tokens and put these icons in its legend."
+  ],
+  "dont": [
+    "Don't show it alone without a name.",
+    "Don't swap a shape or colour for one status on one page.",
+    "Don't use it for success, warning or error; use Alert or Badge."
+  ],
+  "recommendedWith": [
+    "table",
+    "dropdown-menu",
+    "filter-chip"
+  ],
+  "discovery": {
+    "aliases": [
+      "state icon",
+      "status indicator",
+      "workflow status",
+      "status dot",
+      "task status icon",
+      "issue state icon"
+    ],
+    "tasks": [
+      "show whether a task is to do, in progress, in review or completed",
+      "color code task statuses in a list or board",
+      "add an icon for each status to a filter or menu"
+    ],
+    "neighbors": [
+      {
+        "id": "badge",
+        "choose": "Badge is a label for any word, coloured by tone; Status Icon marks one of four fixed steps of work, next to plain text."
+      },
+      {
+        "id": "progress",
+        "choose": "Progress shows how much is done as a bar; Status Icon shows which step the work is at."
+      }
+    ]
+  }
+}

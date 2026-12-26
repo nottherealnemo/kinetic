@@ -1,0 +1,127 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "error-summary",
+  "name": "Error Summary",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": [
+    "form",
+    "validation",
+    "errors",
+    "error list",
+    "submit",
+    "accessibility"
+  ],
+  "summary": "A list of everything wrong with a form, shown at the top after a failed submit. Each entry links to its field, and entries are struck through as they are fixed so the form doesn't jump.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "field",
+      "alert"
+    ],
+    "tokens": [
+      "color.fg.default",
+      "color.fg.muted",
+      "shadow.focus",
+      "error-summary.font.size",
+      "error-summary.link.minHeight",
+      "error-summary.link.minHeight.touch",
+      "error-summary.link.radius"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/error-summary/error-summary.css",
+      "type": "css"
+    },
+    {
+      "path": "components/error-summary/error-summary.js",
+      "type": "script"
+    },
+    {
+      "path": "components/error-summary/error-summary.html",
+      "type": "example"
+    }
+  ],
+  "variants": {},
+  "props": {
+    "placement": {
+      "type": "string",
+      "required": true,
+      "notes": "An empty, hidden .kx-alert.kx-error-summary[data-tone='danger'][data-kx-error-summary] inside the form, above the first field."
+    },
+    "showErrorSummary": {
+      "type": "function",
+      "notes": "showErrorSummary(form): call it after marking server errors with setFieldError."
+    }
+  },
+  "events": {},
+  "selectors": {
+    "root": ".kx-error-summary",
+    "title": ".kx-error-summary .kx-alert-title",
+    "list": ".kx-error-summary-list",
+    "item": ".kx-error-summary-item",
+    "link": ".kx-error-summary-link"
+  },
+  "examples": [
+    {
+      "title": "Form with a summary",
+      "snippet": "<form class=\"kx-fieldset\" novalidate>\n  <div class=\"kx-alert kx-error-summary\" data-tone=\"danger\" data-kx-error-summary hidden></div>\n\n  <div class=\"kx-field\" data-validate data-error-required=\"Enter your full name.\">\n    <label class=\"kx-field-label\" for=\"es-name\">Full name</label>\n    <input class=\"kx-input\" id=\"es-name\" required autocomplete=\"name\" />\n    <span class=\"kx-field-error\" hidden></span>\n  </div>\n  <div class=\"kx-field\" data-validate data-error-required=\"Enter your work email.\" data-error-type=\"Enter an email address like name@company.com.\">\n    <label class=\"kx-field-label\" for=\"es-email\">Work email</label>\n    <input class=\"kx-input\" id=\"es-email\" type=\"email\" required autocomplete=\"email\" />\n    <span class=\"kx-field-error\" hidden></span>\n  </div>\n\n  <button class=\"kx-btn\" data-intent=\"primary\" type=\"submit\">Send request</button>\n</form>"
+    }
+  ],
+  "accessibility": {
+    "role": "role='group' labelled by its title ('Fix 3 problems to continue').",
+    "keyboard": [
+      "After a submit with two or more problems focus moves to the summary; Tab reaches the first link",
+      "Enter on a link moves focus to that field"
+    ],
+    "aria": [
+      "Each link repeats the field's label and its message",
+      "A fixed entry is announced as 'Fixed.' as well as struck through"
+    ],
+    "focus": "With one problem Field focuses that field and no summary is shown.",
+    "touch": "Links are at least 44px tall on coarse pointers."
+  },
+  "do": [
+    "Put it at the top of the form, above the first field.",
+    "Keep the message under each field too; the summary is an addition.",
+    "Use it for forms longer than one screen, or with four or more fields."
+  ],
+  "dont": [
+    "Don't use it instead of errors under the fields.",
+    "Don't show it before the person has tried to submit.",
+    "Don't use it for problems that aren't about a field, like a lost connection; use Alert."
+  ],
+  "recommendedWith": [
+    "field",
+    "button"
+  ],
+  "discovery": {
+    "aliases": [
+      "validation summary",
+      "form error list",
+      "form errors",
+      "error list",
+      "list of errors"
+    ],
+    "tasks": [
+      "list every problem at the top of a form after submit",
+      "jump from an error message to the field that needs fixing",
+      "summarise validation errors in a long form"
+    ],
+    "neighbors": [
+      {
+        "id": "field",
+        "choose": "Field shows one control's error right under it; Error Summary collects all of them at the top after a failed submit."
+      },
+      {
+        "id": "alert",
+        "choose": "Alert is one message about a whole action; Error Summary is a list of links to the fields that need fixing."
+      },
+      {
+        "id": "toast",
+        "choose": "Toast confirms something in passing and goes away; Error Summary stays until the form is sent."
+      }
+    ]
+  }
+}

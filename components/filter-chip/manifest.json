@@ -1,0 +1,174 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "filter-chip",
+  "name": "Filter Chip",
+  "version": "0.1.0",
+  "category": "forms",
+  "tags": [
+    "chip",
+    "chips",
+    "filter",
+    "filters",
+    "toggle",
+    "facet",
+    "pill",
+    "quick filter"
+  ],
+  "summary": "A row of toggle buttons that narrow a list — press one or more to filter by type, status or category. Can show a count per option, disable options with no results, and clear them all.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.subtle",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.muted",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.strong",
+      "color.action.bg",
+      "color.action.bg.hover",
+      "color.action.fg",
+      "color.link",
+      "color.link.hover",
+      "shadow.focus",
+      "filter-chip.height",
+      "filter-chip.height.touch",
+      "filter-chip.paddingX",
+      "filter-chip.gap",
+      "filter-chip.radius",
+      "filter-chip.border.width",
+      "filter-chip.font.size",
+      "filter-chip.font.weight",
+      "filter-chip.count.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/filter-chip/filter-chip.css",
+      "type": "css"
+    },
+    {
+      "path": "components/filter-chip/filter-chip.js",
+      "type": "script"
+    },
+    {
+      "path": "components/filter-chip/filter-chip.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "overflow": {
+      "type": "enum",
+      "values": [
+        "wrap",
+        "scroll"
+      ],
+      "default": "wrap",
+      "notes": "data-overflow='scroll' keeps one row that scrolls sideways on narrow screens."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "aria-label on the role='group' container, e.g. 'File type'."
+    },
+    "options": {
+      "type": "array",
+      "required": true,
+      "notes": "Each: label, value (data-value), pressed (aria-pressed), optional count (.kx-chip-count with a hidden unit in .kx-chip-sr), optional disabled (aria-disabled)."
+    },
+    "clear": {
+      "type": "boolean",
+      "default": false,
+      "notes": "Add a .kx-chip-clear button; it shows only while something is pressed."
+    }
+  },
+  "events": {
+    "kx-chip-change": "On the group after a chip toggles or Clear is pressed. detail { value, pressed, values }."
+  },
+  "api": {
+    "setChips(group, values)": "Press exactly these values, release the rest. Fires kx-chip-change."
+  },
+  "selectors": {
+    "root": ".kx-chip-group",
+    "chip": ".kx-chip",
+    "pressed": ".kx-chip[aria-pressed='true']",
+    "count": ".kx-chip-count",
+    "clear": ".kx-chip-clear"
+  },
+  "examples": [
+    {
+      "title": "Basic",
+      "snippet": "<div class=\"kx-chip-group\" role=\"group\" aria-label=\"File type\" data-kx-filter-chips>\n  <button type=\"button\" class=\"kx-chip\" aria-pressed=\"true\" data-value=\"image\"><span class=\"kx-chip-label\">Images</span><span class=\"kx-chip-count\">12<span class=\"kx-chip-sr\"> files</span></span></button>\n  <button type=\"button\" class=\"kx-chip\" aria-pressed=\"false\" data-value=\"vector\"><span class=\"kx-chip-label\">Vectors</span><span class=\"kx-chip-count\">8<span class=\"kx-chip-sr\"> files</span></span></button>\n  <button type=\"button\" class=\"kx-chip\" aria-pressed=\"false\" aria-disabled=\"true\" data-value=\"video\"><span class=\"kx-chip-label\">Video</span><span class=\"kx-chip-count\">0<span class=\"kx-chip-sr\"> files</span></span></button>\n  <button type=\"button\" class=\"kx-chip-clear\" data-chip-clear>Clear</button>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "A role='group' with an aria-label containing toggle buttons (aria-pressed). Pressed chips also show a check mark, not just a fill.",
+    "keyboard": [
+      "Tab reaches each chip; Enter / Space toggle it",
+      "Left / Right Arrow move between chips, Home / End to the first / last",
+      "Clear moves focus to the first chip after clearing"
+    ],
+    "focus": "Visible focus ring; in a scrolling row the focused chip is scrolled into view.",
+    "aria": [
+      "Chips with no results use aria-disabled='true', stay focusable and do not toggle.",
+      "Counts include a visually hidden unit so '12' is read as '12 files'."
+    ]
+  },
+  "do": [
+    "Use it for 2–10 options that filter results immediately.",
+    "Show counts when they help people avoid empty results.",
+    "Keep labels to one or two words."
+  ],
+  "dont": [
+    "Don't use chips for free-text values people type — use Tag Input.",
+    "Don't use them for a single required choice in a form — use Radio Group or Select.",
+    "Don't use them as static status labels — use Badge.",
+    "Don't use them to switch whole views — use Tabs."
+  ],
+  "recommendedWith": [
+    "tag-input",
+    "slider",
+    "accordion",
+    "empty-state"
+  ],
+  "discovery": {
+    "aliases": [
+      "chip",
+      "chips",
+      "filter pills",
+      "facet buttons",
+      "toggle chips",
+      "quick filters",
+      "segmented filters",
+      "choice chips"
+    ],
+    "tasks": [
+      "filter a list by type with toggle buttons",
+      "quick filters above search results",
+      "turn categories on and off to narrow results",
+      "multi-select filter pills with counts"
+    ],
+    "neighbors": [
+      {
+        "id": "badge",
+        "choose": "Badge is a static label (status, count); Filter Chip is a button people press to filter."
+      },
+      {
+        "id": "tag-input",
+        "choose": "Tag Input collects free-text values people type; Filter Chip toggles a fixed set of options."
+      },
+      {
+        "id": "checkbox",
+        "choose": "Checkbox for options inside a form that is submitted; Filter Chip for filters that apply immediately."
+      },
+      {
+        "id": "tabs",
+        "choose": "Tabs show one view at a time; Filter Chips combine to narrow one list."
+      }
+    ]
+  }
+}

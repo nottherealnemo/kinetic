@@ -1,0 +1,163 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "timeline",
+  "name": "Timeline",
+  "version": "0.1.0",
+  "category": "data",
+  "tags": [
+    "history",
+    "activity",
+    "events",
+    "log",
+    "audit",
+    "milestones",
+    "tracking"
+  ],
+  "summary": "Things that happened, or will, in order: an activity feed, an audit trail, the stages of a delivery. Line icons or dots on a connecting line, with done, current and upcoming states. CSS only.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.fg.default",
+      "color.fg.muted",
+      "color.border.strong",
+      "color.accent.bg",
+      "color.link",
+      "color.link.hover",
+      "color.status.success.bg",
+      "color.status.warning.bg",
+      "color.status.danger.bg",
+      "color.status.info.bg",
+      "shadow.focus",
+      "timeline.marker.size",
+      "timeline.icon.size",
+      "timeline.dot.size",
+      "timeline.line.width",
+      "timeline.gap",
+      "timeline.item.spacing",
+      "timeline.font.size",
+      "timeline.title.font.weight",
+      "timeline.time.font.size"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/timeline/timeline.css",
+      "type": "css"
+    },
+    {
+      "path": "components/timeline/timeline.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "tone": {
+      "type": "enum",
+      "values": [
+        "neutral",
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ],
+      "default": "neutral",
+      "notes": "data-tone on an item colours its marker."
+    },
+    "state": {
+      "type": "enum",
+      "values": [
+        "none",
+        "done",
+        "current",
+        "upcoming"
+      ],
+      "default": "none",
+      "notes": "data-state on an item, for known stages. Leave it off for an activity feed."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "aria-label or aria-labelledby on the list."
+    },
+    "icon": {
+      "type": "svg",
+      "notes": "A 24-unit line icon inside .kx-timeline-marker. Left empty, the marker is a dot."
+    },
+    "new": {
+      "type": "boolean",
+      "default": false,
+      "notes": "data-new on an item added while the page is open: it settles in once."
+    }
+  },
+  "selectors": {
+    "root": ".kx-timeline",
+    "item": ".kx-timeline-item",
+    "marker": ".kx-timeline-marker",
+    "content": ".kx-timeline-content",
+    "title": ".kx-timeline-title",
+    "time": ".kx-timeline-time",
+    "body": ".kx-timeline-body",
+    "group": ".kx-timeline-group"
+  },
+  "examples": [
+    {
+      "title": "Recent activity",
+      "snippet": "<ol class=\"kx-timeline\" role=\"list\" aria-label=\"Project activity\">\n  <li class=\"kx-timeline-item\" data-tone=\"success\">\n    <span class=\"kx-timeline-marker\" aria-hidden=\"true\"><svg data-lucide=\"check\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 6 9 17l-5-5\"/></svg></span>\n    <div class=\"kx-timeline-content\">\n      <p class=\"kx-timeline-title\"><strong>Lan Vu</strong> approved the homepage copy</p>\n      <time class=\"kx-timeline-time\" datetime=\"2027-01-12T14:20\">12 Jan, 14:20</time>\n    </div>\n  </li>\n  <li class=\"kx-timeline-item\">\n    <span class=\"kx-timeline-marker\" aria-hidden=\"true\"></span>\n    <div class=\"kx-timeline-content\">\n      <p class=\"kx-timeline-title\"><strong>Minh Tran</strong> left a note</p>\n      <time class=\"kx-timeline-time\" datetime=\"2027-01-12T09:05\">12 Jan, 09:05</time>\n      <p class=\"kx-timeline-body\">The pricing table still needs the yearly plan.</p>\n    </div>\n  </li>\n</ol>"
+    }
+  ],
+  "accessibility": {
+    "role": "An ordered list, so the order and the count are announced. Dates are <time datetime>.",
+    "keyboard": [
+      "Nothing to operate; links in titles are ordinary Tab stops"
+    ],
+    "focus": "Links in titles show the Kinetic focus ring.",
+    "aria": [
+      "Markers are aria-hidden; the title says what happened",
+      "aria-current='step' on the current stage, and the words say done, now or expected"
+    ]
+  },
+  "do": [
+    "Say who did what in the title and keep it to one line where you can.",
+    "Put the newest first in a feed, and the first stage first in a process.",
+    "Split long feeds by day with a .kx-timeline-group heading, one list per day."
+  ],
+  "dont": [
+    "Don't rely on the marker's colour; the title must carry the meaning.",
+    "Don't use it for steps the person works through — use Stepper.",
+    "Don't load a whole history at once; add a 'Show earlier' button."
+  ],
+  "recommendedWith": [
+    "card",
+    "badge",
+    "button",
+    "avatar"
+  ],
+  "discovery": {
+    "aliases": [
+      "activity feed",
+      "activity log",
+      "audit trail",
+      "history log",
+      "event log",
+      "order tracking",
+      "milestones"
+    ],
+    "tasks": [
+      "who changed what and when on a record",
+      "history of changes in date order",
+      "delivery stages with the current one marked"
+    ],
+    "neighbors": [
+      {
+        "id": "stepper",
+        "choose": "Stepper when the person completes the steps; Timeline when it reports what happened or is expected."
+      },
+      {
+        "id": "event-calendar",
+        "choose": "Event Calendar to find what is on which day; Timeline to read events in order."
+      }
+    ]
+  }
+}

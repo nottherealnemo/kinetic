@@ -1,0 +1,55 @@
+/* Kinetic — Multi-select. The box and tags come from Tag Input, the list from Combobox. */
+.kx-multi-select { position: relative; width: 100%; min-width: 0; }
+
+.kx-multi-select > .kx-tag-input {
+  padding-inline-end: var(--kx-multi-select-paddingRight);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23777B87' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 8 10 12 14 8'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right var(--kx-space-3) center;
+  background-size: 16px 16px;
+}
+.kx-field[data-state="error"] .kx-multi-select > .kx-tag-input { border-color: var(--kx-color-status-danger-bg); }
+/* Same text size as the other form controls; the tags stay compact. */
+.kx-multi-select .kx-tag-input-field { font-size: var(--kx-multi-select-font-size); }
+/* Beside tags the field may be narrow, so it doesn't take an empty line of its own. */
+.kx-multi-select .kx-tag-list:not(:empty) ~ .kx-tag-input-field { flex-basis: 3ch; min-width: 3ch; }
+.kx-multi-select .kx-tag-remove:disabled { display: none; }
+.kx-multi-select .kx-tag:has(.kx-tag-remove:disabled) { padding-inline-end: var(--kx-tag-input-tag-paddingX); background: var(--kx-color-bg-default); }
+.kx-multi-select .kx-tag-list:empty { display: none; }
+.kx-multi-select .kx-tag { animation: kx-multi-select-in var(--kx-duration-fast) var(--kx-easing-standard); }
+@media (pointer: coarse) {
+  .kx-multi-select > .kx-tag-input { min-height: var(--kx-multi-select-height-touch); }
+}
+
+.kx-multi-select-menu { animation: kx-multi-select-in var(--kx-duration-fast) var(--kx-easing-standard); }
+.kx-multi-select-option { min-height: var(--kx-multi-select-option-minHeight); box-sizing: border-box; font-size: var(--kx-multi-select-option-font-size); }
+@media (pointer: coarse) { .kx-multi-select-option { min-height: var(--kx-multi-select-height-touch); } }
+/* The tick keeps its space when unchosen, so labels never move. */
+.kx-multi-select-option::before {
+  content: "";
+  flex: none;
+  width: var(--kx-multi-select-check-size);
+  height: var(--kx-multi-select-check-size);
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M3 8.5l3.2 3L13 5.2'/></svg>") center / contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M3 8.5l3.2 3L13 5.2'/></svg>") center / contain no-repeat;
+  opacity: 0;
+  transition: opacity var(--kx-duration-fast) var(--kx-easing-standard);
+}
+.kx-multi-select-option[aria-selected="true"] { background: transparent; font-weight: var(--kx-font-weight-medium); }
+.kx-multi-select-option[aria-selected="true"]::before { opacity: 1; }
+.kx-multi-select-option:hover { background: var(--kx-color-bg-subtle); }
+.kx-multi-select-option[data-active="true"] { background: var(--kx-color-bg-muted); }
+.kx-multi-select-option[aria-disabled="true"] { color: var(--kx-color-fg-disabled); cursor: not-allowed; }
+
+.kx-multi-select-note {
+  padding: var(--kx-space-2) var(--kx-space-3);
+  font-size: var(--kx-font-size-caption);
+  color: var(--kx-color-fg-muted);
+}
+.kx-multi-select-note[hidden] { display: none; }
+
+@keyframes kx-multi-select-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .kx-multi-select .kx-tag, .kx-multi-select-menu { animation: none; }
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "gradient-background",
+  "name": "Gradient Background",
+  "version": "0.2.0",
+  "category": "surfaces",
+  "tags": [
+    "backdrop",
+    "decorative",
+    "hero",
+    "raster",
+    "glass"
+  ],
+  "summary": "A decorative raster backdrop with six editorial colorways, responsive cropping and an opaque fallback. Use for banners, covers and featured sections.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "radius.2xl"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/gradient-background/gradient-background.css",
+      "type": "css"
+    },
+    {
+      "path": "components/gradient-background/gradient-background.html",
+      "type": "example"
+    },
+    {
+      "path": "components/gradient-background/assets/champagne-folds.webp",
+      "type": "asset"
+    },
+    {
+      "path": "components/gradient-background/assets/milk-glass.webp",
+      "type": "asset"
+    },
+    {
+      "path": "components/gradient-background/assets/rose-dusk.webp",
+      "type": "asset"
+    },
+    {
+      "path": "components/gradient-background/assets/sage-mist.webp",
+      "type": "asset"
+    },
+    {
+      "path": "components/gradient-background/assets/lavender-dusk.webp",
+      "type": "asset"
+    },
+    {
+      "path": "components/gradient-background/assets/smoked-bronze.webp",
+      "type": "asset"
+    }
+  ],
+  "variants": {
+    "art": {
+      "type": "enum",
+      "values": [
+        "champagne-folds",
+        "milk-glass",
+        "rose-dusk",
+        "sage-mist",
+        "lavender-dusk",
+        "smoked-bronze"
+      ],
+      "default": "champagne-folds",
+      "notes": "Set data-art. Each value maps to a 768 × 340 local decorative WebP and a matching solid fallback. The folds sit mostly on the right; anchor the right edge when retaining the folds matters."
+    },
+    "focal": {
+      "type": "enum",
+      "values": [
+        "center",
+        "left",
+        "right"
+      ],
+      "default": "center",
+      "notes": "Set data-focal to retain that part of the image when it crops. Use center when the crop has no priority."
+    },
+    "ratio": {
+      "type": "enum",
+      "values": [
+        "auto",
+        "banner",
+        "cover"
+      ],
+      "default": "auto",
+      "notes": "Set data-ratio=\\\"banner\\\" for 2:1 or \\\"cover\\\" for 3:2. Omit it to size from real content or set your own CSS minimum. Text can expand its container."
+    }
+  },
+  "props": {},
+  "selectors": {
+    "root": ".kx-gradient-background"
+  },
+  "examples": [
+    {
+      "title": "Decorative cover",
+      "snippet": "<div class=\"kx-gradient-background\" data-art=\"sage-mist\" data-ratio=\"cover\"></div>"
+    },
+    {
+      "title": "Banner with a glass overlay",
+      "snippet": "<section class=\"kx-gradient-background\" data-art=\"champagne-folds\" data-focal=\"right\" data-ratio=\"banner\" style=\"display:grid;align-items:center;justify-items:start;padding:clamp(16px,5vw,60px)\">\n  <div class=\"kx-card\" data-surface=\"glass\">\n    <h3 class=\"kx-card-title\">A quieter first impression</h3>\n    <p class=\"kx-card-body\">A readable layer over the decorative image, even when blur is off.</p>\n  </div>\n</section>"
+    }
+  ],
+  "accessibility": {
+    "alt": "CSS background art is decorative and has no alt text. Keep any meaningful image, heading and description as separate DOM content.",
+    "contrast": "Use a verified solid card or a contrast-tested glass overlay for copy and controls. Test the longest content and focal crop in both themes."
+  },
+  "do": [
+    "Choose one artwork per section and reserve the busier side for the art.",
+    "Crop from the intended focal side and verify at phone and desktop widths.",
+    "Use Card with data-surface=glass only for short text; use a solid surface for forms and data."
+  ],
+  "dont": [
+    "Do not bake words or meaning into the backdrop.",
+    "Do not add a role, accessible name or tabindex to a decorative-only element."
+  ],
+  "recommendedWith": [
+    "card",
+    "button"
+  ],
+  "discovery": {
+    "aliases": [
+      "hero background",
+      "abstract folded banner",
+      "gradient background images",
+      "raster backdrop",
+      "decorative banner artwork",
+      "glass card backdrop",
+      "abstract folds"
+    ],
+    "tasks": [
+      "add a decorative gradient image behind a hero headline",
+      "place a frosted glass overlay over abstract folded banner artwork",
+      "show several editorial backdrop colorways with phone-friendly focal cropping"
+    ],
+    "neighbors": [
+      {
+        "id": "card",
+        "choose": "Gradient Background decorates a section. Card groups the content; pair its glass variant for a short, contrast-checked overlay."
+      }
+    ]
+  }
+}

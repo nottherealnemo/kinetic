@@ -1,0 +1,89 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "sheet",
+  "name": "Sheet",
+  "version": "0.1.1",
+  "category": "overlays",
+  "tags": ["sheet", "drawer", "panel", "side panel", "slide-over", "filters", "bottom sheet"],
+  "summary": "A modal panel that slides in from the edge of the screen. Good for filters, details or a form that needs more room than a Dialog.",
+  "stable": true,
+  "dependencies": {
+    "components": ["dialog", "button"],
+    "tokens": [
+      "color.bg.default", "color.bg.muted", "color.fg.default", "color.fg.muted", "color.border.default", "shadow.focus",
+      "sheet.width", "sheet.maxHeight.bottom", "sheet.paddingY", "sheet.paddingX", "sheet.gap",
+      "sheet.radius", "sheet.shadow", "sheet.backdrop", "sheet.duration"
+    ]
+  },
+  "files": [
+    { "path": "components/sheet/sheet.css",  "type": "css" },
+    { "path": "components/sheet/sheet.js",   "type": "script" },
+    { "path": "components/sheet/sheet.html", "type": "example" }
+  ],
+  "variants": {
+    "side": { "type": "enum", "values": ["right", "left", "bottom"], "default": "right" }
+  },
+  "props": {
+    "title": { "type": "string", "required": true, "notes": "Referenced by aria-labelledby on the <dialog>." }
+  },
+  "selectors": {
+    "root":   "dialog.kx-sheet",
+    "panel":  ".kx-sheet-panel",
+    "header": ".kx-sheet-header",
+    "title":  ".kx-sheet-title",
+    "close":  ".kx-sheet-close",
+    "body":   ".kx-sheet-body",
+    "footer": ".kx-sheet-footer"
+  },
+  "examples": [
+    {
+      "title":   "Filters sheet",
+      "snippet": "<button class=\"kx-btn\" data-intent=\"secondary\" data-opens=\"#filters-sheet\">Filters</button>\n\n<dialog id=\"filters-sheet\" class=\"kx-sheet\" data-side=\"right\" aria-labelledby=\"filters-title\">\n  <form method=\"dialog\" class=\"kx-sheet-panel\">\n    <header class=\"kx-sheet-header\">\n      <h2 class=\"kx-sheet-title\" id=\"filters-title\">Filters</h2>\n      <button class=\"kx-sheet-close\" type=\"button\" aria-label=\"Close\"><svg data-lucide=\"x\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button>\n    </header>\n    <div class=\"kx-sheet-body\"></div>\n    <footer class=\"kx-sheet-footer\">\n      <button class=\"kx-btn\" data-intent=\"ghost\" type=\"reset\">Reset</button>\n      <button class=\"kx-btn\" data-intent=\"primary\" value=\"apply\">Apply</button>\n    </footer>\n  </form>\n</dialog>"
+    }
+  ],
+  "accessibility": {
+    "role":     "Native <dialog> opened with showModal(), labelled by its title. Needs components/dialog/dialog.js for [data-opens] and focus return.",
+    "keyboard": ["Escape closes", "Tab stays inside the sheet while it is open"],
+    "focus":    "Focus moves into the sheet on open and returns to the opener on close.",
+    "aria":     ["Icon-only close button needs aria-label='Close'."],
+    "motion":   "Slide-in stops under prefers-reduced-motion: reduce."
+  },
+  "do": [
+    "Use right for details and filters, bottom for short mobile choices.",
+    "Keep a visible close button even though Escape and the backdrop close it."
+  ],
+  "dont": [
+    "Don't use a sheet for a yes/no confirmation — use Dialog.",
+    "Don't stack a sheet on top of another sheet."
+  ],
+  "recommendedWith": ["dialog", "button", "checkbox", "select"],
+  "discovery": {
+    "aliases": [
+      "drawer",
+      "side panel",
+      "slide over",
+      "off canvas",
+      "bottom sheet",
+      "flyout panel"
+    ],
+    "tasks": [
+      "filters panel that slides in from the side",
+      "bottom sheet on mobile",
+      "edit details in a side drawer"
+    ],
+    "neighbors": [
+      {
+        "id": "dialog",
+        "choose": "Dialog is centred for short decisions; Sheet slides from an edge for longer content."
+      },
+      {
+        "id": "sidebar",
+        "choose": "Sidebar is persistent app navigation; Sheet is a temporary panel."
+      },
+      {
+        "id": "popover",
+        "choose": "Popover is a small panel next to its button; Sheet is larger and edge-attached."
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "breadcrumb",
+  "name": "Breadcrumb",
+  "version": "0.1.0",
+  "category": "navigation",
+  "tags": ["navigation", "breadcrumbs", "trail", "hierarchy", "path"],
+  "summary": "Shows where the current page sits in the hierarchy, with a link to each parent level.",
+  "stable": true,
+  "dependencies": {
+    "components": [],
+    "tokens": [
+      "color.fg.default", "color.fg.muted", "color.fg.subtle",
+      "shadow.focus",
+      "breadcrumb.gap", "breadcrumb.font.size", "breadcrumb.current.font.weight", "breadcrumb.link.radius"
+    ]
+  },
+  "files": [
+    { "path": "components/breadcrumb/breadcrumb.css",  "type": "css" },
+    { "path": "components/breadcrumb/breadcrumb.html", "type": "example" }
+  ],
+  "variants": {},
+  "props": {
+    "label": { "type": "string", "default": "Breadcrumb" },
+    "items": { "type": "array", "required": true, "notes": "Ordered from root to current page. The last item is the current page and is not a link." }
+  },
+  "selectors": {
+    "root":    ".kx-breadcrumb",
+    "list":    ".kx-breadcrumb ol",
+    "current": ".kx-breadcrumb [aria-current='page']"
+  },
+  "examples": [
+    {
+      "title":   "Three-level trail",
+      "snippet": "<nav class=\"kx-breadcrumb\" aria-label=\"Breadcrumb\">\n  <ol>\n    <li><a href=\"/\">Home</a></li>\n    <li><a href=\"/projects\">Projects</a></li>\n    <li><span aria-current=\"page\">kinetic-01</span></li>\n  </ol>\n</nav>"
+    }
+  ],
+  "accessibility": {
+    "role":     "<nav aria-label='Breadcrumb'> wrapping an ordered list. The current page uses aria-current='page'.",
+    "aria":     ["Separators are CSS-generated so they are not read aloud."],
+    "keyboard": ["Tab moves between parent links", "Enter activates the link"],
+    "focus":    "Visible ring from shadow.focus on every link."
+  },
+  "do": [
+    "Start at the root and end at the current page.",
+    "Use it for hierarchies two or more levels deep."
+  ],
+  "dont": [
+    "Don't make the current page a link.",
+    "Don't use breadcrumbs as a step indicator for a linear flow."
+  ],
+  "recommendedWith": ["tabs", "table"],
+  "discovery": {
+    "aliases": [
+      "breadcrumbs",
+      "crumb trail",
+      "location trail",
+      "you are here",
+      "path navigation"
+    ],
+    "tasks": [
+      "show where a page sits in the site hierarchy",
+      "link back to parent pages"
+    ],
+    "neighbors": [
+      {
+        "id": "tree-view",
+        "choose": "Tree View lets people browse and pick within a hierarchy; Breadcrumb only shows the path to the current page."
+      },
+      {
+        "id": "stepper",
+        "choose": "Stepper shows progress through a task; Breadcrumb shows location in a hierarchy."
+      }
+    ]
+  }
+}

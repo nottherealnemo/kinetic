@@ -1,0 +1,12 @@
+<button class="kx-btn" data-intent="danger" data-size="md" data-opens="#del-dialog">Delete project</button>
+
+<dialog id="del-dialog" class="kx-dialog" data-size="sm" aria-labelledby="del-title" aria-describedby="del-body">
+  <form method="dialog" class="kx-dialog-panel">
+    <h2 id="del-title" class="kx-dialog-title">Delete “kinetic-01”?</h2>
+    <p id="del-body" class="kx-dialog-body">This removes every environment and cannot be undone.</p>
+    <footer class="kx-dialog-footer">
+      <button class="kx-btn" data-intent="ghost"  type="submit" value="cancel">Cancel</button>
+      <button class="kx-btn" data-intent="danger" type="submit" value="confirm">Delete</button>
+    </footer>
+  </form>
+</dialog>

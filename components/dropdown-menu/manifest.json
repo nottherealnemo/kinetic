@@ -1,0 +1,154 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "dropdown-menu",
+  "name": "Dropdown Menu",
+  "version": "0.3.0",
+  "category": "overlays",
+  "tags": [
+    "menu",
+    "dropdown",
+    "actions",
+    "overflow",
+    "more",
+    "kebab"
+  ],
+  "summary": "A button that opens a short list of actions. Use it to tuck secondary actions away, not for picking a form value.",
+  "stable": true,
+  "dependencies": {
+    "components": [
+      "button",
+      "window-layers"
+    ],
+    "tokens": [
+      "color.bg.default",
+      "color.bg.muted",
+      "color.fg.default",
+      "color.fg.disabled",
+      "color.border.default",
+      "color.border.focus",
+      "color.status.danger.bg",
+      "dropdown-menu.minWidth",
+      "dropdown-menu.radius",
+      "dropdown-menu.paddingY",
+      "dropdown-menu.shadow",
+      "dropdown-menu.border.width",
+      "dropdown-menu.item.paddingY",
+      "dropdown-menu.item.paddingX",
+      "dropdown-menu.item.font.size",
+      "dropdown-menu.offset"
+    ]
+  },
+  "files": [
+    {
+      "path": "components/dropdown-menu/dropdown-menu.css",
+      "type": "css"
+    },
+    {
+      "path": "components/dropdown-menu/dropdown-menu.js",
+      "type": "script"
+    },
+    {
+      "path": "components/dropdown-menu/dropdown-menu.html",
+      "type": "example"
+    }
+  ],
+  "variants": {
+    "align": {
+      "type": "enum",
+      "values": [
+        "start",
+        "end"
+      ],
+      "default": "start"
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "notes": "Trigger text, and the menu's aria-label."
+    },
+    "items": {
+      "type": "array",
+      "required": true,
+      "notes": "Each item: label, optional intent='danger', optional disabled. Separators group related items."
+    }
+  },
+  "events": {
+    "kx-menu-select": "Fired on the .kx-menu root when an item is chosen. detail.item is the menuitem element."
+  },
+  "selectors": {
+    "root": ".kx-menu",
+    "trigger": ".kx-menu-trigger",
+    "list": ".kx-menu-list",
+    "item": ".kx-menu-item",
+    "separator": ".kx-menu-separator"
+  },
+  "examples": [
+    {
+      "title": "Row actions",
+      "snippet": "<div class=\"kx-menu\" data-kx-menu>\n  <button class=\"kx-btn kx-menu-trigger\" data-intent=\"secondary\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"project-actions\">Actions</button>\n  <ul class=\"kx-menu-list\" id=\"project-actions\" role=\"menu\" aria-label=\"Project actions\" hidden>\n    <li role=\"none\"><button class=\"kx-menu-item\" role=\"menuitem\">Rename</button></li>\n    <li role=\"none\"><button class=\"kx-menu-item\" role=\"menuitem\">Duplicate</button></li>\n    <li class=\"kx-menu-separator\" role=\"separator\"></li>\n    <li role=\"none\"><button class=\"kx-menu-item\" role=\"menuitem\" data-intent=\"danger\">Delete</button></li>\n  </ul>\n</div>"
+    }
+  ],
+  "accessibility": {
+    "role": "Menu button pattern: trigger has aria-haspopup='menu', aria-expanded and aria-controls; the list is role='menu' with role='menuitem' children, or role='menuitemradio' with aria-checked for a single choice.",
+    "keyboard": [
+      "Enter / Space / Down Arrow on the trigger opens and focuses the first item (the checked one in a single-choice menu); Up Arrow focuses the last",
+      "Up / Down move between items and wrap; Home / End jump to first / last",
+      "Typing a letter jumps to the next item that starts with it",
+      "Enter / Space choose the item; Escape closes and returns focus to the trigger; Tab closes"
+    ],
+    "focus": "Focus moves into the menu when it opens and back to the trigger when it closes. Disabled items are skipped.",
+    "aria": [
+      "Use aria-disabled, not disabled, so screen readers still list the item."
+    ]
+  },
+  "do": [
+    "Keep menus short — around seven items or fewer.",
+    "Put destructive actions last, after a separator."
+  ],
+  "dont": [
+    "Don't use a menu to pick a form value — use Select or Combobox.",
+    "Don't put links to other pages in a menu; use navigation."
+  ],
+  "recommendedWith": [
+    "button",
+    "table",
+    "dialog"
+  ],
+  "discovery": {
+    "aliases": [
+      "menu button",
+      "actions menu",
+      "kebab menu",
+      "overflow menu",
+      "more menu",
+      "three dot menu"
+    ],
+    "tasks": [
+      "a button that opens a list of actions like rename or delete",
+      "row actions in a table",
+      "more options menu",
+      "menu of commands such as rename, duplicate, archive or delete",
+      "more actions button that reveals a short list of commands"
+    ],
+    "neighbors": [
+      {
+        "id": "select",
+        "choose": "Select picks a form value; Dropdown Menu runs actions."
+      },
+      {
+        "id": "combobox",
+        "choose": "Combobox searches and picks a value; Dropdown Menu runs actions."
+      },
+      {
+        "id": "popover",
+        "choose": "Popover holds fields or richer content; Dropdown Menu is a list of commands."
+      },
+      {
+        "id": "context-menu",
+        "choose": "Context Menu opens on right-click or long press on the thing itself; Dropdown Menu opens from a button only."
+      }
+    ]
+  }
+}

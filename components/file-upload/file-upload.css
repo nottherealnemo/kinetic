@@ -1,0 +1,142 @@
+/* Kinetic — File Upload (drop zone + file list with progress) */
+.kx-file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kx-file-upload-gap);
+  min-width: 0;
+  font-family: var(--kx-font-family-sans);
+  color: var(--kx-color-fg-default);
+}
+
+.kx-file-upload-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kx-space-1);
+  padding: var(--kx-file-upload-dropzone-paddingY) var(--kx-file-upload-dropzone-paddingX);
+  border: var(--kx-file-upload-dropzone-border-width) dashed var(--kx-color-border-strong);
+  border-radius: var(--kx-file-upload-dropzone-radius);
+  background: var(--kx-color-bg-subtle);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--kx-duration-fast) var(--kx-easing-standard),
+              background var(--kx-duration-fast) var(--kx-easing-standard);
+}
+.kx-file-upload-dropzone:hover,
+.kx-file-upload[data-dragging="true"] .kx-file-upload-dropzone {
+  border-color: var(--kx-color-border-focus);
+  background: var(--kx-color-bg-muted);
+}
+.kx-file-upload-dropzone:focus-within {
+  border-color: var(--kx-color-border-focus);
+  box-shadow: var(--kx-shadow-focus);
+}
+.kx-file-upload[data-state="error"] .kx-file-upload-dropzone { border-color: var(--kx-color-status-danger-bg); }
+
+/* The native input covers the whole zone: click, keyboard and drop all land on it. */
+.kx-file-upload-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.kx-file-upload-input:disabled { cursor: not-allowed; }
+.kx-file-upload-dropzone:has(.kx-file-upload-input:disabled) {
+  border-color: var(--kx-color-border-default);
+  background: var(--kx-color-bg-muted);
+  color: var(--kx-color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.kx-file-upload-icon { color: var(--kx-color-fg-muted); }
+.kx-file-upload-icon svg { width: 28px; height: 28px; }
+.kx-file-upload-title {
+  font-size: var(--kx-file-upload-title-font-size);
+  font-weight: var(--kx-file-upload-title-font-weight);
+}
+.kx-file-upload-browse {
+  color: var(--kx-color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.kx-file-upload-hint {
+  font-size: var(--kx-file-upload-hint-font-size);
+  color: var(--kx-color-fg-muted);
+}
+
+.kx-file-upload-error {
+  margin: 0;
+  font-size: var(--kx-file-upload-hint-font-size);
+  font-weight: var(--kx-font-weight-medium);
+  /* Same mix as Dropdown Menu's danger item: raw danger red is 3.4:1 on dark. */
+  color: color-mix(in srgb, var(--kx-color-status-danger-bg) 65%, var(--kx-color-fg-default));
+}
+.kx-file-upload-error[hidden] { display: none; }
+
+.kx-file-upload-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kx-file-upload-item-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kx-file-upload-list:empty { display: none; }
+
+.kx-file-upload-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kx-space-2);
+  padding: var(--kx-file-upload-item-paddingY) var(--kx-file-upload-item-paddingX);
+  border: var(--kx-file-upload-border-width) solid var(--kx-color-border-default);
+  border-radius: var(--kx-file-upload-item-radius);
+  background: var(--kx-color-bg-default);
+  font-size: var(--kx-file-upload-item-font-size);
+}
+.kx-file-upload-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-file-upload-item-gap);
+  min-width: 0;
+}
+.kx-file-upload-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--kx-font-weight-medium);
+}
+.kx-file-upload-size {
+  flex: none;
+  color: var(--kx-color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+.kx-file-upload-actions { flex: none; display: inline-flex; gap: var(--kx-space-1); }
+.kx-file-upload-meta {
+  font-size: var(--kx-file-upload-hint-font-size);
+  color: var(--kx-color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kx-file-upload-item[data-status="done"] .kx-progress-bar { background: var(--kx-color-status-success-bg); }
+.kx-file-upload-item[data-status="done"] .kx-file-upload-meta { color: var(--kx-color-fg-default); }
+.kx-file-upload-item[data-status="error"] { border-color: var(--kx-color-status-danger-bg); }
+.kx-file-upload-item[data-status="error"] .kx-progress { display: none; }
+.kx-file-upload-item[data-status="error"] .kx-file-upload-meta {
+  color: color-mix(in srgb, var(--kx-color-status-danger-bg) 65%, var(--kx-color-fg-default));
+  font-weight: var(--kx-font-weight-medium);
+}
+
+.kx-file-upload-status {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

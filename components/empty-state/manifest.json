@@ -1,0 +1,85 @@
+{
+  "$schema": "../_manifest.schema.json",
+  "id": "empty-state",
+  "name": "Empty State",
+  "version": "0.1.0",
+  "category": "feedback",
+  "tags": ["empty", "zero", "blank", "no results", "onboarding", "placeholder"],
+  "summary": "Fills a list or page that has nothing in it yet: says why it's empty and offers the next step.",
+  "stable": true,
+  "dependencies": {
+    "components": ["button"],
+    "tokens": [
+      "color.fg.default", "color.fg.muted", "color.bg.muted", "color.border.strong",
+      "empty-state.paddingY", "empty-state.paddingX", "empty-state.gap", "empty-state.maxWidth",
+      "empty-state.icon.size", "empty-state.icon.radius",
+      "empty-state.title.font.size", "empty-state.title.font.weight", "empty-state.body.font.size",
+      "empty-state.border.width", "empty-state.radius"
+    ]
+  },
+  "files": [
+    { "path": "components/empty-state/empty-state.css",  "type": "css" },
+    { "path": "components/empty-state/empty-state.html", "type": "example" }
+  ],
+  "variants": {},
+  "props": {
+    "bordered": { "type": "boolean", "default": false, "notes": "Set the data-bordered attribute for a dashed outline when the empty state sits inside a larger page." },
+    "title":  { "type": "string", "required": true },
+    "body":   { "type": "string", "notes": "One or two sentences explaining why it's empty." },
+    "icon":   { "type": "slot",   "notes": "Optional decorative SVG; mark aria-hidden." },
+    "action": { "type": "slot",   "notes": "Usually one primary Button. Add a secondary only when there are two genuine next steps." }
+  },
+  "selectors": {
+    "root":    ".kx-empty-state",
+    "icon":    ".kx-empty-state-icon",
+    "title":   ".kx-empty-state-title",
+    "body":    ".kx-empty-state-body",
+    "actions": ".kx-empty-state-actions"
+  },
+  "examples": [
+    {
+      "title":   "No projects yet",
+      "snippet": "<section class=\"kx-empty-state\" data-bordered aria-labelledby=\"empty-projects-title\">\n  <h2 class=\"kx-empty-state-title\" id=\"empty-projects-title\">No projects yet</h2>\n  <p class=\"kx-empty-state-body\">Projects group your components and tokens. Create one to get started.</p>\n  <div class=\"kx-empty-state-actions\">\n    <button class=\"kx-btn\" data-intent=\"primary\">New project</button>\n  </div>\n</section>"
+    },
+    {
+      "title":   "No search results",
+      "snippet": "<section class=\"kx-empty-state\" aria-labelledby=\"empty-search-title\">\n  <h2 class=\"kx-empty-state-title\" id=\"empty-search-title\">No results for “billing”</h2>\n  <p class=\"kx-empty-state-body\">Check the spelling or try a broader term.</p>\n  <div class=\"kx-empty-state-actions\">\n    <button class=\"kx-btn\" data-intent=\"secondary\">Clear search</button>\n  </div>\n</section>"
+    }
+  ],
+  "accessibility": {
+    "role": "A <section> labelled by its title. Pick the heading level that fits the page outline — h2 is only the default.",
+    "aria": [
+      "Mark the icon aria-hidden='true'; the title carries the meaning.",
+      "When an empty state replaces search results, announce it via a polite live region on the results container."
+    ]
+  },
+  "do": [
+    "Say why it's empty and what to do next.",
+    "Offer one primary action."
+  ],
+  "dont": [
+    "Don't use an empty state for errors — use Alert.",
+    "Don't blame the user (\"You haven't…\"); describe the state."
+  ],
+  "recommendedWith": ["button", "card", "table"],
+  "discovery": {
+    "aliases": [
+      "zero state",
+      "blank state",
+      "no results",
+      "nothing here",
+      "first run message"
+    ],
+    "tasks": [
+      "show something when a search returns no results",
+      "first-time screen before any data exists",
+      "message when a list is empty"
+    ],
+    "neighbors": [
+      {
+        "id": "skeleton",
+        "choose": "Skeleton is shown while content is loading; Empty State when it loaded and there is nothing."
+      }
+    ]
+  }
+}
