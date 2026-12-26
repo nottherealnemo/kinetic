@@ -28,7 +28,7 @@ node scripts/kinetic.mjs apply --project /absolute/path/to/app button dialog
 
 Inspect and plan are read-only. Apply copies dependencies in order and refuses to overwrite conflicting files. Link installed tokens first, then the component CSS and modules listed by the manifest.
 
-See [installation](docs/installation.md), [project installer](docs/install-into-project.md), [MCP setup](docs/connect-mcp.md), [component index](docs/component-index.md), [accessibility](docs/accessibility.md), [Calendar APIs](docs/calendar-compatibility.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [changelog](CHANGELOG.md).
+See [installation](docs/installation.md), [project installer](docs/install-into-project.md), [MCP setup](docs/connect-mcp.md), [component index](docs/component-index.md), [design quality](docs/design-quality.md), [accessibility](docs/accessibility.md), [Calendar APIs](docs/calendar-compatibility.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [changelog](CHANGELOG.md).
 
 ## Components
 
@@ -36,7 +36,7 @@ Access Notice, Accordion, Action Confirmation, Alert, Alert Dialog, Attachment, 
 
 ## Validation
 
-`npm run build`, `npm run verify`, `npm run verify:discovery`, `npm run test:installer`, `npm run test:icons`, `npm run test:browser`. Browser tests use a signed-out disposable Edge/Chromium profile; set KINETIC_BROWSER to its executable if needed.
+`npm run build`, `npm run verify`, `npm run verify:discovery`, `npm run test:installer`, `npm run test:icons`, `npm run test:browser`, `npm run test:matrix`. Browser tests use a signed-out disposable Edge/Chromium profile; set KINETIC_BROWSER to its executable if needed.
 
 ## License
 

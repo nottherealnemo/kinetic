@@ -45,7 +45,8 @@
   },
   "do": [
     "Use tone consistently: success = shipped, warning = needs attention, danger = failed.",
-    "Keep text to one short word or a tiny number."
+    "Keep text to one short word or a tiny number.",
+    "Use badges to communicate meaningful state or an exception, rather than decorating every label."
   ],
   "dont": [
     "Don't use badges as buttons.",

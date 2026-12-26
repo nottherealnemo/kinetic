@@ -108,7 +108,7 @@ a { color: var(--kx-color-link); }
 .nav-group-title {
   margin: var(--kx-space-2) var(--kx-space-2) var(--kx-space-1);
   color: var(--kx-color-fg-subtle);
-  text-transform: uppercase;
+  text-transform: none;
   font-size: var(--kx-font-size-caption);
   letter-spacing: var(--kx-font-tracking-wide);
   font-weight: var(--kx-font-weight-semibold);
@@ -172,14 +172,6 @@ a { color: var(--kx-color-link); }
 }
 
 .page-head { margin-bottom: var(--kx-space-6); }
-.page-eyebrow {
-  margin: 0 0 var(--kx-space-2);
-  font-size: var(--kx-font-size-caption);
-  letter-spacing: var(--kx-font-tracking-wide);
-  text-transform: uppercase;
-  color: var(--kx-color-link);
-  font-weight: var(--kx-font-weight-semibold);
-}
 .page-title {
   margin: 0;
   font-size: clamp(28px, 4.5vw, var(--kx-font-size-display-md));
@@ -627,7 +619,7 @@ a { color: var(--kx-color-link); }
 .app { grid-template-columns: 270px minmax(0, 1fr); }
 @media (max-width: 1100px) and (min-width: 861px) { .app { grid-template-columns: 235px minmax(0,1fr); } }
 @media (max-width: 860px) { .app { grid-template-columns: minmax(0,1fr); } }
-.sidebar { padding-inline: var(--kx-space-5); background: linear-gradient(152deg, var(--kx-color-bg-rail), var(--kx-color-bg-subtle)); }
+.sidebar { padding-inline: var(--kx-space-5); background: var(--kx-color-bg-rail); }
 .brand-mark { width: 28px; height: 28px; border-radius: var(--kx-radius-md); }
 .brand-name { font: 700 20px/1 var(--kx-font-family-display); letter-spacing: -.035em; }
 .brand-tag { font-size: var(--kx-font-size-caption); margin-inline-start: 5px; }
@@ -639,16 +631,11 @@ a { color: var(--kx-color-link); }
   font-family: var(--kx-font-family-display); font-weight: 400; letter-spacing: -.035em;
 }
 .page-title { font-size: clamp(32px, 5vw, var(--kx-font-size-display-lg)); }
-.page-eyebrow { color: var(--kx-color-fg-muted); letter-spacing: .12em; }
 .page-summary { font-size: var(--kx-font-size-body); line-height: 1.65; }
-.gallery-overview-hero {
-  position: relative; padding: clamp(24px, 5vw, 54px); border-radius: var(--kx-radius-2xl);
-  background: linear-gradient(125deg, var(--kx-color-bg-elevated), var(--kx-color-bg-muted));
-  border: 1px solid var(--kx-color-border-default);
-}
-.gallery-overview-hero .page-title { font-size: clamp(36px, 5vw, 60px); max-width: 16ch; color: var(--kx-color-fg-default); }
+.gallery-overview-hero { padding-block: var(--kx-space-3); }
+.gallery-overview-hero .page-title { font-size: clamp(28px, 4vw, 40px); max-width: 28ch; color: var(--kx-color-fg-default); }
 .gallery-overview-hero .page-summary { max-width: 57ch; }
-.gallery-overview-hero .page-meta code { border-radius: var(--kx-radius-pill); padding: 3px 9px; background: var(--kx-color-bg-elevated); }
+
 .overview-card { padding: var(--kx-space-5); border-radius: var(--kx-radius-xl); background: var(--kx-color-bg-elevated); }
 .overview-card:hover { border-color: var(--kx-color-border-strong); }
 .overview-card h3 { font-size: var(--kx-font-size-heading-md); }
@@ -658,7 +645,7 @@ a { color: var(--kx-color-link); }
   .sidebar { padding-inline: var(--kx-space-4); }
   .brand-tag { margin-inline-start: 0; }
   .preview-shell { padding: var(--kx-space-2); }
-  .gallery-overview-hero .page-title { font-size: clamp(31px, 10vw, 44px); }
+  .gallery-overview-hero .page-title { font-size: clamp(28px, 4vw, 40px); max-width: 28ch; color: var(--kx-color-fg-default); }
 }
 
 /* The skip link has a focus ring; its non-interactive destination does not frame the full content column. */
@@ -668,3 +655,8 @@ a { color: var(--kx-color-link); }
   .sidebar { inset: 64px 0 0 0; height: calc(100dvh - 64px); visibility: hidden; pointer-events: none; }
   .sidebar[data-open="true"] { visibility: visible; pointer-events: auto; }
 }
+
+/* Catalog metadata is factual context, not a collection of status pills. */
+.gallery-overview-hero .page-meta { gap: var(--kx-space-4); }
+.gallery-overview-hero .page-meta code { border: 0; background: none; padding: 0; }
+.sidebar { scrollbar-width: thin; scrollbar-color: var(--kx-color-border-strong) var(--kx-color-bg-rail); }

@@ -1,5 +1,7 @@
 # Build a screen
 
+Use the [Kinetic design-quality checks](design-quality.md) while composing. The examples below use fictional sample data; replace it with an authorized application source before shipping a product.
+
 A practical walkthrough of composing Kinetic components into a working Settings page. The finished result is already live at [`#/patterns/settings-page`](#/patterns/settings-page); this guide shows how an agent would assemble it from the MCP catalog alone.
 
 ## 1. Ask the catalog what fits
@@ -7,10 +9,10 @@ A practical walkthrough of composing Kinetic components into a working Settings 
 Instead of guessing a component tree, start with a task and let the catalog surface candidates.
 
 ```
-recommend_components { "task": "settings page with tabbed sections, grouped fields, a save confirmation and a destructive confirm", "limit": 8 }
+discover { "query": "settings page with tabbed sections, grouped fields, a save confirmation and a destructive confirm", "limit": 8 }
 ```
 
-Kinetic scores each component by tag, summary and category match. For this task it will surface `tabs`, `input`, `select`, `switch`, `radio-group`, `textarea`, `button`, `card`, `alert`, `dialog` — the real set used in the pattern.
+Read the discovery verdict and follow each match's exact `get_component` or `get_example` call. Start with the Settings page pattern and inspect its declared parts, including Tabs, Field, Input, Select, Switch, Radio Group, Textarea, Button, Card, Alert and Dialog. Choose by behavior and use the full index before declaring a gap.
 
 ## 2. Pull each component's manifest
 

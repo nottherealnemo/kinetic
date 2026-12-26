@@ -276,14 +276,12 @@
   min-block-size: min(900px,calc(100vh - 34px));
   gap: 8px;
   padding: 23px 18px 14px;
-  background: radial-gradient(ellipse at 8% 65%,#efd8ad65, transparent 75%),
-              radial-gradient(ellipse at 100% 8%,#d9c5ac32,transparent 67%),
-              linear-gradient(162deg,#ece3d8,#efe6d8 55%,#dad0c6);
+  background: var(--kx-color-bg-rail);
   border: 0;
   border-radius: 26px 0 0 26px;
 }
 [data-theme="dark"] .kx-dashboard-editorial .kx-dashboard-sidebar {
-  background: radial-gradient(ellipse at 5% 66%,#69503166,transparent 69%),linear-gradient(150deg,#322923 0%,#302419 63%,#2e2523);
+  background: var(--kx-color-bg-rail);
 }
 .kx-dashboard-editorial .kx-dashboard-main {
   gap: 17px;
@@ -395,3 +393,8 @@
 :root:not([data-theme="dark"]) .kx-dashboard-editorial .kx-dashboard-kpis > .kx-stat-card { background: color-mix(in srgb,var(--kx-color-bg-elevated) 79%,white); border-color: color-mix(in srgb,var(--kx-color-border-default) 30%,transparent); box-shadow: inset 0 1px 0 #fff; }
 @media(max-width: 1000px) { .kx-dashboard-sidebar-inner { position: static; min-block-size: auto; padding: 10px 12px; gap: 4px; } }
 @media(max-width: 700px) { .kx-dashboard-sidebar-inner { display: block; } }
+
+/* The application example leads with its data; decorative artwork remains an opt-in component. */
+.kx-dashboard-editorial .kx-dashboard-feature { display: block; }
+.kx-dashboard-editorial .kx-dashboard-kpis { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--kx-space-3); }
+@media(max-width:600px) { .kx-dashboard-editorial .kx-dashboard-kpis { grid-template-columns: minmax(0,1fr); } }

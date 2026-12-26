@@ -109,7 +109,8 @@
   "do": [
     "Choose one artwork per section and reserve the busier side for the art.",
     "Crop from the intended focal side and verify at phone and desktop widths.",
-    "Use Card with data-surface=glass only for short text; use a solid surface for forms and data."
+    "Use Card with data-surface=glass only for short text; use a solid surface for forms and data.",
+    "Choose a plain surface for task-focused application screens; use artwork only when the visual brief asks for it."
   ],
   "dont": [
     "Do not bake words or meaning into the backdrop.",

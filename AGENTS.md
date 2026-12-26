@@ -1,5 +1,7 @@
 # Working with Kinetic as an agent
 
+Read [Design quality in Kinetic](docs/design-quality.md) when composing or reviewing a screen. The registry and MCP index expose the same Kinetic-specific checks as `designGuidance`. Preserve documented variants; choose neutral defaults, semantic Lucide icons and truthful state. Label fictional sample data and verify the actual gallery route as well as full previews.
+
 Kinetic is a vanilla HTML / CSS / JS design system served to agents by a read-only local MCP server (`mcp/server.mjs`, server name `kinetic`). You do not need to know Kinetic's component names to use it. Describe what you need and let the server tell you what exists.
 
 ## Discover first, then reuse

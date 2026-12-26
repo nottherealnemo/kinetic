@@ -95,7 +95,8 @@
   },
   "do": [
     "Name the reporting period and the comparison baseline.",
-    "Use a favorable tone for a decrease in a lower-is-better metric."
+    "Use a favorable tone for a decrease in a lower-is-better metric.",
+    "Use real, sourced values with a named period and baseline in a product; explicitly label fictional sample metrics in demos."
   ],
   "dont": [
     "Don't communicate direction or whether it is favorable by color alone.",

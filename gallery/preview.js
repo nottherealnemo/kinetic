@@ -65,7 +65,10 @@ function reportSize() {
 }
 
 function render(html, { minHeight } = {}) {
-  stage.innerHTML = html;
+  const notice = '<p data-demo-notice style="margin:0 0 var(--kx-space-4);font:var(--kx-font-size-caption)/1.5 var(--kx-font-family-sans);color:var(--kx-color-fg-muted)">Interactive demo. All records, metrics and service states are fictional sample data.</p>';
+  const dataExamples = new Set(['line-chart','bar-chart','donut-chart','stat-card','news-card','product-card','table','editable-table','list','description-list','timeline','event-calendar','source-card','transcript']);
+  const needsNotice = dataExamples.has(params.get('component')) && !html.includes('data-demo-notice');
+  stage.innerHTML = (needsNotice ? notice : '') + html;
   stage.style.minHeight = minHeight ? `${minHeight}px` : "";
   // Re-run inline scripts in the story HTML (innerHTML drops <script> execution).
   for (const oldScript of stage.querySelectorAll("script")) {

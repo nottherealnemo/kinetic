@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { DESIGN_GUIDANCE } from "../mcp/design-guidance.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
@@ -145,8 +146,9 @@ const components = manifests.map(toRecord);
 
 const registry = {
   name: "kinetic",
-  version: "0.1.0",
+  version: JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version,
   description: "Kinetic design system registry. Stable component ids, dependency graph, token usage and full component manifests.",
+  designGuidance: DESIGN_GUIDANCE,
   tokens: {
     themes: Object.keys(tokens.semantic),
     cssVarPrefix: "--kx-"

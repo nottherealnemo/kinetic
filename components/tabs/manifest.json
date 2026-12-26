@@ -23,7 +23,18 @@
   ],
   "variants": {},
   "props": {
-    "orientation": { "type": "enum", "values": ["horizontal"], "default": "horizontal" }
+    "orientation": {
+      "type": "enum",
+      "values": [
+        "horizontal"
+      ],
+      "default": "horizontal"
+    },
+    "urlParam": {
+      "type": "string",
+      "required": false,
+      "notes": "Optional data-url-param on .kx-tabs. Set a unique query-parameter name to persist the selected panel id in the host URL. Restores valid panel ids on load and Back/Forward; default tabs stay local. Hosts with their own router can omit this and own persistence."
+    }
   },
   "selectors": {
     "root":  ".kx-tabs",
@@ -46,7 +57,8 @@
   "do": [
     "Use tabs to switch between peer sections of the same page.",
     "Keep labels to one short word or two.",
-    "Place the most common tab first."
+    "Place the most common tab first.",
+    "For page-level sections, opt into data-url-param or let the host router persist the selected panel. Leave disclosure widgets local."
   ],
   "dont": [
     "Don't use tabs as site navigation — that's Sidebar/Breadcrumb.",

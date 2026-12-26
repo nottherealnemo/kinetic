@@ -21,6 +21,7 @@ const GETTING_STARTED = [
 ];
 
 const GUIDES = [
+  { slug: "design-quality", title: "Design quality", mdPath: "/docs/design-quality.md" },
   { slug: "build-screen",    title: "Build a screen",          mdPath: "/docs/build-screen.md" },
   { slug: "accessibility",   title: "Accessibility",           mdPath: "/docs/accessibility.md" },
   { slug: "component-index", title: "Component index",         mdPath: "/docs/component-index.md" },
@@ -343,17 +344,14 @@ function renderOverview() {
   const components = r.components;
   return `
     <header class="page-head gallery-overview-hero">
-      <p class="page-eyebrow">Discover · Compose · Verify</p>
-      <h1 class="page-title">A machine-discoverable design system.</h1>
+      <h1 class="page-title">Kinetic component library</h1>
       <p class="page-summary">
-        Kinetic exposes vetted UI to coding agents over MCP: one canonical token source,
-        stable component ids, dependency metadata, do/don't rules and composed examples —
-        all browsable here, all queryable from a local stdio server.
+        Find components, inspect working examples and install them into your project. Agents can discover the same catalog through the read-only local MCP server.
       </p>
       <div class="page-meta">
         <code>v${esc(r.version)}</code>
-        <code>${components.length} components</code>
-        <code>${r.tokens.themes.join(" · ")} themes</code>
+        <span>${components.length} components</span>
+        <span>Light and dark themes</span>
         <code>prefix ${esc(r.tokens.cssVarPrefix)}</code>
       </div>
     </header>
@@ -363,7 +361,7 @@ function renderOverview() {
         ${GETTING_STARTED.map(d => `
           <a class="overview-card" href="#/getting-started/${d.slug}">
             <h3>${esc(d.title)}</h3>
-            <p>Step ${GETTING_STARTED.indexOf(d) + 1} of ${GETTING_STARTED.length}</p>
+
           </a>
         `).join("")}
       </div>
@@ -385,7 +383,7 @@ function renderOverview() {
         ${GUIDES.map(d => `
           <a class="overview-card" href="#/guides/${d.slug}">
             <h3>${esc(d.title)}</h3>
-            <p>Hands-on walkthrough</p>
+
           </a>
         `).join("")}
       </div>
@@ -426,7 +424,6 @@ function renderFoundation(id) {
     "";
   return `
     <header class="page-head">
-      <p class="page-eyebrow">Foundations</p>
       <h1 class="page-title">${esc(f.title)}</h1>
       <p class="page-summary">${esc(f.summary)}</p>
     </header>
@@ -553,7 +550,6 @@ function renderComponent(id, manifest) {
 
   return `
     <header class="page-head">
-      <p class="page-eyebrow">${esc(CATEGORY_LABELS[manifest.category] ?? manifest.category)}</p>
       <h1 class="page-title">${esc(manifest.name)}</h1>
       <p class="page-summary">${esc(manifest.summary)}</p>
       <div class="page-meta">
@@ -566,7 +562,7 @@ function renderComponent(id, manifest) {
 
     <section class="section">
       <h2 class="section-h">Stories</h2>
-      <p class="section-sub">Try the Desktop / 390 / 320 switch on each story to see responsive behavior.</p>
+      <p class="section-sub">Examples use fictional sample data and service states. Change the preview width to check responsive behavior.</p>
       ${storiesHtml || "<p>No stories yet.</p>"}
     </section>
 
@@ -651,7 +647,17 @@ async function renderDoc(section, id) {
   if (!res.ok) return `<p>Doc failed to load (${res.status}): ${esc(doc.mdPath)}</p>`;
   const md = await res.text();
   const { html, toc } = renderMarkdown(md);
-  const eyebrow = section === "getting-started" ? "Getting Started" : "Guides";
+  // Resolve documentation links against their Markdown file, then keep known
+  // guides inside the gallery. A bare relative .md link otherwise hits /gallery/.
+  const routedHtml = html.replace(/href="([^\"]+\.md)(#[^\"]*)?"/g, (original, path, heading = "") => {
+    const target = new URL(path, location.origin + doc.mdPath);
+    if (target.origin !== location.origin) return original;
+    for (const [group, pages] of [["getting-started", GETTING_STARTED], ["guides", GUIDES]]) {
+      const page = pages.find(p => p.mdPath === target.pathname);
+      if (page) return `href="#/${group}/${page.slug}${heading ? ':' + heading.slice(1) : ''}"`;
+    }
+    return `href="${esc(target.pathname + heading)}"`;
+  });
   const idx = list.findIndex(d => d.slug === id);
   const prev = idx > 0 ? list[idx - 1] : null;
   const next = idx < list.length - 1 ? list[idx + 1] : null;
@@ -661,10 +667,9 @@ async function renderDoc(section, id) {
     <div class="doc-layout">
       <article class="doc-main">
         <header class="page-head">
-          <p class="page-eyebrow">${esc(eyebrow)}</p>
           <h1 class="page-title">${esc(doc.title)}</h1>
         </header>
-        <div class="doc-prose">${html}</div>
+        <div class="doc-prose">${routedHtml}</div>
         <nav class="doc-pager" aria-label="Pagination">
           ${prev ? `<a class="doc-pager-link" href="#${prefix}/${prev.slug}"><span><svg data-lucide="arrow-left" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Previous</span><strong>${esc(prev.title)}</strong></a>` : "<span></span>"}
           ${next ? `<a class="doc-pager-link doc-pager-next" href="#${prefix}/${next.slug}"><span>Next <svg data-lucide="arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><strong>${esc(next.title)}</strong></a>` : "<span></span>"}
@@ -690,7 +695,6 @@ function renderPattern(id) {
   if (!p) return `<p>Unknown pattern: ${esc(id)}</p>`;
   return `
     <header class="page-head">
-      <p class="page-eyebrow">Pattern</p>
       <h1 class="page-title">${esc(p.title)}</h1>
       <p class="page-summary">${esc(p.summary)}</p>
       <div class="page-meta">
@@ -824,8 +828,25 @@ async function boot() {
     const index = await fetchJson("/dist/discovery-index.json").catch(() => null);
     for (const e of [...(index?.components ?? []), ...(index?.patterns ?? [])]) state.aliases.set(e.id, e.aliases ?? []);
     applyTheme(currentTheme);
-    renderSidebar();
-    $("#nav-search").addEventListener("input", renderSidebar);
+    const search = $("#nav-search");
+    let restoredFilter;
+    const restoreFilter = () => {
+      const value = new URL(location.href).searchParams.get("filter")?.slice(0, 160) || "";
+      // Hash navigation also emits popstate. Keep its focused link in the DOM
+      // when the filter has not changed.
+      if (value === restoredFilter) return;
+      restoredFilter = search.value = value;
+      renderSidebar();
+    };
+    restoreFilter();
+    search.addEventListener("input", () => {
+      const url = new URL(location.href);
+      if (search.value) url.searchParams.set("filter", search.value.slice(0, 160)); else url.searchParams.delete("filter");
+      history.replaceState(null, "", url);
+      restoredFilter = url.searchParams.get("filter") || "";
+      renderSidebar();
+    });
+    window.addEventListener("popstate", restoreFilter);
     window.addEventListener("hashchange", renderRoute);
     // Back and Forward would otherwise scroll the old page before it leaves.
     history.scrollRestoration = "manual";

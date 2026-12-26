@@ -199,6 +199,10 @@ import fs from 'node:fs';
 const {COMPONENT_STORIES,PATTERN_STORIES}=await import(pathToFileURL(join(root,'gallery/stories.js')).href);
 const cases=[...Object.entries(COMPONENT_STORIES).flatMap(([c,ss])=>ss.map(s=>({id:c+'/'+s.id,q:'component='+c+'&story='+s.id}))),...Object.keys(PATTERN_STORIES).map(id=>({id:'pattern/'+id,q:'pattern='+id}))];
 const results=[]; let count=0;
+// Optional, local-only review artifacts. No screenshots are written into source.
+const evidenceDir=process.env.KINETIC_QA_SCREENSHOTS;
+if(evidenceDir) fs.mkdirSync(evidenceDir,{recursive:true});
+const review=[];
 const inspect=()=>{const nodes=[...document.querySelectorAll('#stage *')];const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';return {
 pageOverflow:document.documentElement.scrollWidth-innerWidth,
 over:nodes.filter(e=>{if(!visible(e)||e.closest('[hidden]'))return false;let p=e.parentElement;while(p&&p.id!=='stage'){if(getComputedStyle(p).overflowX!=='visible')return false;p=p.parentElement}const r=e.getBoundingClientRect();return r.width&&(r.right>innerWidth+1||r.left< -1)}).slice(0,8).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.trim().slice(0,65)})),
@@ -213,11 +217,18 @@ for(const width of [320,390,768,1440]){
 await cdp('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
 await ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
 const result=await ev('('+inspect.toString()+')()');count++;
+if(evidenceDir && motion==='no-preference' && ((width===390&&theme==='light')||(width===1440&&theme==='dark'))){
+const file=item.id.replaceAll('/','--')+'--'+width+'--'+theme+'.png';
+const shot=await cdp('Page.captureScreenshot',{format:'png'});
+fs.writeFileSync(join(evidenceDir,file),Buffer.from(shot.result.data,'base64'));
+review.push({id:item.id,width,theme,file,...await ev(`({text:document.getElementById('stage').innerText,headings:[...document.querySelectorAll('#stage h1,#stage h2,#stage h3')].map(e=>e.textContent.trim()),controls:[...document.querySelectorAll('#stage button,#stage input,#stage select')].filter(e=>e.getClientRects().length).map(e=>({tag:e.tagName,label:e.getAttribute('aria-label')||e.textContent.trim(),height:Math.round(e.getBoundingClientRect().height)}))})`)});
+}
 if(ready!=='ready'||result.pageOverflow>1||result.over.length||(motion==='reduce'&&result.moving.length))results.push({id:item.id,theme,motion,width,ready,...result});
 }}}
 console.log('AUDIT '+item.id+' '+count+' cells, '+results.length+' flags');
 }
 fs.writeFileSync((process.env.KINETIC_QA_OUTPUT || join(tmpdir(),'kinetic-catalog-matrix.json')),JSON.stringify({count,stories:cases.length,components:Object.keys(COMPONENT_STORIES).length,patterns:Object.keys(PATTERN_STORIES).length,errors:consoleErrors,results},null,2));
+if(evidenceDir)fs.writeFileSync(join(evidenceDir,'review.json'),JSON.stringify(review,null,2));
 await cdp('Browser.close').catch(()=>{});ws.close();server.kill();cleanupSync();
 
 if(results.length || consoleErrors.length) process.exitCode=1;

@@ -22,6 +22,7 @@
  */
 
 export const INDEX_VERSION = "1";
+import { DESIGN_GUIDANCE } from "./design-guidance.mjs";
 
 const STOP = new Set([
   "a", "an", "the", "to", "and", "or", "of", "for", "with", "on", "in", "into", "at", "by", "from", "my", "our", "your",
@@ -158,6 +159,7 @@ export function buildIndex(manifests, examples) {
     description: "Every shipped Kinetic component and composed pattern, with other names people use, everyday task phrases, how to choose between near neighbours, variants, dependencies and where to fetch full details. Generated from the canonical manifests.",
     counts: { components: components.length, patterns: patterns.length },
     workflow: WORKFLOW,
+    designGuidance: DESIGN_GUIDANCE,
     components,
     patterns
   };

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { chatTests } from "./browser-tests/chat.mjs";
 import { releaseTests } from "./browser-tests/release.mjs";
+import { designQualityTests } from "./browser-tests/design-quality.mjs";
 /**
  * Browser behavior tests for Kinetic's scripted components.
  *
@@ -498,16 +499,16 @@ for (const w of [1024, 390, 320]) {
   await recClick("#stage .kx-pagination a[rel=prev]");
   check(`[${w}px] clicking disabled Prev changes nothing`, (await ev(REC.rows)) === "kinetic-01,docs-site,billing-api" && (await ev("location.search")) === "?pattern=searchable-records");
 
-  await recClick('#stage .kx-pagination a[href="?page=9"]');
+  await recClick('#stage .kx-pagination a[href*="page=9"]');
   await until("document.querySelector('#stage .kx-pagination [aria-current=page]')?.textContent === '9'", 3000);
   st = await ev(REC.state);
   check(`[${w}px] clicking 9 shows the last two projects in place; the preview URL keeps ?pattern=`,
-    (await ev(REC.rows)) === "archive,prototype" && st.search === "?pattern=searchable-records" && st.tableShown &&
+    (await ev(REC.rows)) === "archive,prototype" && new URLSearchParams(st.search).get('pattern') === 'searchable-records' && new URLSearchParams(st.search).get('page') === '9' && st.tableShown &&
     st.range === "Showing 25–26 of 26 projects" && st.current === "9", JSON.stringify(st));
   check(`[${w}px] on the last page Next is disabled, out of the tab order, and focus is on page 9`,
     st.next?.disabled === "true" && st.next.href === null && st.next.focusable === false && st.prev?.disabled === null && st.focus === "9", JSON.stringify(st));
   await recClick("#stage .kx-pagination a[rel=next]");
-  check(`[${w}px] clicking disabled Next changes nothing`, (await ev(REC.rows)) === "archive,prototype" && (await ev("location.search")) === "?pattern=searchable-records");
+  check(`[${w}px] clicking disabled Next changes nothing`, (await ev(REC.rows)) === "archive,prototype" && new URLSearchParams(await ev("location.search")).get('page') === '9');
 
   await recEnter("#stage .kx-pagination a[rel=prev]");
   st = await ev(REC.state);
@@ -518,11 +519,11 @@ for (const w of [1024, 390, 320]) {
   check(`[${w}px] Enter on Next to the last page moves focus to page 9 because Next is now disabled`,
     (await ev(REC.rows)) === "archive,prototype" && st.focus === "9" && st.next?.disabled === "true", JSON.stringify(st));
 
-  await recClick('#stage .kx-pagination a[href="?page=1"]');
-  await recEnter('#stage .kx-pagination a[href="?page=2"]');
+  await recClick('#stage .kx-pagination a[href*="page=1"]');
+  await recEnter('#stage .kx-pagination a[href*="page=2"]');
   st = await ev(REC.state);
   check(`[${w}px] Enter on page 2 shows projects 4–6 in place with the table visible`,
-    (await ev(REC.rows)) === "marketing-site,auth-service,mobile-app" && st.search === "?pattern=searchable-records" && st.tableShown &&
+    (await ev(REC.rows)) === "marketing-site,auth-service,mobile-app" && new URLSearchParams(st.search).get('pattern') === 'searchable-records' && new URLSearchParams(st.search).get('page') === '2' && st.tableShown &&
     st.range === "Showing 4–6 of 26 projects" && st.current === "2" && st.focus === "2" && st.prev?.disabled === null, JSON.stringify(st));
   await recEnter("#stage .kx-pagination a[rel=prev]");
   st = await ev(REC.state);
@@ -592,7 +593,7 @@ for (const w of [1024, 390, 320]) {
   await ev("document.getElementById('sp-t2')?.click()");
   await clickButton("#sp-p2 [type=submit]"); await sleep(200); await waitPreview();
   st = await ev(SET);
-  check(`[${w}px] Save on the Notifications tab confirms in place`, st?.search === "?pattern=settings-page" && st.saved, JSON.stringify(st));
+  check(`[${w}px] Save on the Notifications tab confirms in place`, new URLSearchParams(st?.search).get('pattern') === 'settings-page' && new URLSearchParams(st?.search).get('section') === 'sp-p2' && st.saved, JSON.stringify(st));
   check(`[${w}px] saving never makes the page scroll sideways`, st?.over <= 0, `over=${st?.over}`);
 }
 
@@ -1421,7 +1422,7 @@ await ev(`(() => { const o = document.getElementById('rec-owner'); o.value = 'An
 await RECS.settled();
 await click(...(await center("#rec-table th[data-col=name] .kx-table-sort")));
 const byName = { rows: await RECS.rows(), name: await attr("#rec-table th[data-col=name]", "aria-sort"), upd: await attr("#rec-table th[data-col=updated]", "aria-sort") };
-await recClick('#stage .kx-pagination a[href="?page=2"]');
+await recClick('#stage .kx-pagination a[href*="page=2"]');
 const byName2 = await RECS.rows();
 await click(...(await center("#rec-table th[data-col=name] .kx-table-sort")));
 const byNameDesc = await RECS.rows();
@@ -1438,7 +1439,7 @@ const recPage = { bar: await RECS.bar(), offer: await scopeBtn("rec-table"), arc
 check("Space on the header box selects this page's 3 projects; the bulk buttons show the count and the bar offers all 26",
   recPage.bar === "All 3 projects on this page selected" && recPage.offer === "Select all 26 projects" && recPage.archive === "Archive 3" && recPage.enabled === "false", JSON.stringify(recPage));
 await ev(`document.querySelector('.kx-table-selection[data-for=rec-table] .kx-table-selection-scope').focus()`); await key("Enter");
-await recClick('#stage .kx-pagination a[href="?page=2"]');
+await recClick('#stage .kx-pagination a[href*="page=2"]');
 const allPage2 = { bar: await RECS.bar(), checked: await ev(`[...document.querySelectorAll('#rec-table tbody .kx-table-select')].every((b) => b.checked)`), del: await text("#rec-delete-many") };
 check("With all 26 selected, rows on other pages show selected too and Delete says 26", allPage2.bar === "All 26 projects selected" && allPage2.checked && allPage2.del === "Delete 26…", JSON.stringify(allPage2));
 await ev(`document.getElementById('rec-delete-many').focus()`); await key("Enter");
@@ -1472,7 +1473,7 @@ await click(...(await center(".kx-popover-trigger[aria-controls=rec-cols]")));
 const colFocus = await ev("document.activeElement.value");
 await key(" ");
 await key("Escape");
-await recClick('#stage .kx-pagination a[href="?page=2"]');
+await recClick('#stage .kx-pagination a[href*="page=2"]');
 const hiddenOwner = await ev(`(() => { const idx = [...document.querySelectorAll('#rec-table thead th')].findIndex((h) => h.dataset.col === 'owner'); return { head: document.querySelector('#rec-table th[data-col=owner]').hidden, cells: [...document.querySelectorAll('#rec-table tbody tr')].every((r) => r.cells[idx].hidden) }; })()`);
 check("Columns: opening the popover focuses Owner (Name can't be hidden); Space hides that column, and it stays hidden on the next page",
   colFocus === "owner" && hiddenOwner.head && hiddenOwner.cells, JSON.stringify({ hiddenOwner, colFocus }));
@@ -2078,6 +2079,7 @@ if (paletteReady) {
 }
 
 console.log("\n[wide desktop 1920]");
+await designQualityTests({open,ev,key,click,center,check,cdp,until,ORIGIN});
 // Release candidate: every component story and every pattern at a 1920 px
 // desktop renders, logs no errors and keeps everything inside the viewport.
 const { PATTERN_STORIES } = await import(pathToFileURL(join(root, "gallery", "stories.js")).href);

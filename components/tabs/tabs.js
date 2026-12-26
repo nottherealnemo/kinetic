@@ -14,7 +14,10 @@ export function initTabs(root = document) {
     const container = list.closest(".kx-tabs");
     const panels = container ? Array.from(container.querySelectorAll(":scope > [role='tabpanel']")) : [];
 
-    function activate(index) {
+    // Routing is opt-in: local widgets retain their existing behavior.
+    const urlParam = container?.dataset.urlParam;
+    const initial = Math.max(0, tabs.findIndex(t => t.getAttribute("aria-selected") === "true"));
+    function activate(index, { focus = true, write = true } = {}) {
       tabs.forEach((t, i) => {
         const on = i === index;
         t.setAttribute("aria-selected", String(on));
@@ -24,7 +27,24 @@ export function initTabs(root = document) {
         const forId = tabs[index].getAttribute("aria-controls");
         p.hidden = p.id !== forId;
       }
-      tabs[index].focus();
+      if (focus) tabs[index].focus();
+      if (urlParam && write) {
+        const url = new URL(location.href);
+        url.searchParams.set(urlParam, tabs[index].getAttribute("aria-controls"));
+        if (url.href !== location.href) history.pushState(null, "", url);
+      }
+    }
+
+    if (urlParam) {
+      const restore = () => {
+        if (!container.isConnected) { window.removeEventListener("popstate", restore); return; }
+        const value = new URL(location.href).searchParams.get(urlParam);
+        const index = tabs.findIndex(t => t.getAttribute("aria-controls") === value);
+        const focus = list.contains(document.activeElement);
+        activate(index < 0 ? initial : index, { focus, write: false });
+      };
+      restore();
+      window.addEventListener("popstate", restore);
     }
 
     list.addEventListener("keydown", (e) => {

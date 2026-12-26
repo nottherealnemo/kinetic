@@ -18,6 +18,7 @@ import { stdin, stdout, stderr } from "node:process";
 import { readFileSync } from "node:fs";
 
 import * as cat from "./catalog.mjs";
+import { DESIGN_GUIDANCE } from "./design-guidance.mjs";
 import { InstallError, inspect as inspectProject, plan as planInstall } from "../installer/core.mjs";
 import { toolSchemas, validate } from "./schemas.mjs";
 
@@ -123,6 +124,7 @@ function handle(req) {
             "resolve_token gives token values; list_components, search_components and recommend_components remain available. " +
             "To use components in a project: project_inventory shows what is installed there, plan_install is a dry run " +
             "(exact paths, dependency order, conflicts); the person then runs the CLI apply step it names. " +
+            DESIGN_GUIDANCE.summary + " Read docs/design-quality.md and get_index.designGuidance for composition checks. " +
             "No network, no secrets, no writes."
         });
       case "resources/list":

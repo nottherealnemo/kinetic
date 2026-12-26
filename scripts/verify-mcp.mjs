@@ -135,6 +135,8 @@ async function main() {
   // An agent that reads only the instructions must learn to discover before
   // building, and to check the full index before declaring a gap.
   const instr = initRes?.result?.instructions ?? "";
+  check("instructions carry Kinetic composition guidance and sample-data rules",
+    /fictional sample data/.test(instr) && /Lucide/.test(instr) && /docs\/design-quality.md/.test(instr));
   check("instructions describe the discover-first workflow (discover → details → reuse/compose → full index before a gap)",
     /discover/.test(instr) && /get_component/.test(instr) && /compos/.test(instr) && /get_index|kinetic:\/\/index/.test(instr) &&
     instr.indexOf("discover") < instr.indexOf("get_component"));
@@ -935,6 +937,8 @@ async function main() {
   r = await callTool("get_index");
   b = body(r);
   const listed = new Set(haveIds);
+  check("get_index exposes actionable design guidance without changing catalog counts",
+    b?.designGuidance?.document === "docs/design-quality.md" && b.designGuidance.checks.length >= 8);
   check("get_index lists every component and pattern, each with other names, task phrases and pointers",
     b?.counts?.components === listed.size && b.components.length === listed.size &&
     b.components.every((c) => listed.has(c.id) && c.aliases.length >= 2 && c.tasks.length >= 2 && c.pointers?.details?.tool === "get_component") &&
